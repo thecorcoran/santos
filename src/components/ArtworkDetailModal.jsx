@@ -44,6 +44,7 @@ export default function ArtworkDetailModal({
   const saint = artwork.saint;
   const saintName = saint?.primaryName || artwork.saintId;
   const isSanto = artwork.type === 'santo';
+  const hasValidSourceUrl = /^https?:\/\//i.test(artwork.sourceUrl || '');
 
   return (
     <div
@@ -211,15 +212,21 @@ export default function ArtworkDetailModal({
 
           {/* Footer actions: Attribution Link + View Saint Collection */}
           <div className="pt-4 border-t border-[#E6DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <a
-              href={artwork.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#231F1D] text-[#FAF7F2] hover:bg-[#3A332F] text-xs font-medium transition"
-            >
-              <span>Source: {artwork.sourceName}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            {hasValidSourceUrl ? (
+              <a
+                href={artwork.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#231F1D] text-[#FAF7F2] hover:bg-[#3A332F] text-xs font-medium transition"
+              >
+                <span>Source: {artwork.sourceName}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            ) : (
+              <span className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#EFE8DC] text-[#5C534A] border border-[#E2D8C8] text-xs font-medium">
+                Source: {artwork.sourceName || 'Archival Record'}
+              </span>
+            )}
 
             {saint && (
               <button

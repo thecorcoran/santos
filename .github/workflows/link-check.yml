@@ -1,0 +1,72 @@
+name: Link & Data Integrity Check
+
+on:
+  pull_request:
+    paths:
+      - 'src/data/**'
+      - 'public/images/**'
+      - 'scripts/check-links.mjs'
+  schedule:
+    # Run every Monday at 14:00 UTC to catch external link rot
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run link and data integrity checker
+        id: linkcheck
+        continue-on-error: true
+        run: node scripts/check-links.mjs --markdown link-report.md
+
+      - name: Open or update GitHub Issue on scheduled failure
+        if: steps.linkcheck.outcome == 'failure' && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const title = 'Broken external links detected';
+            const report = fs.existsSync('link-report.md')
+              ? fs.readFileSync('link-report.md', 'utf8')
+              : 'Link checker failed. Check workflow logs for details.';
+            const body = `${report}\n\n_Detected automatically by [Link & Data Integrity Check](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})._`;
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+            });
+            const existing = issues.find((i) => i.title === title);
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
+
+      - name: Fail job if broken links were found
+        if: steps.linkcheck.outcome == 'failure'
+        run: exit 1
