@@ -1,0 +1,58 @@
+[
+  {
+    "id": "st-rita",
+    "primaryName": "St. Rita of Cascia",
+    "alternateNames": ["Santa Rita", "Santa Rita de Casia", "Saint Rita"],
+    "patronage": "Impossible causes, reconciliation, widows, and healing",
+    "attributes": ["thorn wound", "roses", "crucifix", "Augustinian habit", "bees"]
+  },
+  {
+    "id": "our-lady-of-guadalupe",
+    "primaryName": "Our Lady of Guadalupe",
+    "alternateNames": ["Nuestra Señora de Guadalupe", "Virgen de Guadalupe", "La Morenita"],
+    "patronage": "Mexico, the Americas, and spiritual protection",
+    "attributes": ["starry mantle", "sunburst mandorla", "crescent moon", "cherub", "Castilian roses"]
+  },
+  {
+    "id": "san-jose",
+    "primaryName": "St. Joseph",
+    "alternateNames": ["San José", "San Jose", "San José Patriarca", "Saint Joseph"],
+    "patronage": "Fathers, carpenters, workers, and a peaceful death",
+    "attributes": ["flowering staff", "Christ Child", "lilies", "carpenter's square", "crown"]
+  },
+  {
+    "id": "st-francis-of-assisi",
+    "primaryName": "St. Francis of Assisi",
+    "alternateNames": ["San Francisco de Asís", "San Francisco", "Saint Francis"],
+    "patronage": "Animals, nature, peace, and Santa Fe",
+    "attributes": ["stigmata", "Franciscan habit", "crucifix", "skull", "birds"]
+  },
+  {
+    "id": "san-miguel-arcangel",
+    "primaryName": "St. Michael the Archangel",
+    "alternateNames": ["San Miguel Arcángel", "San Miguel", "Archangel Michael"],
+    "patronage": "Protection, justice, travelers, and soldiers",
+    "attributes": ["flaming sword", "scales of justice", "wings", "dragon"]
+  },
+  {
+    "id": "san-antonio",
+    "primaryName": "St. Anthony of Padua",
+    "alternateNames": ["San Antonio de Padua", "San Antonio", "Saint Anthony"],
+    "patronage": "Lost items, the poor, and travelers",
+    "attributes": ["Christ Child", "white lily", "open book", "Franciscan habit"]
+  },
+  {
+    "id": "santo-nino-de-atocha",
+    "primaryName": "Holy Child of Atocha",
+    "alternateNames": ["Santo Niño de Atocha", "El Santo Niño", "Child of Atocha"],
+    "patronage": "Prisoners, miners, travelers, and children",
+    "attributes": ["pilgrim hat", "wicker basket", "staff with gourd", "scallop shell"]
+  },
+  {
+    "id": "san-isidro-labrador",
+    "primaryName": "St. Isidore the Farmer",
+    "alternateNames": ["San Isidro Labrador", "San Isidro", "Saint Isidore"],
+    "patronage": "Farmers, agriculture, rain, and rural communities",
+    "attributes": ["oxen and plow", "attendant angel", "goad", "broad-brimmed hat"]
+  }
+]
