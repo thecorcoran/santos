@@ -17,7 +17,7 @@ import artworksData from '../data/artworks.json';
 export const REGIONS = ['New Mexico', 'Mexico', 'Other Latino'];
 export const ARTWORK_TYPES = [
   { id: 'retablo', label: 'Retablos' },
-  { id: 'santo', label: 'Carved 3D Santos' },
+  { id: 'santo', label: 'Bultos' },
 ];
 
 /**

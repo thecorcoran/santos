@@ -20,15 +20,15 @@ export default function ArtworkCard({ artwork, onSelect }) {
       }}
       role="button"
       tabIndex={0}
-      aria-label={`View details for ${saintName}, ${isSanto ? 'Carved 3D Santo' : 'Retablo'} from ${artwork.region}`}
+      aria-label={`View details for ${saintName}, ${isSanto ? 'Bulto' : 'Retablo'} from ${artwork.region}`}
       className="group bg-white border border-[#E4DACB] rounded-xl overflow-hidden shadow-xs hover:shadow-md hover:border-[#CBBBA3] transition-all duration-200 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#A34828]"
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EFE8DC]">
         <ArtworkImage
           src={artwork.thumbnailUrl}
-          alt={`${saintName} — ${isSanto ? 'Carved 3D Santo' : 'Retablo'} (${artwork.region})`}
+          alt={`${saintName} — ${isSanto ? 'Bulto' : 'Retablo'} (${artwork.region})`}
           title={saintName}
-          subtitle={`${isSanto ? 'Carved 3D Santo' : 'Retablo'} · ${artwork.region}`}
+          subtitle={`${isSanto ? 'Bulto' : 'Retablo'} · ${artwork.region}`}
           className="w-full h-full group-hover:scale-[1.03] transition-transform duration-300"
         />
 
@@ -41,7 +41,7 @@ export default function ArtworkCard({ artwork, onSelect }) {
                 : 'bg-[#A34828]/90 text-white'
             }`}
           >
-            {isSanto ? '3D Santo' : 'Retablo'}
+            {isSanto ? 'Bulto' : 'Retablo'}
           </span>
           <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FAF7F2]/92 text-[#3B342F] border border-[#E2D8C8] shadow-xs">
             {artwork.region}

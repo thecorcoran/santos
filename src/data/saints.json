@@ -75,5 +75,89 @@
     "alternateNames": ["Nuestra Señora de los Dolores", "Virgen de los Dolores", "Mater Dolorosa"],
     "patronage": "Comfort in grief, endurance, and compassion",
     "attributes": ["pierced heart", "seven daggers", "dark mantle", "folded hands"]
+  },
+  {
+    "id": "our-lady-of-mount-carmel",
+    "primaryName": "Our Lady of Mount Carmel",
+    "alternateNames": ["Nuestra Señora del Carmen", "Virgen del Carmen"],
+    "patronage": "Souls in Purgatory, Carmelites, and sailors",
+    "attributes": ["brown scapular", "Christ Child", "crown", "Carmelite habit"]
+  },
+  {
+    "id": "our-lady-of-refuge",
+    "primaryName": "Our Lady, Refuge of Sinners",
+    "alternateNames": ["Nuestra Señora del Refugio", "Refugio de Pecadores"],
+    "patronage": "Mercy, forgiveness, and protection of the home",
+    "attributes": ["blue mantle", "Christ Child", "clouds", "cherubs"]
+  },
+  {
+    "id": "sacred-heart",
+    "primaryName": "Sacred Heart & Christ",
+    "alternateNames": ["Sagrado Corazón de Jesús", "Nuestro Padre Jesús Nazareno", "Cristo"],
+    "patronage": "Devotion, mercy, and spiritual renewal",
+    "attributes": ["flaming heart", "crown of thorns", "crimson robe", "cross"]
+  },
+  {
+    "id": "san-lorenzo",
+    "primaryName": "St. Lawrence",
+    "alternateNames": ["San Lorenzo", "Saint Laurence"],
+    "patronage": "The poor, cooks, and protection from fire",
+    "attributes": ["gridiron", "deacon's dalmatic", "palm of martyrdom"]
+  },
+  {
+    "id": "san-ignacio",
+    "primaryName": "St. Ignatius of Loyola",
+    "alternateNames": ["San Ignacio de Loyola", "Saint Ignatius"],
+    "patronage": "Spiritual discernment, soldiers, and educators",
+    "attributes": ["Jesuit cassock", "IHS monogram", "open book"]
+  },
+  {
+    "id": "san-roque",
+    "primaryName": "St. Roch",
+    "alternateNames": ["San Roque", "Saint Rocce", "St. Rocco"],
+    "patronage": "Protection from plague, illness, and dogs",
+    "attributes": ["pilgrim staff", "faithful dog", "traveler's cloak"]
+  },
+  {
+    "id": "san-acacio",
+    "primaryName": "St. Acacius",
+    "alternateNames": ["San Acacio", "Saint Acacio"],
+    "patronage": "Soldiers, courage, and northern New Mexico villages",
+    "attributes": ["military coat", "crucifix", "attendant soldiers"]
+  },
+  {
+    "id": "san-jorge",
+    "primaryName": "St. George",
+    "alternateNames": ["San Jorge", "Saint George"],
+    "patronage": "Courage, chivalry, and protection from evil",
+    "attributes": ["armor", "lance", "dragon", "white horse"]
+  },
+  {
+    "id": "santa-teresa",
+    "primaryName": "St. Teresa of Ávila",
+    "alternateNames": ["Santa Teresa", "Santa Teresa de Jesús", "Saint Theresa"],
+    "patronage": "Writers, prayer, and spiritual reform",
+    "attributes": ["Carmelite habit", "quill and book", "dove"]
+  },
+  {
+    "id": "san-jeronimo",
+    "primaryName": "St. Jerome",
+    "alternateNames": ["San Jerónimo", "Saint Jerome"],
+    "patronage": "Scholars, translators, and librarians",
+    "attributes": ["cardinal's red robe", "lion", "trumpet", "skull"]
+  },
+  {
+    "id": "san-juan-bautista",
+    "primaryName": "St. John the Baptist",
+    "alternateNames": ["San Juan Bautista", "Saint John the Baptist"],
+    "patronage": "Water, baptisms, and summer rains",
+    "attributes": ["lamb", "reed cross", "banner", "camel-hair tunic"]
+  },
+  {
+    "id": "san-cristobal",
+    "primaryName": "St. Christopher",
+    "alternateNames": ["San Cristóbal", "San Christopher", "Saint Christopher"],
+    "patronage": "Travelers, motorists, and safe passage",
+    "attributes": ["Christ Child on shoulder", "flowering staff", "river crossing"]
   }
 ]

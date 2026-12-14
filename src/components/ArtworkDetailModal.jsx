@@ -73,9 +73,9 @@ export default function ArtworkDetailModal({
           <div className="w-full max-w-sm aspect-[4/5] rounded-xl overflow-hidden shadow-md border border-[#DFD5C6]">
             <ArtworkImage
               src={artwork.fullImageUrl || artwork.thumbnailUrl}
-              alt={`${saintName} — ${isSanto ? 'Carved 3D Santo' : 'Retablo'}`}
+              alt={`${saintName} — ${isSanto ? 'Bulto' : 'Retablo'}`}
               title={saintName}
-              subtitle={`${isSanto ? 'Carved 3D Santo (Bulto)' : 'Retablo'} · ${artwork.region}`}
+              subtitle={`${isSanto ? 'Bulto' : 'Retablo'} · ${artwork.region}`}
               eager
               fit="contain"
               className="w-full h-full"
@@ -95,7 +95,7 @@ export default function ArtworkDetailModal({
                     : 'bg-[#A34828] text-white'
                 }`}
               >
-                {isSanto ? 'Carved 3D Santo (Bulto)' : 'Retablo'}
+                {isSanto ? 'Bulto' : 'Retablo'}
               </span>
               <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#EFE8DC] text-[#4A413A] border border-[#E2D8C8]">
                 {artwork.region}

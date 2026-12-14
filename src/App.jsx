@@ -16,7 +16,7 @@ import ArtworkDetailModal from './components/ArtworkDetailModal';
 const TOP_TABS = [
   { id: 'all', label: 'All' },
   { id: 'retablo', label: 'Retablos' },
-  { id: 'santo', label: 'Carved 3D Santos' },
+  { id: 'santo', label: 'Bultos' },
 ];
 
 export default function App() {

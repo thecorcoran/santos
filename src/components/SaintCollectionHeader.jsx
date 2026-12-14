@@ -55,7 +55,7 @@ export default function SaintCollectionHeader({ saint, onClear }) {
           <div className="flex items-center gap-2 text-xs text-[#5C534A] sm:pt-1 sm:border-t sm:border-[#E6DDD0]">
             <span>{saint.retabloCount} Retablos</span>
             <span aria-hidden="true">·</span>
-            <span>{saint.santoCount} Santos</span>
+            <span>{saint.santoCount} Bultos</span>
           </div>
         </div>
       </div>

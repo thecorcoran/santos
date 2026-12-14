@@ -5,7 +5,7 @@ const PAGE_SIZE_OPTIONS = [6, 12, 24, 48];
 
 /**
  * FilterBar
- * Provides sub-filters for Type (Retablo vs. Carved 3D Santo),
+ * Provides sub-filters for Type (Retablo vs. Bulto),
  * Region (New Mexico, Mexico, Other Latino), result count summary,
  * and configurable page size (default 24) for testing pagination / Load More.
  */
