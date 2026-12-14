@@ -292,5 +292,26 @@
     "alternateNames": ["San Calixto", "Pope Callistus I"],
     "patronage": "Cemetery workers and steadfast faith",
     "attributes": ["papal vestments", "cross", "palm branch"]
+  },
+  {
+    "id": "mexican-exvoto",
+    "primaryName": "Mexican Ex-Votos & Miracles",
+    "alternateNames": ["Ex-Votos Mexicanos", "Retablos Votivos", "Milagros"],
+    "patronage": "Thanksgiving for miraculous healing, safe return, and deliverance",
+    "attributes": ["painted tinplate", "votive inscription", "heavenly apparition", "narrative scene"]
+  },
+  {
+    "id": "marian-devotion",
+    "primaryName": "Marian Devotion & Virgin Mary",
+    "alternateNames": ["Nuestra Señora", "La Virgen María", "Madonna"],
+    "patronage": "Maternal protection, grace, and intercession",
+    "attributes": ["blue mantle", "crown of stars", "Christ Child", "roses"]
+  },
+  {
+    "id": "devotional-saints",
+    "primaryName": "New Mexico & Colonial Santos",
+    "alternateNames": ["Santos", "Bultos", "Retablos Históricos"],
+    "patronage": "Household altars, moradas, and regional devotional heritage",
+    "attributes": ["hand-carved cottonwood", "gesso and natural pigments", "tinwork"]
   }
 ]

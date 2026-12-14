@@ -161,8 +161,82 @@ async function main() {
   if (!offlineOnly) {
     console.log(`\nChecking ${artworksByUrl.size} external URLs...`);
 
-    const lastRequestByHost = new Map();
+    const commonsUrls = [];
+    const otherUrls = [];
+
     for (const [url, ids] of artworksByUrl.entries()) {
+      const m = url.match(/^https:\/\/commons\.wikimedia\.org\/wiki\/(File:.+)$/);
+      if (m) {
+        commonsUrls.push({ url, ids, title: decodeURIComponent(m[1]).replace(/_/g, ' ') });
+      } else {
+        otherUrls.push({ url, ids });
+      }
+    }
+
+    // Batch-verify Wikimedia Commons File: pages 40 at a time via MediaWiki POST API
+    if (commonsUrls.length > 0) {
+      let okCount = 0;
+      for (let i = 0; i < commonsUrls.length; i += 40) {
+        const batch = commonsUrls.slice(i, i + 40);
+        const body = new URLSearchParams({
+          action: 'query',
+          titles: batch.map((b) => b.title).join('|'),
+          format: 'json',
+        });
+
+        let data;
+        try {
+          const jsonRes = await fetch('https://commons.wikimedia.org/w/api.php', {
+            method: 'POST',
+            headers: {
+              'User-Agent': 'SantosDirectoryLinkChecker/1.0 (https://github.com/thecorcoran/santos)',
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body,
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+          });
+          if (!jsonRes.ok) {
+            for (const item of batch) {
+              errors.push(`ERR (HTTP ${jsonRes.status}) ${item.url} [artworks: ${item.ids.join(', ')}]`);
+            }
+            continue;
+          }
+          data = await jsonRes.json();
+        } catch (err) {
+          const reason = err.cause?.code || err.message;
+          for (const item of batch) {
+            errors.push(`ERR (${reason}) ${item.url} [artworks: ${item.ids.join(', ')}]`);
+          }
+          continue;
+        }
+
+        const normalizedMap = new Map();
+        for (const n of data.query?.normalized || []) {
+          normalizedMap.set(n.from, n.to);
+        }
+        const existingTitles = new Set();
+        for (const page of Object.values(data.query?.pages || {})) {
+          if (page && page.missing === undefined && page.pageid > 0) {
+            existingTitles.add(page.title);
+          }
+        }
+
+        for (const item of batch) {
+          const canonical = normalizedMap.get(item.title) || item.title;
+          if (existingTitles.has(canonical)) {
+            okCount++;
+          } else {
+            errors.push(`HTTP 404 ${item.url} [artworks: ${item.ids.join(', ')}]`);
+            console.log(`  FAIL  404 (missing)  ${item.url}`);
+          }
+        }
+      }
+      console.log(`  OK    Wikimedia Commons API batch check: ${okCount}/${commonsUrls.length} verified`);
+    }
+
+    // Direct HTTP GET check for all non-Wikimedia URLs
+    const lastRequestByHost = new Map();
+    for (const { url, ids } of otherUrls) {
       const host = new URL(url).host;
       const lastTs = lastRequestByHost.get(host) || 0;
       const elapsed = Date.now() - lastTs;
