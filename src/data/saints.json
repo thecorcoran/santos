@@ -159,5 +159,117 @@
     "alternateNames": ["San Cristóbal", "San Christopher", "Saint Christopher"],
     "patronage": "Travelers, motorists, and safe passage",
     "attributes": ["Christ Child on shoulder", "flowering staff", "river crossing"]
+  },
+  {
+    "id": "san-andres",
+    "primaryName": "St. Andrew the Apostle",
+    "alternateNames": ["San Andrés", "Saint Andrew"],
+    "patronage": "Fishermen, mariners, and perseverance",
+    "attributes": ["X-shaped cross", "fishing net", "apostle's book"]
+  },
+  {
+    "id": "san-julian",
+    "primaryName": "St. Julian",
+    "alternateNames": ["San Julián", "Saint Julian"],
+    "patronage": "Hospitality, travelers, and ferrymen",
+    "attributes": ["palm of martyrdom", "cloak", "staff"]
+  },
+  {
+    "id": "san-juan-nepomuceno",
+    "primaryName": "St. John Nepomucene",
+    "alternateNames": ["San Juan Nepomuceno", "Saint John Nepomucene"],
+    "patronage": "Confessors, bridges, and protection from floods",
+    "attributes": ["five stars", "crucifix", "finger on lips", "canon's cape"]
+  },
+  {
+    "id": "san-vicente-ferrer",
+    "primaryName": "St. Vincent Ferrer",
+    "alternateNames": ["San Vicente Ferrer", "Saint Vincent Ferrer"],
+    "patronage": "Preachers, builders, and reconciliation",
+    "attributes": ["Dominican habit", "flame above head", "trumpet", "wings"]
+  },
+  {
+    "id": "san-pascual-bailon",
+    "primaryName": "St. Paschal Baylón",
+    "alternateNames": ["San Pascual Bailón", "Saint Paschal Baylon"],
+    "patronage": "Cooks, kitchens, and Eucharistic devotion",
+    "attributes": ["Franciscan habit", "monstrance", "halo"]
+  },
+  {
+    "id": "santa-gertrudis",
+    "primaryName": "St. Gertrude the Great",
+    "alternateNames": ["Santa Gertrudis", "Saint Gertrude"],
+    "patronage": "Mystics, gardeners, and the West Indies",
+    "attributes": ["Benedictine habit", "abbess's crozier", "sacred heart"]
+  },
+  {
+    "id": "santa-eduviges",
+    "primaryName": "St. Hedwig",
+    "alternateNames": ["Santa Eduviges", "Saint Hedwig"],
+    "patronage": "Debtors, widows, and homebuilding",
+    "attributes": ["model of a church", "crown", "rosary"]
+  },
+  {
+    "id": "san-camilo",
+    "primaryName": "St. Camillus de Lellis",
+    "alternateNames": ["San Camilo de Lelis", "Saint Camillus"],
+    "patronage": "The sick, hospitals, nurses, and physicians",
+    "attributes": ["red cross on black cassock", "crucifix"]
+  },
+  {
+    "id": "santo-domingo",
+    "primaryName": "St. Dominic",
+    "alternateNames": ["Santo Domingo de Guzmán", "Saint Dominic"],
+    "patronage": "Astronomers, preachers, and the Rosary",
+    "attributes": ["Dominican habit", "star on forehead", "lily", "rosary"]
+  },
+  {
+    "id": "san-rafael",
+    "primaryName": "St. Raphael the Archangel",
+    "alternateNames": ["San Rafael Arcángel", "Archangel Raphael"],
+    "patronage": "Travelers, healing, and the blind",
+    "attributes": ["wings", "fish", "pilgrim staff", "gourd"]
+  },
+  {
+    "id": "san-longino",
+    "primaryName": "St. Longinus",
+    "alternateNames": ["San Longino", "Saint Longinus"],
+    "patronage": "Soldiers and conversion of heart",
+    "attributes": ["lance", "Roman armor", "helmet"]
+  },
+  {
+    "id": "san-procopio",
+    "primaryName": "St. Procopius",
+    "alternateNames": ["San Procopio", "St. Procopio"],
+    "patronage": "Farmers, miners, and fortitude",
+    "attributes": ["cross", "monastic habit", "staff"]
+  },
+  {
+    "id": "our-lady-of-light",
+    "primaryName": "Our Lady of Light",
+    "alternateNames": ["Nuestra Señora de la Luz", "The Most Holy Mother of Light"],
+    "patronage": "Deliverance from danger and spiritual illumination",
+    "attributes": ["rescuing soul from dragon", "Christ Child", "angels with hearts"]
+  },
+  {
+    "id": "immaculate-conception",
+    "primaryName": "Immaculate Conception",
+    "alternateNames": ["La Purísima", "Inmaculada Concepción"],
+    "patronage": "Purity, Spain, and the Americas",
+    "attributes": ["crescent moon", "twelve stars", "white tunic and blue mantle"]
+  },
+  {
+    "id": "our-lady-of-the-rosary",
+    "primaryName": "Our Lady of the Rosary",
+    "alternateNames": ["Nuestra Señora del Rosario", "Virgen del Rosario"],
+    "patronage": "Prayer, families, and protection",
+    "attributes": ["rosary beads", "Christ Child", "gold-brocaded robe"]
+  },
+  {
+    "id": "santa-veronica",
+    "primaryName": "St. Veronica & Passion",
+    "alternateNames": ["Santa Verónica", "Veil of Veronica", "Divino Rostro"],
+    "patronage": "Compassion and contemplation of the Passion",
+    "attributes": ["linen veil", "crown of thorns", "Holy Face"]
   }
 ]
