@@ -1,0 +1,128 @@
+{
+  "updatedAt": "2026-12-14T23:59:34.216Z",
+  "prunedUrls": [
+    "https://commons.wikimedia.org/wiki/File:Lanza_de_P%C3%A1ez,_Museo_Bolivariano.jpg"
+  ],
+  "sources": {
+    "nga-bultos": {
+      "name": "NGA New Mexico Bultos",
+      "totalHits": 55,
+      "offset": 55,
+      "imported": 0,
+      "exhausted": true,
+      "lastRunAt": "2026-12-14T23:57:20.806Z"
+    },
+    "nga-retablos": {
+      "name": "NGA New Mexico Retablos",
+      "totalHits": 41,
+      "offset": 41,
+      "imported": 0,
+      "exhausted": true,
+      "lastRunAt": "2026-12-14T23:57:21.914Z"
+    },
+    "nga-santos": {
+      "name": "NGA New Mexico Santos",
+      "totalHits": 61,
+      "offset": 61,
+      "imported": 2,
+      "exhausted": true,
+      "lastRunAt": "2026-12-14T23:57:24.268Z"
+    },
+    "nga-spanish-colonial": {
+      "name": "NGA Spanish Colonial Designs of NM",
+      "totalHits": 0,
+      "offset": 100,
+      "imported": 21,
+      "exhausted": false,
+      "lastRunAt": "2026-12-14T23:57:34.888Z"
+    },
+    "peruvian-retablos": {
+      "name": "Peruvian Retablos Ayacuchanos",
+      "totalHits": 0,
+      "offset": 46,
+      "imported": 1,
+      "exhausted": true,
+      "lastRunAt": "2026-12-14T23:57:36.569Z"
+    },
+    "mexican-oil-on-tin": {
+      "name": "Mexican Oil-on-Tin Retablos",
+      "totalHits": 267,
+      "offset": 267,
+      "imported": 7,
+      "exhausted": true,
+      "lastRunAt": "2026-12-14T23:57:39.413Z"
+    },
+    "mexican-exvotos": {
+      "name": "Mexican Ex-Voto Paintings",
+      "totalHits": 0,
+      "offset": 100,
+      "imported": 21,
+      "exhausted": false,
+      "lastRunAt": "2026-12-14T23:57:45.535Z"
+    },
+    "miguel-cabrera": {
+      "name": "Miguel Cabrera (New Spain)",
+      "totalHits": 289,
+      "offset": 200,
+      "imported": 21,
+      "exhausted": false,
+      "lastRunAt": "2026-12-14T23:57:53.705Z"
+    },
+    "jose-de-paez": {
+      "name": "José de Páez (New Spain)",
+      "totalHits": 0,
+      "offset": 73,
+      "imported": 2,
+      "exhausted": true,
+      "lastRunAt": "2026-12-14T23:57:57.879Z"
+    },
+    "juan-correa": {
+      "name": "Juan Correa (New Spain)",
+      "totalHits": 177,
+      "offset": 177,
+      "imported": 7,
+      "exhausted": true,
+      "lastRunAt": "2026-12-14T23:58:15.668Z"
+    },
+    "cristobal-villalpando": {
+      "name": "Cristóbal de Villalpando (New Spain)",
+      "totalHits": 318,
+      "offset": 150,
+      "imported": 18,
+      "exhausted": false,
+      "lastRunAt": "2026-12-14T23:58:24.503Z"
+    },
+    "mali-lima": {
+      "name": "Museo de Arte de Lima (MALI)",
+      "totalHits": 0,
+      "offset": 0,
+      "imported": 0,
+      "exhausted": true,
+      "lastRunAt": null
+    },
+    "andean-schools": {
+      "name": "Holguín, Cuzco & Quito Schools",
+      "totalHits": 0,
+      "offset": 0,
+      "imported": 0,
+      "exhausted": true,
+      "lastRunAt": null
+    },
+    "brooklyn-andean": {
+      "name": "Brooklyn Museum (Andean Colonial)",
+      "totalHits": 0,
+      "offset": 0,
+      "imported": 0,
+      "exhausted": true,
+      "lastRunAt": null
+    },
+    "calamarca-archangels": {
+      "name": "Master of Calamarca (Bolivia)",
+      "totalHits": 20,
+      "offset": 0,
+      "imported": 0,
+      "exhausted": false,
+      "lastRunAt": null
+    }
+  }
+}

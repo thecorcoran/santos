@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "check:data": "node scripts/check-links.mjs --offline",
     "check:links": "node scripts/check-links.mjs",
-    "harvest": "node scripts/harvest-catalog.mjs"
+    "harvest": "node scripts/harvest.mjs",
+    "harvest:status": "node scripts/harvest.mjs --status",
+    "harvest:prune": "node scripts/harvest.mjs --prune"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
