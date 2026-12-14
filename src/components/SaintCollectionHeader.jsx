@@ -5,7 +5,11 @@ import { ArrowLeft, Sparkles, BookOpen } from 'lucide-react';
  * Displays archival context when a user enters a single Saint Collection View:
  * primaryName, alternateNames, patronage, iconographic attributes, and counts.
  */
-export default function SaintCollectionHeader({ saint, onClear }) {
+export default function SaintCollectionHeader({
+  saint,
+  onClear,
+  onSelectAttribute,
+}) {
   if (!saint) return null;
 
   return (
@@ -73,12 +77,15 @@ export default function SaintCollectionHeader({ saint, onClear }) {
             Iconography:
           </span>
           {saint.attributes.map((attr) => (
-            <span
+            <button
               key={attr}
-              className="px-2.5 py-1 text-xs rounded-md bg-[#FAF3EB] text-[#7F351C] border border-[#EED9C8] capitalize"
+              type="button"
+              onClick={() => onSelectAttribute?.(attr)}
+              title={`Show all saints & artworks with "${attr}"`}
+              className="px-2.5 py-1 text-xs rounded-md bg-[#FAF3EB] text-[#7F351C] border border-[#EED9C8] hover:bg-[#A34828] hover:text-white hover:border-[#A34828] transition capitalize cursor-pointer"
             >
               {attr}
-            </span>
+            </button>
           ))}
         </div>
       )}

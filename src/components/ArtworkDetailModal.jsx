@@ -21,6 +21,7 @@ export default function ArtworkDetailModal({
   artwork,
   onClose,
   onSelectSaint,
+  onSelectAttribute,
 }) {
   useEffect(() => {
     if (!artwork) return;
@@ -201,15 +202,26 @@ export default function ArtworkDetailModal({
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A6E62] flex items-center gap-1 mb-1.5">
                       <Sparkles className="w-3 h-3 text-[#B68D40]" />
                       Saint Attributes
+                      <span className="font-normal normal-case tracking-normal text-[#9A8B7C]">
+                        (click to browse saints)
+                      </span>
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {saint.attributes.map((attr) => (
-                        <span
+                        <button
                           key={attr}
-                          className="px-2 py-0.5 text-xs rounded-md bg-[#FAF3EB] text-[#7F351C] border border-[#EED9C8] capitalize"
+                          type="button"
+                          onClick={() => {
+                            if (onSelectAttribute) {
+                              onSelectAttribute(attr);
+                              onClose();
+                            }
+                          }}
+                          title={`Show all saints & artworks with "${attr}"`}
+                          className="px-2.5 py-1 text-xs rounded-md bg-[#FAF3EB] text-[#7F351C] border border-[#EED9C8] hover:bg-[#A34828] hover:text-white hover:border-[#A34828] transition capitalize cursor-pointer"
                         >
                           {attr}
-                        </span>
+                        </button>
                       ))}
                     </div>
                   </div>

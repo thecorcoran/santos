@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Loader2, BookMarked, ChevronDown } from 'lucide-react';
+import { Loader2, BookMarked, ChevronDown, Sparkles, X } from 'lucide-react';
 import {
   getSaints,
   getSaintById,
+  getSaintsByAttribute,
   getArtworks,
   getCollectionStats,
 } from './services/dataService';
@@ -25,6 +26,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'retablo' | 'santo'
   const [activeRegion, setActiveRegion] = useState('all'); // 'all' | 'New Mexico' | 'Mexico' | 'Other Latino'
   const [selectedSaintId, setSelectedSaintId] = useState(null);
+  const [activeAttribute, setActiveAttribute] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   // Pagination state (default 24 per page; configurable for testing)
@@ -34,6 +36,7 @@ export default function App() {
   // Data state (exclusively populated via dataService)
   const [saints, setSaints] = useState([]);
   const [selectedSaint, setSelectedSaint] = useState(null);
+  const [attributeSaints, setAttributeSaints] = useState([]);
   const [stats, setStats] = useState(null);
   const [artworks, setArtworks] = useState([]);
   const [totalArtworks, setTotalArtworks] = useState(0);
@@ -73,7 +76,22 @@ export default function App() {
     };
   }, [selectedSaintId]);
 
-  // Fetch page 1 whenever filters, search, or pageSize change
+  // Load matching saints when filtering by an iconographic attribute tag
+  useEffect(() => {
+    let cancelled = false;
+    if (!activeAttribute) {
+      setAttributeSaints([]);
+      return;
+    }
+    getSaintsByAttribute(activeAttribute).then((matching) => {
+      if (!cancelled) setAttributeSaints(matching);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeAttribute]);
+
+  // Fetch page 1 whenever filters, search, attribute, or pageSize change
   useEffect(() => {
     let cancelled = false;
     setIsLoading(true);
@@ -84,6 +102,7 @@ export default function App() {
       type: activeTab,
       region: activeRegion,
       searchQuery: selectedSaintId ? '' : searchQuery,
+      attribute: activeAttribute,
       page: 1,
       pageSize,
     }).then((result) => {
@@ -98,7 +117,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [selectedSaintId, activeTab, activeRegion, searchQuery, pageSize]);
+  }, [selectedSaintId, activeTab, activeRegion, searchQuery, activeAttribute, pageSize]);
 
   // Incremental "Load More" pagination handler
   const handleLoadMore = useCallback(async () => {
@@ -111,6 +130,7 @@ export default function App() {
       type: activeTab,
       region: activeRegion,
       searchQuery: selectedSaintId ? '' : searchQuery,
+      attribute: activeAttribute,
       page: nextPage,
       pageSize,
     });
@@ -120,19 +140,28 @@ export default function App() {
     setHasMore(result.hasMore);
     setPage(nextPage);
     setIsLoadingMore(false);
-  }, [hasMore, isLoadingMore, page, selectedSaintId, activeTab, activeRegion, searchQuery, pageSize]);
+  }, [hasMore, isLoadingMore, page, selectedSaintId, activeTab, activeRegion, searchQuery, activeAttribute, pageSize]);
 
   function handleSelectSaint(saintId) {
     setSelectedSaintId(saintId);
     if (saintId) {
       setSearchQuery('');
+      setActiveAttribute(null);
     }
+  }
+
+  function handleSelectAttribute(attribute) {
+    setActiveAttribute(attribute);
+    setSelectedSaintId(null);
+    setSearchQuery('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function handleResetFilters() {
     setActiveTab('all');
     setActiveRegion('all');
     setSelectedSaintId(null);
+    setActiveAttribute(null);
     setSearchQuery('');
   }
 
@@ -140,6 +169,7 @@ export default function App() {
     activeTab !== 'all' ||
     activeRegion !== 'all' ||
     Boolean(selectedSaintId) ||
+    Boolean(activeAttribute) ||
     Boolean(searchQuery.trim());
 
   return (
@@ -239,7 +269,60 @@ export default function App() {
           <SaintCollectionHeader
             saint={selectedSaint}
             onClear={() => setSelectedSaintId(null)}
+            onSelectAttribute={handleSelectAttribute}
           />
+        )}
+
+        {/* Active Iconography Attribute Banner */}
+        {activeAttribute && (
+          <section className="mb-6 bg-white border border-[#E2D8C8] rounded-2xl p-5 shadow-xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-[#FAF3EB] border border-[#EED9C8] flex items-center justify-center text-[#A34828]">
+                  <Sparkles className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A6E62]">
+                    Iconography Attribute Filter
+                  </p>
+                  <h2 className="font-display text-2xl font-semibold text-[#231F1D] capitalize leading-tight">
+                    {activeAttribute}
+                  </h2>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveAttribute(null)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DFD5C6] bg-[#FAF7F2] hover:bg-[#EFE8DC] text-xs font-medium text-[#3B342F] transition cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                Clear attribute
+              </button>
+            </div>
+
+            {attributeSaints.length > 0 && (
+              <div className="pt-2 border-t border-[#F0E8DC]">
+                <p className="text-xs text-[#6B5F53] mb-2">
+                  Saints sharing <strong className="text-[#231F1D] capitalize">&ldquo;{activeAttribute}&rdquo;</strong> ({attributeSaints.length}):
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {attributeSaints.map((saint) => (
+                    <button
+                      key={saint.id}
+                      type="button"
+                      onClick={() => handleSelectSaint(saint.id)}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF3EB] text-[#7F351C] border border-[#EED9C8] hover:bg-[#A34828] hover:text-white hover:border-[#A34828] transition cursor-pointer"
+                    >
+                      <span>{saint.primaryName}</span>
+                      <span className="px-1.5 py-0.2 rounded-full text-[11px] font-semibold bg-white/80 text-[#5C534A]">
+                        {saint.artworkCount}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
         )}
 
         {/* Sub-Filter Bar (Region + Type in Saint View + Page Size) */}
@@ -338,6 +421,7 @@ export default function App() {
         artwork={activeArtwork}
         onClose={() => setActiveArtwork(null)}
         onSelectSaint={handleSelectSaint}
+        onSelectAttribute={handleSelectAttribute}
       />
     </div>
   );

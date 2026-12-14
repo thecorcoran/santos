@@ -52,6 +52,7 @@ const searchableSaints = saintsData.map((saint) => ({
     normalizeText(saint.primaryName),
     ...(saint.alternateNames || []).map(normalizeText),
   ],
+  _normalizedAttributes: (saint.attributes || []).map(normalizeText),
 }));
 
 /**
@@ -98,7 +99,33 @@ export async function getSaints({ query = '' } = {}) {
     : searchableSaints;
 
   return filtered
-    .map(({ _normalizedNames, ...publicSaint }) => publicSaint)
+    .map(({ _normalizedNames, _normalizedAttributes, ...publicSaint }) => publicSaint)
+    .sort((a, b) => {
+      if (b.artworkCount !== a.artworkCount) {
+        return b.artworkCount - a.artworkCount;
+      }
+      return a.primaryName.localeCompare(b.primaryName);
+    });
+}
+
+/**
+ * Returns all saints that share a given iconographic attribute (accent- & case-insensitive),
+ * sorted by linked artwork count.
+ *
+ * @param {string} attribute
+ * @returns {Promise<Array>}
+ */
+export async function getSaintsByAttribute(attribute) {
+  const normalizedAttr = normalizeText(attribute);
+  if (!normalizedAttr) return [];
+
+  return searchableSaints
+    .filter((saint) =>
+      saint._normalizedAttributes.some(
+        (attr) => attr === normalizedAttr || attr.includes(normalizedAttr) || normalizedAttr.includes(attr)
+      )
+    )
+    .map(({ _normalizedNames, _normalizedAttributes, ...publicSaint }) => publicSaint)
     .sort((a, b) => {
       if (b.artworkCount !== a.artworkCount) {
         return b.artworkCount - a.artworkCount;
@@ -151,10 +178,29 @@ export async function getArtworks({
   type = 'all',
   region = 'all',
   searchQuery = '',
+  attribute = null,
   page = 1,
   pageSize = 24,
 } = {}) {
   const normalizedQuery = normalizeText(searchQuery);
+  const normalizedAttr = normalizeText(attribute);
+
+  // If an iconography attribute tag is active, find all saints carrying that attribute
+  let attributeSaintIds = null;
+  if (normalizedAttr) {
+    attributeSaintIds = new Set(
+      searchableSaints
+        .filter((saint) =>
+          saint._normalizedAttributes.some(
+            (attr) =>
+              attr === normalizedAttr ||
+              attr.includes(normalizedAttr) ||
+              normalizedAttr.includes(attr)
+          )
+        )
+        .map((saint) => saint.id)
+    );
+  }
 
   // If a search query is active without an explicit saintId, find matching saint IDs first
   let matchingSaintIds = null;
@@ -170,6 +216,7 @@ export async function getArtworks({
 
   const filtered = artworksData.filter((art) => {
     if (saintId && art.saintId !== saintId) return false;
+    if (attributeSaintIds && !attributeSaintIds.has(art.saintId)) return false;
     if (type !== 'all' && art.type !== type) return false;
     if (region !== 'all' && art.region !== region) return false;
 
