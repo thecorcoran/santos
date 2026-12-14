@@ -54,5 +54,26 @@
     "alternateNames": ["San Isidro Labrador", "San Isidro", "Saint Isidore"],
     "patronage": "Farmers, agriculture, rain, and rural communities",
     "attributes": ["oxen and plow", "attendant angel", "goad", "broad-brimmed hat"]
+  },
+  {
+    "id": "santiago",
+    "primaryName": "St. James the Greater",
+    "alternateNames": ["Santiago", "Santiago Matamoros", "Saint James"],
+    "patronage": "Pilgrims, travelers, horsemen, and Spain",
+    "attributes": ["white horse", "scallop shell", "pilgrim hat", "sword"]
+  },
+  {
+    "id": "santa-barbara",
+    "primaryName": "St. Barbara",
+    "alternateNames": ["Santa Bárbara", "Santa Barbara", "Saint Barbara"],
+    "patronage": "Protection against lightning, storms, and miners",
+    "attributes": ["three-windowed tower", "chalice", "palm branch", "crown"]
+  },
+  {
+    "id": "our-lady-of-sorrows",
+    "primaryName": "Our Lady of Sorrows",
+    "alternateNames": ["Nuestra Señora de los Dolores", "Virgen de los Dolores", "Mater Dolorosa"],
+    "patronage": "Comfort in grief, endurance, and compassion",
+    "attributes": ["pierced heart", "seven daggers", "dark mantle", "folded hands"]
   }
 ]

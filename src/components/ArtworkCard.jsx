@@ -55,13 +55,25 @@ export default function ArtworkCard({ artwork, onSelect }) {
             {saintName}
           </h3>
           <p className="text-xs text-[#6B5F53] line-clamp-1 mt-0.5">
-            {artwork.medium}
+            {artwork.title || artwork.medium}
           </p>
         </div>
 
-        <div className="pt-2 border-t border-[#F2ECE1] flex items-center justify-between gap-2 text-[11px] text-[#7A6E62]">
-          <span className="truncate">{artwork.artist || 'Unknown'}</span>
-          <span className="shrink-0 font-medium text-[#5C534A]">{artwork.era}</span>
+        <div className="pt-2 border-t border-[#F2ECE1] space-y-1 text-[11px] text-[#7A6E62]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate font-medium text-[#5C534A]">
+              {artwork.sourceName}
+            </span>
+            {artwork.license && (
+              <span className="shrink-0 px-1.5 py-0.5 rounded bg-[#F3ECE1] text-[#6B5F53] text-[10px] font-medium">
+                {artwork.license}
+              </span>
+            )}
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate">{artwork.artist || 'Unknown'}</span>
+            <span className="shrink-0">{artwork.era}</span>
+          </div>
         </div>
       </div>
     </article>

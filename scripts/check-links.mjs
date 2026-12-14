@@ -75,7 +75,7 @@ function normalizeUrlForComparison(rawUrl) {
   }
 }
 
-async function fetchWithRetry(url, retries = 1) {
+async function fetchWithRetry(url, retries = 2) {
   let lastError = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
@@ -84,14 +84,19 @@ async function fetchWithRetry(url, retries = 1) {
         redirect: 'follow',
         headers: {
           'User-Agent':
-            'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+            'SantosDirectoryLinkChecker/1.0 (https://github.com/thecorcoran/santos)',
           Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
       // Drain body to release sockets cleanly
       await res.arrayBuffer().catch(() => {});
-      if (res.status >= 500 && attempt < retries) {
+      if ((res.status === 429 || res.status >= 500) && attempt < retries) {
+        const retryAfterSec = Number(res.headers.get('retry-after'));
+        const delayMs = Number.isFinite(retryAfterSec) && retryAfterSec > 0
+          ? Math.min(retryAfterSec * 1000, 10000)
+          : 1500 * (attempt + 1);
+        await new Promise((r) => setTimeout(r, delayMs));
         continue;
       }
       return { res, error: null };
@@ -117,6 +122,13 @@ async function main() {
 
     checkLocalAsset(art.id, 'thumbnailUrl', art.thumbnailUrl);
     checkLocalAsset(art.id, 'fullImageUrl', art.fullImageUrl);
+
+    if (!art.citation || typeof art.citation !== 'string' || !art.citation.trim()) {
+      errors.push(`[${art.id}] Missing archival citation`);
+    }
+    if (!art.license || typeof art.license !== 'string' || !art.license.trim()) {
+      errors.push(`[${art.id}] Missing license`);
+    }
 
     if (!art.sourceUrl || typeof art.sourceUrl !== 'string') {
       errors.push(`[${art.id}] Missing sourceUrl`);
@@ -149,9 +161,18 @@ async function main() {
   if (!offlineOnly) {
     console.log(`\nChecking ${artworksByUrl.size} external URLs...`);
 
+    const lastRequestByHost = new Map();
     for (const [url, ids] of artworksByUrl.entries()) {
+      const host = new URL(url).host;
+      const lastTs = lastRequestByHost.get(host) || 0;
+      const elapsed = Date.now() - lastTs;
+      if (elapsed < 400) {
+        await new Promise((r) => setTimeout(r, 400 - elapsed));
+      }
+      lastRequestByHost.set(host, Date.now());
+
       const idList = ids.join(', ');
-      const { res, error } = await fetchWithRetry(url, 1);
+      const { res, error } = await fetchWithRetry(url, 2);
 
       if (error) {
         const code = error.cause?.code || error.name || error.message;
