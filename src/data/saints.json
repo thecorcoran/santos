@@ -313,5 +313,12 @@
     "alternateNames": ["Santos", "Bultos", "Retablos Históricos"],
     "patronage": "Household altars, moradas, and regional devotional heritage",
     "attributes": ["hand-carved cottonwood", "gesso and natural pigments", "tinwork"]
+  },
+  {
+    "id": "santa-rosa-de-lima",
+    "primaryName": "St. Rose of Lima",
+    "alternateNames": ["Santa Rosa de Lima", "Saint Rose of Lima"],
+    "patronage": "Peru, the Americas, florists, and gardeners",
+    "attributes": ["crown of roses", "Dominican habit", "Christ Child", "anchor"]
   }
 ]
