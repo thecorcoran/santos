@@ -18,6 +18,7 @@ export const REGIONS = ['New Mexico', 'Mexico', 'Other Latino'];
 export const ARTWORK_TYPES = [
   { id: 'retablo', label: 'Retablos' },
   { id: 'santo', label: 'Bultos' },
+  { id: 'peruvian-retablo', label: 'Peruvian Retablos' },
 ];
 
 /**
@@ -120,12 +121,14 @@ export async function getSaintById(saintId) {
   const linkedArtworks = artworksData.filter((art) => art.saintId === saintId);
   const retabloCount = linkedArtworks.filter((art) => art.type === 'retablo').length;
   const santoCount = linkedArtworks.filter((art) => art.type === 'santo').length;
+  const peruvianRetabloCount = linkedArtworks.filter((art) => art.type === 'peruvian-retablo').length;
 
   return {
     ...saint,
     artworkCount: linkedArtworks.length,
     retabloCount,
     santoCount,
+    peruvianRetabloCount,
   };
 }
 
@@ -220,5 +223,6 @@ export async function getCollectionStats() {
     totalSaints: saintsData.length,
     retabloCount: artworksData.filter((art) => art.type === 'retablo').length,
     santoCount: artworksData.filter((art) => art.type === 'santo').length,
+    peruvianRetabloCount: artworksData.filter((art) => art.type === 'peruvian-retablo').length,
   };
 }

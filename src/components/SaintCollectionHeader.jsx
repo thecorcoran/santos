@@ -52,10 +52,16 @@ export default function SaintCollectionHeader({ saint, onClear }) {
               Cataloged {saint.artworkCount === 1 ? 'Example' : 'Examples'}
             </span>
           </div>
-          <div className="flex items-center gap-2 text-xs text-[#5C534A] sm:pt-1 sm:border-t sm:border-[#E6DDD0]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C534A] sm:pt-1 sm:border-t sm:border-[#E6DDD0]">
             <span>{saint.retabloCount} Retablos</span>
             <span aria-hidden="true">·</span>
             <span>{saint.santoCount} Bultos</span>
+            {saint.peruvianRetabloCount > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{saint.peruvianRetabloCount} Peruvian</span>
+              </>
+            )}
           </div>
         </div>
       </div>

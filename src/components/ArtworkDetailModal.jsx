@@ -44,6 +44,17 @@ export default function ArtworkDetailModal({
   const saint = artwork.saint;
   const saintName = saint?.primaryName || artwork.saintId;
   const isSanto = artwork.type === 'santo';
+  const isPeruvian = artwork.type === 'peruvian-retablo';
+  const typeLabel = isSanto
+    ? 'Bulto'
+    : isPeruvian
+    ? 'Peruvian Retablo (Retablo Ayacuchano)'
+    : 'Retablo';
+  const badgeColor = isSanto
+    ? 'bg-[#2F455C] text-white'
+    : isPeruvian
+    ? 'bg-[#6B3A5E] text-white'
+    : 'bg-[#A34828] text-white';
   const hasValidSourceUrl = /^https?:\/\//i.test(artwork.sourceUrl || '');
 
   return (
@@ -73,9 +84,9 @@ export default function ArtworkDetailModal({
           <div className="w-full max-w-sm aspect-[4/5] rounded-xl overflow-hidden shadow-md border border-[#DFD5C6]">
             <ArtworkImage
               src={artwork.fullImageUrl || artwork.thumbnailUrl}
-              alt={`${saintName} — ${isSanto ? 'Bulto' : 'Retablo'}`}
+              alt={`${saintName} — ${typeLabel}`}
               title={saintName}
-              subtitle={`${isSanto ? 'Bulto' : 'Retablo'} · ${artwork.region}`}
+              subtitle={`${typeLabel} · ${artwork.region}`}
               eager
               fit="contain"
               className="w-full h-full"
@@ -89,13 +100,9 @@ export default function ArtworkDetailModal({
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2 pr-8">
               <span
-                className={`px-2.5 py-0.5 rounded-md text-xs font-semibold ${
-                  isSanto
-                    ? 'bg-[#2F455C] text-white'
-                    : 'bg-[#A34828] text-white'
-                }`}
+                className={`px-2.5 py-0.5 rounded-md text-xs font-semibold ${badgeColor}`}
               >
-                {isSanto ? 'Bulto' : 'Retablo'}
+                {typeLabel}
               </span>
               <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#EFE8DC] text-[#4A413A] border border-[#E2D8C8]">
                 {artwork.region}

@@ -271,5 +271,26 @@
     "alternateNames": ["Santa Verónica", "Veil of Veronica", "Divino Rostro"],
     "patronage": "Compassion and contemplation of the Passion",
     "attributes": ["linen veil", "crown of thorns", "Holy Face"]
+  },
+  {
+    "id": "ayacucho-folk",
+    "primaryName": "Andean Devotion & Fiestas",
+    "alternateNames": ["Retablo Ayacuchano", "San Marcos", "Fiesta de las Cruces", "Nacimiento Andino"],
+    "patronage": "Andean harvest, livestock, community festivals, and household blessings",
+    "attributes": ["folding wooden box", "polychrome plaster figures", "painted floral doors", "tiered diorama"]
+  },
+  {
+    "id": "san-aniceto",
+    "primaryName": "St. Anicetus",
+    "alternateNames": ["San Aniceto", "Pope Anicetus"],
+    "patronage": "Early Church devotion and martyrdom",
+    "attributes": ["papal tiara", "cross", "palm of martyrdom"]
+  },
+  {
+    "id": "san-calixto",
+    "primaryName": "St. Callistus",
+    "alternateNames": ["San Calixto", "Pope Callistus I"],
+    "patronage": "Cemetery workers and steadfast faith",
+    "attributes": ["papal vestments", "cross", "palm branch"]
   }
 ]

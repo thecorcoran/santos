@@ -17,6 +17,7 @@ const TOP_TABS = [
   { id: 'all', label: 'All' },
   { id: 'retablo', label: 'Retablos' },
   { id: 'santo', label: 'Bultos' },
+  { id: 'peruvian-retablo', label: 'Peruvian Retablos' },
 ];
 
 export default function App() {
@@ -190,7 +191,9 @@ export default function App() {
                   ? stats?.totalArtworks
                   : tab.id === 'retablo'
                   ? stats?.retabloCount
-                  : stats?.santoCount;
+                  : tab.id === 'santo'
+                  ? stats?.santoCount
+                  : stats?.peruvianRetabloCount;
 
               return (
                 <button
