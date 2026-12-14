@@ -54,11 +54,28 @@ const searchableSaints = saintsData.map((saint) => ({
 }));
 
 /**
- * Hydrates an artwork row with its parent saint metadata (analogous to a SQL LEFT JOIN).
+ * Resolves local public asset paths against Vite's BASE_URL (e.g., `/santos/` on GitHub Pages)
+ * while leaving external http(s) and data URLs untouched.
+ */
+function resolveAssetUrl(url) {
+  if (!url) return url;
+  if (/^(https?:)?\/\//i.test(url) || url.startsWith('data:')) {
+    return url;
+  }
+  const base = (import.meta.env?.BASE_URL || '/').replace(/\/$/, '');
+  const cleanPath = url.replace(/^\/+/, '');
+  return `${base}/${cleanPath}`;
+}
+
+/**
+ * Hydrates an artwork row with its parent saint metadata (analogous to a SQL LEFT JOIN)
+ * and resolves local image paths against the configured base URL.
  */
 function hydrateArtwork(artwork) {
   return {
     ...artwork,
+    thumbnailUrl: resolveAssetUrl(artwork.thumbnailUrl),
+    fullImageUrl: resolveAssetUrl(artwork.fullImageUrl),
     saint: saintMap.get(artwork.saintId) || null,
   };
 }
