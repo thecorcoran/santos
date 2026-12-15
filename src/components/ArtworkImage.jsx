@@ -16,11 +16,9 @@ export default function ArtworkImage({
   fit = 'cover',
 }) {
   const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     setHasError(false);
-    setIsLoaded(false);
   }, [src]);
 
   if (!src || hasError) {
@@ -48,19 +46,13 @@ export default function ArtworkImage({
 
   return (
     <div className={`relative overflow-hidden bg-[#EFE8DC] ${className}`}>
-      {!isLoaded && (
-        <div className="absolute inset-0 animate-pulse bg-[#EAE2D4]" aria-hidden="true" />
-      )}
       <img
         src={src}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        onLoad={() => setIsLoaded(true)}
         onError={() => setHasError(true)}
-        className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-opacity duration-300 ${
-          isLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
       />
     </div>
   );

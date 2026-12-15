@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Loader2, BookMarked, ChevronDown, Sparkles, X } from 'lucide-react';
 import {
   getSaints,
@@ -46,6 +46,7 @@ export default function App() {
 
   // Modal state
   const [activeArtwork, setActiveArtwork] = useState(null);
+  const resultsRef = useRef(null);
 
   // Initial directory metadata load
   useEffect(() => {
@@ -94,7 +95,6 @@ export default function App() {
   // Fetch page 1 whenever filters, search, attribute, or pageSize change
   useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
     setPage(1);
 
     getArtworks({
@@ -149,6 +149,9 @@ export default function App() {
       setActiveRegion('all');
       setSearchQuery('');
       setActiveAttribute(null);
+      requestAnimationFrame(() => {
+        resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
   }
 
@@ -268,14 +271,17 @@ export default function App() {
           onSelectSaint={handleSelectSaint}
         />
 
-        {/* Saint Collection View Banner */}
-        {selectedSaint && (
-          <SaintCollectionHeader
-            saint={selectedSaint}
-            onClear={() => setSelectedSaintId(null)}
-            onSelectAttribute={handleSelectAttribute}
-          />
-        )}
+        {/* Results anchor for smooth scroll on saint selection */}
+        <div ref={resultsRef} className="scroll-mt-36">
+          {/* Saint Collection View Banner */}
+          {selectedSaint && (
+            <SaintCollectionHeader
+              saint={selectedSaint}
+              onClear={() => setSelectedSaintId(null)}
+              onSelectAttribute={handleSelectAttribute}
+            />
+          )}
+        </div>
 
         {/* Active Iconography Attribute Banner */}
         {activeAttribute && (
