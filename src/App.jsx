@@ -144,11 +144,11 @@ export default function App() {
 
   function handleSelectSaint(saintId) {
     setSelectedSaintId(saintId);
+    setActiveTab('all');
+    setActiveRegion('all');
+    setSearchQuery('');
+    setActiveAttribute(null);
     if (saintId) {
-      setActiveTab('all');
-      setActiveRegion('all');
-      setSearchQuery('');
-      setActiveAttribute(null);
       requestAnimationFrame(() => {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
