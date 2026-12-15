@@ -145,6 +145,8 @@ export default function App() {
   function handleSelectSaint(saintId) {
     setSelectedSaintId(saintId);
     if (saintId) {
+      setActiveTab('all');
+      setActiveRegion('all');
       setSearchQuery('');
       setActiveAttribute(null);
     }
@@ -153,6 +155,8 @@ export default function App() {
   function handleSelectAttribute(attribute) {
     setActiveAttribute(attribute);
     setSelectedSaintId(null);
+    setActiveTab('all');
+    setActiveRegion('all');
     setSearchQuery('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
