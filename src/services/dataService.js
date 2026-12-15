@@ -28,7 +28,8 @@ export const ARTWORK_TYPES = [
  * @param {string} value
  * @returns {string}
  */
-export function normalizeText(value = '') {
+export function normalizeText(value) {
+  if (value == null) return '';
   return String(value)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
