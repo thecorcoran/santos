@@ -15,6 +15,8 @@ export default function FilterBar({
   activeRegion,
   onRegionChange,
   showTypeSubfilter,
+  typeCounts,
+  regionCounts,
   totalCount,
   shownCount,
   pageSize,
@@ -37,28 +39,61 @@ export default function FilterBar({
             <button
               type="button"
               onClick={() => onTypeChange('all')}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
                 activeType === 'all'
                   ? 'bg-[#231F1D] text-white'
                   : 'bg-[#F5EFE6] text-[#5C534A] hover:bg-[#EAE1D3]'
               }`}
             >
-              All Types
+              <span>All Types</span>
+              {typeof typeCounts?.all === 'number' && (
+                <span
+                  className={`px-1.5 py-0.2 rounded-full text-[10px] font-semibold ${
+                    activeType === 'all'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-[#E8DFD1] text-[#6B5F53]'
+                  }`}
+                >
+                  {typeCounts.all}
+                </span>
+              )}
             </button>
-            {ARTWORK_TYPES.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => onTypeChange(t.id)}
-                className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
-                  activeType === t.id
-                    ? 'bg-[#231F1D] text-white'
-                    : 'bg-[#F5EFE6] text-[#5C534A] hover:bg-[#EAE1D3]'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
+            {ARTWORK_TYPES.map((t) => {
+              const count = typeCounts?.[t.id];
+              const isSelected = activeType === t.id;
+              const isEmpty = typeof count === 'number' && count === 0 && !isSelected;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  disabled={isEmpty}
+                  onClick={() => onTypeChange(t.id)}
+                  title={isEmpty ? `No ${t.label.toLowerCase()} in current selection` : undefined}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition ${
+                    isSelected
+                      ? 'bg-[#231F1D] text-white cursor-pointer'
+                      : isEmpty
+                      ? 'bg-[#F7F3EC] text-[#B0A496] cursor-not-allowed opacity-60'
+                      : 'bg-[#F5EFE6] text-[#5C534A] hover:bg-[#EAE1D3] cursor-pointer'
+                  }`}
+                >
+                  <span>{t.label}</span>
+                  {typeof count === 'number' && (
+                    <span
+                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-semibold ${
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : isEmpty
+                          ? 'bg-[#EFE9DF] text-[#B0A496]'
+                          : 'bg-[#E8DFD1] text-[#6B5F53]'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -68,28 +103,61 @@ export default function FilterBar({
           <button
             type="button"
             onClick={() => onRegionChange('all')}
-            className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
               activeRegion === 'all'
                 ? 'bg-[#A34828] text-white'
                 : 'bg-[#F5EFE6] text-[#5C534A] hover:bg-[#EAE1D3]'
             }`}
           >
-            All Regions
+            <span>All Regions</span>
+            {typeof regionCounts?.all === 'number' && (
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] font-semibold ${
+                  activeRegion === 'all'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[#E8DFD1] text-[#6B5F53]'
+                }`}
+              >
+                {regionCounts.all}
+              </span>
+            )}
           </button>
-          {REGIONS.map((region) => (
-            <button
-              key={region}
-              type="button"
-              onClick={() => onRegionChange(region)}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
-                activeRegion === region
-                  ? 'bg-[#A34828] text-white'
-                  : 'bg-[#F5EFE6] text-[#5C534A] hover:bg-[#EAE1D3]'
-              }`}
-            >
-              {region}
-            </button>
-          ))}
+          {REGIONS.map((region) => {
+            const count = regionCounts?.[region];
+            const isSelected = activeRegion === region;
+            const isEmpty = typeof count === 'number' && count === 0 && !isSelected;
+            return (
+              <button
+                key={region}
+                type="button"
+                disabled={isEmpty}
+                onClick={() => onRegionChange(region)}
+                title={isEmpty ? `No ${region} works in current selection` : undefined}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition ${
+                  isSelected
+                    ? 'bg-[#A34828] text-white cursor-pointer'
+                    : isEmpty
+                    ? 'bg-[#F7F3EC] text-[#B0A496] cursor-not-allowed opacity-60'
+                    : 'bg-[#F5EFE6] text-[#5C534A] hover:bg-[#EAE1D3] cursor-pointer'
+                }`}
+              >
+                <span>{region}</span>
+                {typeof count === 'number' && (
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-semibold ${
+                      isSelected
+                        ? 'bg-white/20 text-white'
+                        : isEmpty
+                        ? 'bg-[#EFE9DF] text-[#B0A496]'
+                        : 'bg-[#E8DFD1] text-[#6B5F53]'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {hasActiveFilters && (

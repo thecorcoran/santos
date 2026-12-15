@@ -5,6 +5,7 @@ import {
   getSaintById,
   getSaintsByAttribute,
   getArtworks,
+  getFilterFacets,
   getCollectionStats,
 } from './services/dataService';
 import SaintSearchBar from './components/SaintSearchBar';
@@ -39,6 +40,7 @@ export default function App() {
   const [attributeSaints, setAttributeSaints] = useState([]);
   const [stats, setStats] = useState(null);
   const [artworks, setArtworks] = useState([]);
+  const [facets, setFacets] = useState({ typeCounts: null, regionCounts: null });
   const [totalArtworks, setTotalArtworks] = useState(0);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -97,19 +99,29 @@ export default function App() {
     let cancelled = false;
     setPage(1);
 
-    getArtworks({
-      saintId: selectedSaintId,
-      type: activeTab,
-      region: activeRegion,
-      searchQuery: selectedSaintId ? '' : searchQuery,
-      attribute: activeAttribute,
-      page: 1,
-      pageSize,
-    }).then((result) => {
+    Promise.all([
+      getArtworks({
+        saintId: selectedSaintId,
+        type: activeTab,
+        region: activeRegion,
+        searchQuery: selectedSaintId ? '' : searchQuery,
+        attribute: activeAttribute,
+        page: 1,
+        pageSize,
+      }),
+      getFilterFacets({
+        saintId: selectedSaintId,
+        type: activeTab,
+        region: activeRegion,
+        searchQuery: selectedSaintId ? '' : searchQuery,
+        attribute: activeAttribute,
+      }),
+    ]).then(([result, facetCounts]) => {
       if (!cancelled) {
         setArtworks(result.items);
         setTotalArtworks(result.total);
         setHasMore(result.hasMore);
+        setFacets(facetCounts);
         setIsLoading(false);
       }
     });
@@ -342,6 +354,8 @@ export default function App() {
           activeRegion={activeRegion}
           onRegionChange={setActiveRegion}
           showTypeSubfilter={Boolean(selectedSaintId)}
+          typeCounts={facets.typeCounts}
+          regionCounts={facets.regionCounts}
           totalCount={totalArtworks}
           shownCount={artworks.length}
           pageSize={pageSize}
@@ -420,8 +434,18 @@ export default function App() {
           <p>
             Santos &amp; Retablos Pictorial Directory · New Mexico, Mexican &amp; Latino Devotional Art
           </p>
-          <p>
-            Normalized two-table architecture ready for Supabase / PostgreSQL scaling
+          <p className="font-mono text-[11px] text-[#8E8174]">
+            Build {typeof __BUILD_COMMIT__ !== 'undefined' ? __BUILD_COMMIT__ : 'dev'} ·{' '}
+            {typeof __BUILD_TIME__ !== 'undefined'
+              ? new Date(__BUILD_TIME__).toLocaleString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  timeZoneName: 'short',
+                })
+              : 'local'}
           </p>
         </div>
       </footer>

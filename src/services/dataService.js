@@ -250,6 +250,85 @@ export async function getArtworks({
 }
 
 /**
+ * Computes live cross-filtered facet counts for Type and Region filter buttons
+ * given the current saint, attribute, search query, and complementary filter.
+ */
+export async function getFilterFacets({
+  saintId = null,
+  type = 'all',
+  region = 'all',
+  searchQuery = '',
+  attribute = null,
+} = {}) {
+  const normalizedQuery = normalizeText(searchQuery);
+  const normalizedAttr = normalizeText(attribute);
+
+  let attributeSaintIds = null;
+  if (normalizedAttr) {
+    attributeSaintIds = new Set(
+      searchableSaints
+        .filter((saint) =>
+          saint._normalizedAttributes.some(
+            (attr) =>
+              attr === normalizedAttr ||
+              attr.includes(normalizedAttr) ||
+              normalizedAttr.includes(attr)
+          )
+        )
+        .map((saint) => saint.id)
+    );
+  }
+
+  let matchingSaintIds = null;
+  if (normalizedQuery && !saintId) {
+    matchingSaintIds = new Set(
+      searchableSaints
+        .filter((saint) =>
+          saint._normalizedNames.some((name) => name.includes(normalizedQuery))
+        )
+        .map((saint) => saint.id)
+    );
+  }
+
+  const baseMatches = artworksData.filter((art) => {
+    if (saintId && art.saintId !== saintId) return false;
+    if (attributeSaintIds && !attributeSaintIds.has(art.saintId)) return false;
+    if (matchingSaintIds) {
+      const matchesSaint = matchingSaintIds.has(art.saintId);
+      const matchesMeta =
+        normalizeText(art.medium).includes(normalizedQuery) ||
+        normalizeText(art.artist).includes(normalizedQuery) ||
+        normalizeText(art.region).includes(normalizedQuery);
+      if (!matchesSaint && !matchesMeta) return false;
+    }
+    return true;
+  });
+
+  // Type counts respect the active region (so switching type shows exact hits for current region)
+  const typeCounts = { all: 0, retablo: 0, santo: 0, 'peruvian-retablo': 0 };
+  for (const art of baseMatches) {
+    if (region !== 'all' && art.region !== region) continue;
+    typeCounts.all += 1;
+    if (typeCounts[art.type] !== undefined) {
+      typeCounts[art.type] += 1;
+    }
+  }
+
+  // Region counts respect the active type (so switching region shows exact hits for current type)
+  const regionCounts = { all: 0 };
+  for (const r of REGIONS) regionCounts[r] = 0;
+  for (const art of baseMatches) {
+    if (type !== 'all' && art.type !== type) continue;
+    regionCounts.all += 1;
+    if (regionCounts[art.region] !== undefined) {
+      regionCounts[art.region] += 1;
+    }
+  }
+
+  return { typeCounts, regionCounts };
+}
+
+/**
  * Fetches a single artwork record hydrated with its linked saint.
  *
  * @param {string} id
