@@ -1,0 +1,602 @@
+[
+ {
+  "ngaId": "18192",
+  "title": "Detail of Painting on Altar Panel",
+  "artist": "Emery Gellert",
+  "date": "c. 1936",
+  "accession": "1943.8.5992",
+  "iiif": "https://api.nga.gov/iiif/d48933f7-fd04-41f3-93ac-3802858d1139"
+ },
+ {
+  "ngaId": "18733",
+  "title": "Lunette from Altar-Church at Llano Quemado Altar Rail-Church at Sanctuario, Chimayo",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6533",
+  "iiif": "https://api.nga.gov/iiif/cb548663-1260-40c7-94bf-423d64f1dcaf"
+ },
+ {
+  "ngaId": "18880",
+  "title": "Panels from Tin Frames and Nichos",
+  "artist": "E. Boyd",
+  "date": "c. 1936",
+  "accession": "1943.8.6680",
+  "iiif": "https://api.nga.gov/iiif/c2b38c24-f6a9-4e98-b1de-b628e8ad7b9a"
+ },
+ {
+  "ngaId": "18881",
+  "title": "Nicho",
+  "artist": "Margery Parish",
+  "date": "c. 1937",
+  "accession": "1943.8.6681",
+  "iiif": "https://api.nga.gov/iiif/62e1e43f-17e0-4610-91a2-468815f2adaa",
+  "originalSize": "22\"high; 4\"deep; 16 1/2\"wide"
+ },
+ {
+  "ngaId": "18892",
+  "title": "Hand Drawn Guadalupe in Tin Form",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6692",
+  "iiif": "https://api.nga.gov/iiif/97613011-4698-4c84-a325-0d404d7ddeb7"
+ },
+ {
+  "ngaId": "18933",
+  "title": "Tin Nicho Containing Guadalupe Bulto",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1936",
+  "accession": "1943.8.6733",
+  "iiif": "https://api.nga.gov/iiif/52ae1225-e4b8-4ea6-9ece-324c7e570ea2"
+ },
+ {
+  "ngaId": "18962",
+  "title": "Penetente Death Cart & Death Figure",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6762",
+  "iiif": "https://api.nga.gov/iiif/b6166ebb-f27d-4a8d-a723-f063e194b1c6",
+  "originalSize": "Cart 4' from wheel to wheel"
+ },
+ {
+  "ngaId": "18963",
+  "title": "Figure of Death \"Muerto\"",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6763",
+  "iiif": "https://api.nga.gov/iiif/59c2f3e0-7470-414d-951b-566b3b5130fe",
+  "originalSize": "About 1 yard long"
+ },
+ {
+  "ngaId": "18964",
+  "title": "\"El Muerto\" Death Figure and Cart",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6764",
+  "iiif": "https://api.nga.gov/iiif/91e88a4b-7087-4616-89d3-ffefb425c692",
+  "originalSize": "Approximately 5' high"
+ },
+ {
+  "ngaId": "18965",
+  "title": "Christ in Sepulchre",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6765",
+  "iiif": "https://api.nga.gov/iiif/a31ac80c-ddc2-45c6-94f2-902932437f2e"
+ },
+ {
+  "ngaId": "18966",
+  "title": "Crucifix - From the Vicinity of Mora",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6766",
+  "iiif": "https://api.nga.gov/iiif/49ba5e60-d2a6-4aba-b125-29d95f306076"
+ },
+ {
+  "ngaId": "18968",
+  "title": "Wooden Painted Christo",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6768",
+  "iiif": "https://api.nga.gov/iiif/61d98c09-2c8b-4346-9544-a319da7cce4e",
+  "originalSize": "c. 15\" high"
+ },
+ {
+  "ngaId": "18969",
+  "title": "Wooden Christo, Painted (Front view)",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6769",
+  "iiif": "https://api.nga.gov/iiif/a33a38d6-e2b5-4edf-be17-92b46887ab22",
+  "originalSize": "5'high"
+ },
+ {
+  "ngaId": "18970",
+  "title": "Wooden Christo, Painted (Side view)",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6770",
+  "iiif": "https://api.nga.gov/iiif/98819243-64e6-4f7e-a9a1-946ed1f3af43",
+  "originalSize": "5'high"
+ },
+ {
+  "ngaId": "18971",
+  "title": "Painted Wooden Crucifix",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1939",
+  "accession": "1943.8.6771",
+  "iiif": "https://api.nga.gov/iiif/a67e02a5-360b-4341-adcd-37f422c8f12a",
+  "originalSize": "2/3 actual size"
+ },
+ {
+  "ngaId": "18973",
+  "title": "Crucifix, from Vicinity of Taos",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6773",
+  "iiif": "https://api.nga.gov/iiif/0c9ff1a9-fb85-43f4-aa37-831797cc89a1",
+  "originalSize": "1/3 actual size"
+ },
+ {
+  "ngaId": "18974",
+  "title": "Cristo, Carved and Painted, on Black Carved Wooden Cross",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6774",
+  "iiif": "https://api.nga.gov/iiif/fa804fef-f583-4a3e-a96e-25838a16241e",
+  "originalSize": "13x15 inches"
+ },
+ {
+  "ngaId": "18981",
+  "title": "Santa (One of Eight Virgins) Front View",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6781",
+  "iiif": "https://api.nga.gov/iiif/dcaeb768-d7ab-41c2-b9bc-d05bd0674e34",
+  "originalSize": "Approximately 4 1/2'high"
+ },
+ {
+  "ngaId": "18982",
+  "title": "Santa (One of Eight Virgins) Side View",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6782",
+  "iiif": "https://api.nga.gov/iiif/a494efc2-0bb7-45a4-9fd2-b1d1d919cb15",
+  "originalSize": "Approximately 4 1/2'high"
+ },
+ {
+  "ngaId": "18988",
+  "title": "Head of Guadalupe",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1938",
+  "accession": "1943.8.6788",
+  "iiif": "https://api.nga.gov/iiif/e7218153-c32e-44eb-b5da-384bc9ef2517",
+  "originalSize": "Head 3 times actual size. Entire bulto 17\"tall"
+ },
+ {
+  "ngaId": "18991",
+  "title": "Large Painted Wooden Saint-Virgin Mary",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6791",
+  "iiif": "https://api.nga.gov/iiif/cbf5badd-8830-4f94-8078-c00a1b1e3fac",
+  "originalSize": "Approximately 25\"tall"
+ },
+ {
+  "ngaId": "19014",
+  "title": "Lunette and Detail from Altar Church at Sanctuario, Chimayo",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6814",
+  "iiif": "https://api.nga.gov/iiif/13c07936-b056-4fb4-aae0-a99f7bc9ceb3"
+ },
+ {
+  "ngaId": "19015",
+  "title": "Retabla of the Trinity",
+  "artist": "E. Boyd",
+  "date": "c. 1936",
+  "accession": "1943.8.6815",
+  "iiif": "https://api.nga.gov/iiif/f54dd534-b099-4857-9378-9ec5c89afc90",
+  "originalSize": "40 1/2\" x 22\""
+ },
+ {
+  "ngaId": "19018",
+  "title": "Detail of Panel from Reredos, Church of Sanctuario at Chimayo",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6818",
+  "iiif": "https://api.nga.gov/iiif/9f9e25ba-b4a0-47dc-b825-1cc377f6a61a"
+ },
+ {
+  "ngaId": "19019",
+  "title": "Detail from Main Reredos at Sanctuario Church, Chimayo",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6819",
+  "iiif": "https://api.nga.gov/iiif/67bd82aa-f370-4e1a-a398-aecf7155e87e"
+ },
+ {
+  "ngaId": "19020",
+  "title": "Main Reredos in Santa Cruz Church, Santa Fe County",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6820",
+  "iiif": "https://api.nga.gov/iiif/c1ab5641-4063-42b6-aa6e-d6c609eab4c9",
+  "originalSize": "20'high"
+ },
+ {
+  "ngaId": "19021",
+  "title": "Companion Panel from Main Reredos, Church of Sanctuario, Chimayo",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6821",
+  "iiif": "https://api.nga.gov/iiif/d014cfc6-7bb9-4c3b-9823-5f7764a35d87"
+ },
+ {
+  "ngaId": "19022",
+  "title": "Laguna Main Altarpiece",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6822",
+  "iiif": "https://api.nga.gov/iiif/827477ab-e29e-4de6-a19e-fde48dafefc4",
+  "originalSize": "13'high; 14'wide"
+ },
+ {
+  "ngaId": "19025",
+  "title": "The Christ Child-Retalba El Nino Perdido, (The Lost Child) a Retabla",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6825",
+  "iiif": "https://api.nga.gov/iiif/29a7bac6-cfc7-44fd-9429-6693f69f042b"
+ },
+ {
+  "ngaId": "19036",
+  "title": "Santa Clara de Asis",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.6836",
+  "iiif": "https://api.nga.gov/iiif/ffc3ccf4-e061-4308-bea7-897d1d0d2e46"
+ },
+ {
+  "ngaId": "19043",
+  "title": "Panel from Altar Piece of San Antonio",
+  "artist": "E. Boyd",
+  "date": "c. 1936",
+  "accession": "1943.8.6843",
+  "iiif": "https://api.nga.gov/iiif/f0f29214-a03d-4efa-8753-e24ab9f5ded5",
+  "originalSize": "36\"high=panel"
+ },
+ {
+  "ngaId": "19048",
+  "title": "San Buenaventura",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.6848",
+  "iiif": "https://api.nga.gov/iiif/3b44a0e5-3ecc-4854-8265-11e93498852c"
+ },
+ {
+  "ngaId": "19049",
+  "title": "St. Joseph",
+  "artist": "E. Boyd and Fritz Broeske",
+  "date": "1936",
+  "accession": "1943.8.6849",
+  "iiif": "https://api.nga.gov/iiif/3fc8279a-6bbe-42df-a2a8-3631e272cfcb"
+ },
+ {
+  "ngaId": "19050",
+  "title": "Panel from Altar Piece of San Antonio",
+  "artist": "E. Boyd",
+  "date": "c. 1936",
+  "accession": "1943.8.6850",
+  "iiif": "https://api.nga.gov/iiif/b3322454-fc4c-47d9-9a99-0df51fab817a",
+  "originalSize": "36\"high"
+ },
+ {
+  "ngaId": "19052",
+  "title": "St. John Nepomucene-Painted on Buffalo Hide Prior to 1800",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6852",
+  "iiif": "https://api.nga.gov/iiif/66eed7fe-9e4e-4dbb-93b0-21566881d955",
+  "originalSize": "75\"high x 43\"wide (accd. to verso of rend.)"
+ },
+ {
+  "ngaId": "19053",
+  "title": "Detail from Large Altar on East Wall of Sanctuario Church at Chimayo. St. Christopher",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6853",
+  "iiif": "https://api.nga.gov/iiif/16e0c298-9899-4b18-84fa-44b6deca0fa1"
+ },
+ {
+  "ngaId": "19054",
+  "title": "St. John Nepomucene-Painted on Buffalo Hide Prior to 1800",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6854",
+  "iiif": "https://api.nga.gov/iiif/8bc02bf5-1368-4e97-a19e-a3a45b3b4350"
+ },
+ {
+  "ngaId": "19062",
+  "title": "Retabla of Holy Ghost",
+  "artist": "E. Boyd",
+  "date": "c. 1936",
+  "accession": "1943.8.6862",
+  "iiif": "https://api.nga.gov/iiif/455d8fa2-e90d-48fe-992a-0604317d26cb"
+ },
+ {
+  "ngaId": "19063",
+  "title": "Retabla of Holy Ghost",
+  "artist": "E. Boyd",
+  "date": "c. 1936",
+  "accession": "1943.8.6863",
+  "iiif": "https://api.nga.gov/iiif/2828acd2-3cf8-4265-9559-5b65b11efc6e"
+ },
+ {
+  "ngaId": "19096",
+  "title": "Small Statue of Guadalupe Cut in Stone",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6896",
+  "iiif": "https://api.nga.gov/iiif/832930ca-550d-47a4-9cc6-5b946c2c6ba0",
+  "originalSize": "2 1/2\" x 3\""
+ },
+ {
+  "ngaId": "19138",
+  "title": "San Acacio",
+  "artist": "Margery Parish",
+  "date": "c. 1938",
+  "accession": "1943.8.6938",
+  "iiif": "https://api.nga.gov/iiif/ac908584-8934-4c5e-89d6-b270e1cbc9d7",
+  "originalSize": "28\"x22\""
+ },
+ {
+  "ngaId": "19145",
+  "title": "Saint George & the Dragon, Carved Out of Section of Plank - Painted",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1938",
+  "accession": "1943.8.6945",
+  "iiif": "https://api.nga.gov/iiif/fe7f9ddc-5e95-4b9c-bc9a-e1bb8b47c4a6"
+ },
+ {
+  "ngaId": "19151",
+  "title": "Crucifix",
+  "artist": "Carl O'Bergh",
+  "date": "1938",
+  "accession": "1943.8.6951",
+  "iiif": "https://api.nga.gov/iiif/3ee8081d-d586-48fb-8d9e-c3fab5692a20",
+  "originalSize": "17 1/2\"high; 12\"wide"
+ },
+ {
+  "ngaId": "19152",
+  "title": "Crucifix",
+  "artist": "Carl O'Bergh",
+  "date": "1939",
+  "accession": "1943.8.6952",
+  "iiif": "https://api.nga.gov/iiif/4ffcd6f9-ea1f-4cda-b3e4-c0a94e57f58c",
+  "originalSize": "23\"high 16 1/2\"wide at cross; 11 1/2\"wide, base"
+ },
+ {
+  "ngaId": "19164",
+  "title": "Penitente Cross, Carved Wood",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1937",
+  "accession": "1943.8.6964",
+  "iiif": "https://api.nga.gov/iiif/ac32016d-e50c-493d-a816-af5fbdfc7391"
+ },
+ {
+  "ngaId": "19169",
+  "title": "Wooden Santa",
+  "artist": "Syrena Swanson",
+  "date": "c. 1940",
+  "accession": "1943.8.6969",
+  "iiif": "https://api.nga.gov/iiif/a22fde5f-058d-4703-9b07-3412188e20a1",
+  "originalSize": "c. 18\"high"
+ },
+ {
+  "ngaId": "19180",
+  "title": "San Miguel - The Archangel and Satan",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.6980",
+  "iiif": "https://api.nga.gov/iiif/1befe2a6-ab51-4e2c-958f-e9e6239a3183"
+ },
+ {
+  "ngaId": "19894",
+  "title": "Death Angel and Cart",
+  "artist": "Eldora P. Lorenzini",
+  "date": "1937",
+  "accession": "1943.8.7696",
+  "iiif": "https://api.nga.gov/iiif/9c3e3c24-4144-4132-8cfc-2e5f28c30e9d",
+  "originalSize": "49 1/2\" high; 22 1/2\" deep"
+ },
+ {
+  "ngaId": "19956",
+  "title": "Wooden Coffin and Penitente Santo Entierro (Penitent Saint in Earth)",
+  "artist": "Eldora P. Lorenzini",
+  "date": "1937",
+  "accession": "1943.8.7758",
+  "iiif": "https://api.nga.gov/iiif/812a7f99-77e8-4858-8d2b-78960d7df3ed",
+  "originalSize": "Christ: 5'7\" long; coffin: 4'1\" high; 2'5 1/2\" wide; 9'6\" long"
+ },
+ {
+  "ngaId": "26339",
+  "title": "St. George (Painted on Deerskin)",
+  "artist": "E. Boyd",
+  "date": "1935/1942",
+  "accession": "1943.8.14248",
+  "iiif": "https://api.nga.gov/iiif/d6f56f97-0fb1-423b-9380-1f1cd89e0613"
+ },
+ {
+  "ngaId": "28621",
+  "title": "Painting of St. Liberata",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1939",
+  "accession": "1943.8.16530",
+  "iiif": "https://api.nga.gov/iiif/3d616072-bb19-469f-8aa1-371269e04f4d"
+ },
+ {
+  "ngaId": "28629",
+  "title": "Head of San Jose",
+  "artist": "Majel G. Claflin",
+  "date": "c. 1939",
+  "accession": "1943.8.16538",
+  "iiif": "https://api.nga.gov/iiif/192b27f3-9fee-4e00-897e-07aff45d1f3c"
+ },
+ {
+  "ngaId": "28630",
+  "title": "Retabla",
+  "artist": "Alfonso Mirabal",
+  "date": "c. 1936",
+  "accession": "1943.8.16539",
+  "iiif": "https://api.nga.gov/iiif/e8725ac8-3cf8-4b84-b0bd-ffcf1026913e"
+ },
+ {
+  "ngaId": "28731",
+  "title": "Penitent Christ",
+  "artist": "Eldora P. Lorenzini",
+  "date": "1937",
+  "accession": "1943.8.16640",
+  "iiif": "https://api.nga.gov/iiif/607e6175-d99a-4ab3-b59a-0a0b18f64833",
+  "originalSize": "57\" high"
+ },
+ {
+  "ngaId": "75475",
+  "title": "Plate 34: Our Lady of Light",
+  "artist": "American 20th Century",
+  "date": "1934/1942",
+  "accession": "1943.8.9298",
+  "iiif": "https://api.nga.gov/iiif/d97e79e3-8b72-4be1-aa8d-c14faa902466"
+ },
+ {
+  "ngaId": "75477",
+  "title": "Plate 32: Our Lady of Guadalupe",
+  "artist": "American 20th Century",
+  "date": "1934/1942",
+  "accession": "1943.8.9301",
+  "iiif": "https://api.nga.gov/iiif/265a27c6-8639-4f9d-a6ec-6ed7068be89f"
+ },
+ {
+  "ngaId": "75483",
+  "title": "Plate 28: The Holy Family",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.9306",
+  "iiif": "https://api.nga.gov/iiif/83ccd9ef-b6fb-4b69-8937-32f3f71a4e14"
+ },
+ {
+  "ngaId": "75496",
+  "title": "Plate 14: Main Altarpiece, Chimayo",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.9318",
+  "iiif": "https://api.nga.gov/iiif/2a3c78d4-f15d-48de-97ac-4193493ec714"
+ },
+ {
+  "ngaId": "75504",
+  "title": "Plate 7: Our Lady of Mt. Carmel",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.9325",
+  "iiif": "https://api.nga.gov/iiif/5e4087d3-c573-4c0e-947f-c80724616734"
+ },
+ {
+  "ngaId": "75521",
+  "title": "Plate 4: Christ in the Sepulchre",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.9335",
+  "iiif": "https://api.nga.gov/iiif/d370057d-52e2-4e63-83a7-2081700b6a48"
+ },
+ {
+  "ngaId": "75522",
+  "title": "Plate 5: Main Altarpiece, Santa Cruz",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.9336",
+  "iiif": "https://api.nga.gov/iiif/c84510c6-170e-4a64-bf5c-f421644c8c09"
+ },
+ {
+  "ngaId": "75523",
+  "title": "Plate 7: Our Lady of Mt. Carmel",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.9337",
+  "iiif": "https://api.nga.gov/iiif/fab968e8-f928-4820-9fb0-e293ab72927c"
+ },
+ {
+  "ngaId": "75527",
+  "title": "Plate 14: Main Altarpiece, Chimayo",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.9341",
+  "iiif": "https://api.nga.gov/iiif/2f76988b-23bf-4cbe-b105-41c7e27cfd6d"
+ },
+ {
+  "ngaId": "75924",
+  "title": "Plate 6: Chapel Altarpiece, Santa Cruz",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.18075",
+  "iiif": "https://api.nga.gov/iiif/f5e95e74-696f-453f-a6ae-77c5884f66c3"
+ },
+ {
+  "ngaId": "75925",
+  "title": "Plate 5: Main Altarpiece, Santa Cruz",
+  "artist": "American 20th Century",
+  "date": "1935/1942",
+  "accession": "1943.8.18076",
+  "iiif": "https://api.nga.gov/iiif/9d902ca2-be45-4eb6-925a-d9c4d886f687"
+ },
+ {
+  "ngaId": "19042",
+  "title": "Wall Hanging of Santa Barbara",
+  "artist": "E. Boyd",
+  "date": "c. 1936",
+  "accession": "1943.8.6842",
+  "iiif": "https://api.nga.gov/iiif/322e1a1f-ad76-4efe-b654-67cd66b0885d",
+  "originalSize": "49 1/2\"x40\""
+ },
+ {
+  "ngaId": "18837",
+  "title": "Shrine",
+  "artist": "Emile Cero",
+  "date": "c. 1938",
+  "accession": "1943.8.6637",
+  "iiif": "https://api.nga.gov/iiif/18b9102b-46d5-4e52-b81a-16d2e2a3678c",
+  "originalSize": "37 1/2\"high (incl. cross); 28\"wide, front; 31\"wide, back"
+ },
+ {
+  "ngaId": "18994",
+  "title": "Head of Carved Figure with Tin Crown",
+  "artist": "Majel G. Claflin",
+  "date": "1935/1942",
+  "accession": "1943.8.6794",
+  "iiif": "https://api.nga.gov/iiif/5783700d-146c-43f7-9942-3f69d894e4a0"
+ },
+ {
+  "ngaId": "19001",
+  "title": "Immaculate Conception",
+  "artist": "Majel G. Claflin",
+  "date": "1935/1942",
+  "accession": "1943.8.6801",
+  "iiif": "https://api.nga.gov/iiif/1ad72439-8832-4023-8dd3-5cc60a4fa3e3"
+ },
+ {
+  "ngaId": "19128",
+  "title": "Immaculate Conception",
+  "artist": "Majel G. Claflin",
+  "date": "1935/1942",
+  "accession": "1943.8.6928",
+  "iiif": "https://api.nga.gov/iiif/ad4787f2-e191-44e3-bc1b-48245f6284de",
+  "originalSize": "21\" high"
+ },
+ {
+  "ngaId": "19154",
+  "title": "Nuestra Senora",
+  "artist": "Polly Duncan",
+  "date": "1938",
+  "accession": "1943.8.6954",
+  "iiif": "https://api.nga.gov/iiif/d75719ea-1224-4834-aa67-d3e630984cb8",
+  "originalSize": "23 1/2\"high (scale 3/4\"=1\")"
+ }
+]

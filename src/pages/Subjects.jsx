@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FORMS, MOTIFS, SUBJECTS, count, norm, sortName, subjectById } from '../lib/data';
 import { href } from '../lib/router';
+import { moifaSearch, spanish } from './More';
 import { Chip, Grid, Thumb, Title } from '../components/ui';
 
 const lead = (s) => s.works.find((w) => ['panel', 'bulto'].includes(w.form)) || s.works[0];
@@ -59,6 +60,7 @@ export function Subject({ id }) {
       </div>
       {forms.length > 2 && <div className="flex flex-wrap gap-2 mb-6">{forms.map((f) => <Chip key={f} count={s.works.filter((w) => w.form === f).length} href={href('', { subject: id, form: f })}>{FORMS[f].plural}</Chip>)}</div>}
       <Grid works={s.works} />
+      {!mixed && <section className="mt-12 border-t border-sand pt-6 max-w-2xl"><h2 className="h2">Want more examples?</h2><p className="mt-2 text-[16px] leading-relaxed"><a className="link" href={moifaSearch(s)} target="_blank" rel="noopener noreferrer">Search the Museum of International Folk Art for {spanish(s)}</a>, or see <a className="link" href={href('more')}>other large collections</a>.</p></section>}
     </>
   );
 }

@@ -3,6 +3,7 @@ import saintsData from '../data/saints.json';
 import artworksData from '../data/artworks.json';
 import studio from '../data/studio.json';
 import measurements from '../data/measurements.json';
+import originalSizes from '../data/original-sizes.json';
 import vocab from '../data/vocabulary.json';
 
 export const FORMS = vocab.forms;
@@ -96,11 +97,20 @@ export const byId = new Map(WORKS.map((w) => [w.id, w]));
 const colorsOf = (w, min) => [...new Set(w.palette.map((p) => p.family))].filter(
   (f) => w.palette.reduce((t, p) => t + (p.family === f ? p.pct : 0), 0) >= min
 );
+/** Reads a height such as 14 1/2"high out of the museum's note, in inches. */
+function tall(note) {
+  const m = note.match(/(\d+(?: \d+\/\d+)?|\d+\/\d+)\s*(?:"|inches)?\s*(?:high|tall|overall)/i);
+  if (!m || /figure|scale|x \d/i.test(note.slice(0, m.index + m[0].length))) return null;
+  return m[1].split(' ').reduce((t, p) => { const [a, b] = p.split('/'); return t + (b ? a / b : +a); }, 0);
+}
 const FORM_ORDER = Object.keys(FORMS);
 
 for (const w of WORKS) {
   w.versions = WORKS.filter((o) => o !== w && (o.versionOf || o.id) === (w.versionOf || w.id));
   w.colors = colorsOf(w, 7);
+  const sized = [w, ...w.versions].find((x) => originalSizes[x.id]);
+  w.original = sized ? originalSizes[sized.id].replace(/\s*("|')\s*/g, '$1 ').replace(/ ([;,.)])/g, '$1').trim() : null;
+  w.originalHeight = sized ? tall(originalSizes[sized.id]) : null;
   const words = (...x) => norm(x.flat().join(' ')).split(/[^a-z0-9]+/).filter(Boolean);
   w._index = [
     [6, words(w.subject.primaryName, w.subject.alternateNames || [])],
