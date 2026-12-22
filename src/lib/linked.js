@@ -23,6 +23,15 @@ export function resolve(work) {
   return pending.get(key);
 }
 
+/** Some museums photograph paintings on black. Returns the picture without that margin, in sample pixels. */
+export function trimBlack(d, W, H) {
+  const dark = (n, at) => { let c = 0; for (let i = 0; i < n; i++) { const o = at(i) * 4; if (Math.max(d[o], d[o + 1], d[o + 2]) <= 16) c++; } return c / n > 0.96; };
+  const row = (y) => dark(W, (i) => y * W + i), col = (x) => dark(H, (i) => i * W + x);
+  const run = (n, test) => { let k = 0; while (k < n * 0.2 && test(k)) k++; return k ? k + 1 : 0; };
+  const t = run(H, row), b = run(H, (k) => row(H - 1 - k)), l = run(W, col), r = run(W, (k) => col(W - 1 - k));
+  return [l, t, W - l - r, H - t - b];
+}
+
 /** Works out palette and outline box in the browser, since linked pieces were not measured at build time. */
 export async function enrich(work) {
   if (!work.linked || work.palette.length) return work;
@@ -33,11 +42,13 @@ export async function enrich(work) {
   const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, W, H);
   work.px = [img.naturalWidth, img.naturalHeight];
   try {
-    const d = ctx.getImageData(0, 0, W, H).data, rgb = new Uint8Array(W * H * 3);
-    for (let i = 0; i < W * H; i++) { rgb[i * 3] = d[i * 4]; rgb[i * 3 + 1] = d[i * 4 + 1]; rgb[i * 3 + 2] = d[i * 4 + 2]; }
-    const m = measurePixels(rgb, W, H);
+    const [x, y, w, h] = trimBlack(ctx.getImageData(0, 0, W, H).data, W, H);
+    const d = ctx.getImageData(x, y, w, h).data, rgb = new Uint8Array(w * h * 3);
+    for (let i = 0; i < w * h; i++) { rgb[i * 3] = d[i * 4]; rgb[i * 3 + 1] = d[i * 4 + 1]; rgb[i * 3 + 2] = d[i * 4 + 2]; }
+    const m = measurePixels(rgb, w, h), box = m.box || [0, 0, 1, 1];
     work.palette = m.palette.map(([hex, pct, family]) => ({ hex, pct, family }));
-    if (m.box) { work.box = m.box; work.isolated = true; }
+    work.box = [(x + box[0] * w) / W, (y + box[1] * h) / H, (box[2] * w) / W, (box[3] * h) / H];
+    work.isolated = Boolean(m.box);
   } catch { work.viewOnly = true; /* the museum allows display but not pixel reading */ }
   work.ratio = (work.box[3] * work.px[1]) / (work.box[2] * work.px[0]);
   return work;

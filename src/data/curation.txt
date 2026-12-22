@@ -157,7 +157,7 @@
 088 | christ-crucified | bulto | full | xx th hr |
 089 | christ-crucified | bulto | full | xx th le |
 182 | christ-crucified | panel | full | xx va dt cu fo |
-240=253,254,490,632,637 | altar-screens | altar | ornament | xx cu wa co fw |
+240=253,254,490,632,637,599 | altar-screens | altar | ornament | xx cu wa co fw |
 241 | altar-screens | altar | ornament | xx cu th co |
 257 | altar-screens | altar | ornament | xx co fw cu fo |
 258 | altar-screens | altar | group | co ov fo |
@@ -387,115 +387,97 @@
 576 | altar-screens | altar | ornament | do ar lu le |
 577 | altar-screens | tinwork | ornament | fw fo tf | Painted panels from tin frames and nichos.
 578 | altar-screens | tinwork | ornament | ni tf |
-579 | our-lady-of-guadalupe | tinwork | full | tf ma ry |
+579 | our-lady-of-guadalupe | tinwork | full | tf ma hg |
 580 | our-lady-of-guadalupe | tinwork | full | tf ni ma ry |
-581 | death | bulto | seated | bw ct |
-582 | death | bulto | seated | ro |
+581 | death | bulto | full | bw ct |
+582 | death | bulto | seated | ro bw | The bow and arrow are drawn below the figure.
 583 | death | bulto | seated | bw ct |
 622 | death | bulto | seated | bw ct | Includes scale drawings of the parts.
 585 | christ-crucified | bulto | full | xx th |
-586 | christ-crucified | bulto | full | xx th pr | Several views on one sheet.
+586 | christ-crucified | bulto | full | xx th sk pr | Several views on one sheet, with the skull drawn large.
 587 | christ-crucified | bulto | full | ba |
 588 | christ-crucified | bulto | full | ba pr | Side and back of art-587.
 589 | christ-crucified | bulto | full | xx th le |
 590 | christ-crucified | bulto | full | xx |
 591 | christ-crucified | bulto | full | xx th |
-617 | christ-crucified | bulto | full | xx th |
-618 | christ-crucified | bulto | full | xx th le |
+617 | christ-crucified | bulto | full | xx th le |
+618 | christ-crucified | bulto | group | xx th le ba |
 619 | christ-crucified | bulto | ornament | xx | A Penitente cross without a figure; stepped carving on every arm.
-592 | devotional-saints | bulto | full | sb ha | One of eight virgins from a set.
-593 | devotional-saints | bulto | full | sb pr | Side view of art-592.
+592 | devotional-saints | bulto | full | sb cn ba | One of eight virgins from a set.
+593 | devotional-saints | bulto | full | sb pr ba | Side view of art-592.
 594 | our-lady-of-guadalupe | bulto | face | pr |
-595 | marian-devotion | bulto | full | cn |
+595 | marian-devotion | bulto | full | cn sb ba |
 596 | altar-screens | altar | ornament | wi cl va fo bo lu |
-597 | holy-trinity | panel | group | mt gl |
+597 | holy-trinity | panel | group | mt gl cu cb cl bo |
 598 | altar-screens | altar | ornament | wa bo gr fo |
-599 | altar-screens | altar | ornament | xx fw |
-600 | altar-screens | altar | ornament | fw ar |
-635=639 | altar-screens | altar | ornament | va ar co fw cu |
+600=635,639,638 | altar-screens | altar | ornament | xx va ar co fw cu lu |
 601 | altar-screens | altar | ornament | wt va bo |
 602 | altar-screens | altar | group | co cn ch fw |
-603 | santo-nino | panel | full | |
-604 | santa-clara | panel | full | mo ry |
-605 | san-antonio | panel | full | ch pa |
-608 | san-antonio | panel | full | ch ry |
-606 | san-buenaventura | panel | full | cr ry ha bk |
-607 | san-jose | panel | full | ch bo |
-609 | san-juan-nepomuceno | hide | full | |
-611 | san-juan-nepomuceno | hide | full | st wa |
-610 | san-cristobal | altar | full | ch st |
-612 | holy-ghost | panel | half | do cn fw |
-613 | holy-ghost | panel | half | cn fw ry |
+603 | santo-nino | panel | full | cu bo |
+604 | santa-clara | panel | full | mo ry ar |
+605=608 | san-antonio | panel | full | ch pa cu |
+606 | san-buenaventura | panel | full | cr ry ha bk ar |
+607 | san-jose | panel | full | ch ar fw bo |
+609=611 | san-juan-nepomuceno | hide | full | cr pa ha wa bo | He holds a crucifix and palm; a small figure inside a star is at his shoulder.
+610 | san-cristobal | altar | full | ch st ar ry dt |
+612=613 | holy-ghost | panel | half | do cn ry cu fw bo |
 614 | our-lady-of-guadalupe | bulto | full | ar ma | Cut in stone.
 615 | san-acacio | bulto | group | xx ha ba |
 616 | san-jorge | bulto | mounted | ho dr sw | Carved from a section of plank.
-620 | devotional-saints | bulto | full | ha | A dressed "Wooden Santa" in a wide straw hat.
-621 | san-miguel-arcangel | bulto | full | sw dr cn |
+620 | devotional-saints | bulto | full | ha fw ba | A dressed "Wooden Santa" in a wide straw hat.
+621 | san-miguel-arcangel | bulto | full | sw dr cn le ba |
 623 | santo-entierro | bulto | lying | cf |
-624 | san-jorge | hide | mounted | ho cn |
-625 | santa-liberata | panel | full | xx ry |
+624 | san-jorge | hide | mounted | ho cn fw wa |
+625 | santa-liberata | panel | full | xx |
 626 | san-jose | bulto | face | cn |
-627 | devotional-saints | panel | full | ha |
-628 | jesus-nazareno | bulto | half | |
-629 | our-lady-of-light | bulto | full | ry |
+627 | ?san-rafael | panel | full | wi fi ha bo | Catalogued only as "Retabla"; the wings and hanging fish suggest St. Raphael.
+628 | jesus-nazareno | bulto | half | th |
+629 | our-lady-of-light | bulto | full | ry ba |
 633=636 | our-lady-of-mount-carmel | panel | full | ch cn ry fl |
-638 | altar-screens | altar | ornament | xx fw ar |
 640 | santa-barbara | panel | seated | mo to st fg |
 641 | altar-screens | bulto | ornament | co xx ni | A household shrine.
 642 | devotional-saints | bulto | face | cn pr |
-643 | immaculate-conception | bulto | full | ba |
+643 | immaculate-conception | bulto | full | ba pr |
 644 | immaculate-conception | bulto | full | |
-645 | marian-devotion | bulto | full | ch ba fw |
-646 | santa-lucia | canvas | full | |
-647 | our-lady-of-the-rosary | tin | group | ch ro |
-648 | our-lady-of-sorrows | canvas | half | |
-649 | holy-trinity | tin | group | |
-665 | holy-trinity | panel | group | |
-650 | marian-devotion | canvas | full | ch cn go | Our Lady of Guapulo.
-651 | san-juan-bautista | tin | group | |
-652 | holy-family | tin | group | ch |
-653 | marian-devotion | tin | group | |
-654 | santiago | tin | group | co |
-655 | our-lady-of-guadalupe | tin | group | ma ry |
+645 | marian-devotion | bulto | full | ch ba sb fw fo |
+646 | santa-lucia | canvas | full | pa ry go fw ls | Her eyes lie on the dish she holds.
+647 | our-lady-of-the-rosary | tin | group | ch ro cn ry wi do gl dr cl |
+648 | our-lady-of-sorrows | canvas | half | ry ss |
+649 | holy-trinity | tin | group | cl |
+665 | holy-trinity | panel | group | xx gl cl cb |
+650 | marian-devotion | canvas | full | ch cn go cu ro | Our Lady of Guapulo.
+651 | san-juan-bautista | tin | group | ls cl |
+652 | holy-family | tin | group | ch ls cl |
+653 | marian-devotion | tin | group | cn cu cb wi ba | The Virgin of El Camino with St. Fermin and St. Saturnino.
+654 | santiago | tin | group | co cb cl |
+655 | our-lady-of-guadalupe | tin | group | ma cn ss mn cb cl ov |
 656 | santo-entierro | tin | group | |
-657 | our-lady-of-mount-carmel | tin | group | ch fl |
-658 | san-buenaventura | canvas | group | |
-659 | marian-devotion | canvas | full | ch go | Our Lady of Valvanera.
-660 | marian-devotion | canvas | full | go | Our Lady of Mercy.
-661 | santa-barbara | canvas | full | |
-662 | marian-devotion | canvas | full | go | Our Lady of Cocharcas.
-663 | jesus-nazareno | canvas | full | xx go |
-664 | marian-devotion | canvas | full | go |
+657 | our-lady-of-mount-carmel | tin | group | ch cn fl cb cl |
+658 | san-buenaventura | canvas | group | | St. Bonaventure and St. Anthony, both playing stringed instruments.
+659 | marian-devotion | canvas | full | ch cn go ls fw | Our Lady of Valvanera.
+660 | marian-devotion | canvas | mounted | ch ha go ls an | Our Lady of Mercy riding as a pilgrim.
+661 | santa-barbara | canvas | full | pa to cb cl ls |
+662 | marian-devotion | canvas | full | ch cn go cu ls | Our Lady of Cocharcas.
+663 | jesus-nazareno | canvas | full | go cu fw | Called "The Lord of the Fall".
+664 | marian-devotion | canvas | half | do ry cb go le | The soul of the Virgin Mary.
 666 | marian-devotion | bulto | full | ch |
-667 | nativity | bulto | full | |
-668 | nativity | bulto | full | |
-669 | nativity | bulto | full | |
-670 | nativity | bulto | full | |
-676 | nativity | bulto | full | |
-677 | nativity | bulto | full | |
-678 | nativity | bulto | full | |
-689 | nativity | bulto | full | |
-690 | nativity | bulto | full | |
+667 | nativity | bulto | kneel | ry ss go | Mary.
+668 | nativity | bulto | group | go | Mary; the photograph also shows Joseph and the Child.
+669 | nativity | bulto | kneel | go | Joseph.
+670 | nativity | bulto | full | | The Christ Child.
+676 | nativity | bulto | group | ry go | Mary, by Caspicara; the photograph shows the Holy Family together.
+677 | nativity | bulto | kneel | ry | Joseph, by Caspicara.
+678 | nativity | bulto | lying | | The Christ Child, by Caspicara.
+689 | nativity | bulto | group | ry wi go | Joseph; the photograph shows the whole group.
+690 | nativity | bulto | full | | The Christ Child.
 691 | nativity | bulto | full | wi |
-671 | angels | bulto | full | wi |
-672 | angels | bulto | full | wi |
-673 | angels | bulto | full | wi |
-674 | angels | bulto | full | wi |
-685 | angels | bulto | full | |
-675 | holy-trinity | bulto | full | do |
-679 | santa-ana | bulto | full | |
-680 | san-jose | bulto | full | |
-682 | san-jose | bulto | full | |
-683 | san-jose | bulto | full | |
-681 | marian-devotion | bulto | full | |
-684 | christ-crucified | bulto | full | xx |
-692 | our-lady-of-sorrows | bulto | full | | From the same Calvary group as art-684.
-693 | christ-crucified | bulto | full | | St. John, from the same Calvary group as art-684.
-694 | christ-crucified | bulto | full | | St. Mary Magdalene, from the same Calvary group as art-684.
-695 | christ-crucified | bulto | group | xx |
-686 | virgin-of-quito | bulto | full | |
-687 | virgin-of-quito | bulto | full | |
-688 | immaculate-conception | bulto | full | |
-696 | san-antonio | bulto | full | |
-697 | devotional-saints | bulto | full | |
-698 | san-antonio | bulto | full | |
+671=672,673,674,675,679,680,681,682,683 | nativity | bulto | group | wi | Ten small figures from one creche, about 4 inches each. The museum shows the same photograph of the whole creche for all of them.
+685 | angels | bulto | full | wi |
+684=692,693,694 | christ-crucified | bulto | group | xx le ba | A Calvary group. The Virgin, St. John and Mary Magdalene are cataloged separately with the same photograph.
+695 | christ-crucified | bulto | group | xx ry go ba |
+686 | virgin-of-quito | bulto | full | ba | Black-and-white photograph that includes a tall pedestal.
+687 | virgin-of-quito | bulto | full | wi cn ss mn cl ba |
+688 | immaculate-conception | bulto | full | ry |
+696 | san-antonio | bulto | full | ba |
+697 | devotional-saints | bulto | full | kn | A friar in a habit with a knotted cord.
+698 | san-antonio | bulto | full | ch cr ba |
