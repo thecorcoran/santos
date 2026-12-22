@@ -7,6 +7,7 @@ import Piece from './pages/Piece';
 import { Subject, Subjects } from './pages/Subjects';
 import Details from './pages/Details';
 import Making from './pages/Making';
+import More from './pages/More';
 import Bench from './pages/Bench';
 
 const NAV = [['', 'Find'], ['saints', 'Saints'], ['details', 'Details'], ['making', 'Making'], ['bench', 'Workbench']];
@@ -38,12 +39,13 @@ export default function App() {
         {page === 'saint' && <Subject id={arg} />}
         {page === 'details' && <Details />}
         {page === 'making' && <Making />}
+        {page === 'more' && <More />}
         {page === 'bench' && <Bench shared={arg} />}
-        {!['', 'piece', 'saints', 'saint', 'details', 'making', 'bench'].includes(page) && <p className="py-20 text-center">That page does not exist. <a className="link" href={href('')}>Find a santo</a></p>}
+        {!['', 'piece', 'saints', 'saint', 'details', 'making', 'more', 'bench'].includes(page) && <p className="py-20 text-center">That page does not exist. <a className="link" href={href('')}>Find a santo</a></p>}
       </main>
       <footer className="no-print border-t border-sand mt-10 py-6 text-[13px] text-umber">
         <div className="max-w-[88rem] mx-auto px-4 sm:px-8 flex flex-wrap justify-between gap-2">
-          <p>Images from museum and Wikimedia Commons records. Each piece lists its license; check it before selling a close copy.</p>
+          <p><a className="link" href={href('more')}>More retablos in other collections</a>. Images from museum and Wikimedia Commons records. Each piece lists its license; check it before selling a close copy.</p>
           <p>Build {__BUILD_COMMIT__}, {new Date(__BUILD_TIME__).toLocaleDateString('en-US', { dateStyle: 'medium' })}</p>
         </div>
       </footer>

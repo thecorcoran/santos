@@ -6,7 +6,7 @@ import { inches, render } from '../lib/study';
 const PW = 7.5, PH = 9.4, LAP = 0.5; // printable inches on a Letter page, and overlap for taping
 
 export default function PatternPrint({ work, opts }) {
-  const [raw, setRaw] = useState('10');
+  const [raw, setRaw] = useState(String(work.originalHeight || 10));
   const [src, setSrc] = useState(null), [busy, setBusy] = useState(false);
   const h = Math.min(60, Math.max(1, parseFloat(raw) || 10)), w = h / work.ratio;
   const tiles = (len, page) => (len <= page ? 1 : Math.ceil((len - LAP) / (page - LAP)));
@@ -30,6 +30,7 @@ export default function PatternPrint({ work, opts }) {
         <input inputMode="decimal" value={raw} onChange={(e) => setRaw(e.target.value.replace(/[^\d.]/g, ''))} className="w-20 h-12 text-center text-[18px] rounded-lg border-2 border-sand bg-parchment focus:border-terracotta outline-none" />
         <span>inches → width <strong className="tabular-nums whitespace-nowrap">{inches(w)}</strong></span>
       </label>
+      {work.original && <p className="mt-2 text-[15px]"><strong className="font-medium">Size of the original:</strong> {work.original}{work.originalHeight && parseFloat(raw) !== work.originalHeight && <button type="button" className="link ml-2" onClick={() => setRaw(String(work.originalHeight))}>Use that height</button>}</p>}
       <p className="mt-2 text-[14px] text-umber">
         {work.flat ? 'Measured from the image, edge to edge.' : 'Measured from the image, including base and anything held out to the side.'} Proportion {work.ratio >= 1 ? `1 wide to ${work.ratio.toFixed(2)} high` : `${(1 / work.ratio).toFixed(2)} wide to 1 high`}. {work.isPlate && 'The watercolor may not match the original object exactly.'}
       </p>

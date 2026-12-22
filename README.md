@@ -15,6 +15,7 @@ A searchable reference for people who want to make santos. Live at https://theco
 | `src/data/curation.txt` | The reviewed layer: true subject, kind of object, pose, details, notes. **Edit this one.** |
 | `src/data/vocabulary.json` | The words and codes used in `curation.txt` |
 | `src/data/saints.json` | Names, patronage and emblems |
+| `src/data/original-sizes.json` | Dimensions of the original objects, from National Gallery records |
 | `src/data/measurements.json` | Generated palettes and proportions |
 
 One line in `curation.txt`:
@@ -29,6 +30,7 @@ One line in `curation.txt`:
 ## Commands
 
 - `npm run dev` / `npm run build`: also rebuilds the curation data and thumbnails.
+- `npm run import:nga`: bring in the hand-picked National Gallery santos waiting in `src/data/nga-queue.json`, with the size of each original.
 - `npm run harvest`: fetch more. New pieces show as "not yet reviewed" until they have a line in `curation.txt`.
 - `npm run harvest:prune -- art-123`: remove a record for good. Its source goes on a blocklist (`harvest-state.json`).
 - `npm run images -- --remeasure`: redo every palette and outline.
