@@ -32,10 +32,14 @@ export function trimBlack(d, W, H) {
   return [l, t, W - l - r, H - t - b];
 }
 
-/** Works out palette and outline box in the browser, since linked pieces were not measured at build time. */
+/**
+ * Refines palette and outline box in the browser. The Met and Minneapolis let their pictures be shown but not
+ * read, so for them the figures in linked-measurements.json stand.
+ */
 export async function enrich(work) {
-  if (!work.linked || work.palette.length) return work;
+  if (work.measured) return work;
   await resolve(work);
+  if (work.linked.source !== 'nga') { work.measured = true; return work; }
   const img = await loadImage(work.image);
   const k = 220 / Math.max(img.naturalWidth, img.naturalHeight), W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -49,7 +53,8 @@ export async function enrich(work) {
     work.palette = m.palette.map(([hex, pct, family]) => ({ hex, pct, family }));
     work.box = [(x + box[0] * w) / W, (y + box[1] * h) / H, (box[2] * w) / W, (box[3] * h) / H];
     work.isolated = Boolean(m.box);
-  } catch { work.viewOnly = true; /* the museum allows display but not pixel reading */ }
+  } catch { /* keep the stored figures */ }
+  work.measured = true;
   work.ratio = (work.box[3] * work.px[1]) / (work.box[2] * work.px[0]);
   return work;
 }

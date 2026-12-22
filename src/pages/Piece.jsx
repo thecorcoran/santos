@@ -12,7 +12,7 @@ const START = { mode: 'color', crop: true, grid: 0, mirror: false, steps: 4, det
 
 export default function Piece({ id }) {
   const work = byId.get(`art-${String(id).padStart(3, '0')}`);
-  const [ready, setReady] = useState(!work?.linked || work.palette.length > 0 || work.viewOnly);
+  const [ready, setReady] = useState(!work || work.measured);
   useEffect(() => { let on = true; if (!ready) enrich(work).catch(() => {}).finally(() => on && setReady(true)); return () => { on = false; }; }, [work, ready]);
   const { notes, lastResults } = useStore();
   const [opts, setOpts] = useState(START), [copied, setCopied] = useState('');

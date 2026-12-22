@@ -475,7 +475,7 @@
 685 | angels | bulto | full | wi |
 684=692,693,694 | christ-crucified | bulto | group | xx le ba | A Calvary group. The Virgin, St. John and Mary Magdalene are cataloged separately with the same photograph.
 695 | christ-crucified | bulto | group | xx ry go ba |
-686 | virgin-of-quito | bulto | full | ba | Black-and-white photograph that includes a tall pedestal.
+686 | virgin-of-quito | bulto | full | ba | Black-and-white photograph on a tall pedestal, cropped here to the statue.
 687 | virgin-of-quito | bulto | full | wi cn ss mn cl ba |
 688 | immaculate-conception | bulto | full | ry |
 696 | san-antonio | bulto | full | ba |

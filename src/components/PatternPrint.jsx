@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Printer } from 'lucide-react';
-import { inches, render } from '../lib/study';
+import { inches, paint, render } from '../lib/study';
 
 const PW = 7.5, PH = 9.4, LAP = 0.5; // printable inches on a Letter page, and overlap for taping
 
 export default function PatternPrint({ work, opts }) {
   const [raw, setRaw] = useState(String(work.originalHeight || 10));
-  const [src, setSrc] = useState(null), [busy, setBusy] = useState(false), [failed, setFailed] = useState(false);
+  const [src, setSrc] = useState(null), [busy, setBusy] = useState(false);
   const h = Math.min(60, Math.max(1, parseFloat(raw) || 10)), w = h / work.ratio;
   const tiles = (len, page) => (len <= page ? 1 : Math.ceil((len - LAP) / (page - LAP)));
   const nx = tiles(w, PW), ny = tiles(h, PH), pages = nx * ny;
@@ -21,7 +21,7 @@ export default function PatternPrint({ work, opts }) {
   }, [src]);
   async function print() {
     setBusy(true);
-    try { const c = await render(work, { ...opts, crop: true, max: 2400 }); setSrc(c.toDataURL('image/png')); } catch { setFailed(true); } finally { setBusy(false); }
+    try { const c = await render(work, { ...opts, crop: true, max: 2400 }); let url; try { url = c.toDataURL('image/png'); } catch { url = work.image; } setSrc(url); } catch { /* the viewer already says so */ } finally { setBusy(false); }
   }
   return (
     <section className="panel">
@@ -35,7 +35,6 @@ export default function PatternPrint({ work, opts }) {
         {work.flat ? 'Measured from the image, edge to edge.' : 'Measured from the image, including base and anything held out to the side.'} Proportion {work.ratio >= 1 ? `1 wide to ${work.ratio.toFixed(2)} high` : `${(1 / work.ratio).toFixed(2)} wide to 1 high`}. {work.isPlate && 'The watercolor may not match the original object exactly.'}
       </p>
       <button type="button" className="btn btn-dark mt-4" disabled={busy} onClick={print}><Printer className="w-4 h-4" />{busy ? 'Preparing…' : `Print pattern (${pages} ${pages === 1 ? 'page' : 'pages'})`}</button>
-      {failed && <p role="alert" className="mt-2 text-[15px]">This museum’s picture can’t be printed from here. Download it from the source record below.</p>}
       <p className="mt-2 text-[14px] text-umber">Prints the view chosen above. Set the printer to 100% scale, then check the one-inch bar.</p>
       {src && createPortal(
         <div className="print-root">
@@ -45,7 +44,11 @@ export default function PatternPrint({ work, opts }) {
             return (
               <div className="tile" key={i}>
                 <div style={{ position: 'relative', overflow: 'hidden', width: `${tw}in`, height: `${th}in`, outline: '1px dashed #888' }}>
-                  <img src={src} alt="" style={{ position: 'absolute', left: `${-l}in`, top: `${-t}in`, width: `${w}in`, height: `${h}in`, maxWidth: 'none' }} />
+                  {src === work.image
+                    ? <div style={{ position: 'absolute', overflow: 'hidden', left: `${-l}in`, top: `${-t}in`, width: `${w}in`, height: `${h}in`, transform: opts.mirror ? 'scaleX(-1)' : 'none' }}>
+                      <img src={src} alt="" style={{ position: 'absolute', left: `${(-w * work.box[0]) / work.box[2]}in`, top: `${(-h * work.box[1]) / work.box[3]}in`, width: `${w / work.box[2]}in`, height: `${h / work.box[3]}in`, maxWidth: 'none', filter: paint(work, { ...opts, shown: h * 96 }) || undefined }} />
+                    </div>
+                    : <img src={src} alt="" style={{ position: 'absolute', left: `${-l}in`, top: `${-t}in`, width: `${w}in`, height: `${h}in`, maxWidth: 'none' }} />}
                   {opts.grid > 0 && Array.from({ length: opts.grid + 1 }, (_, g) => <i key={g} style={{ position: 'absolute', top: 0, bottom: 0, left: `${(g * w) / opts.grid - l}in`, borderLeft: '1px solid #59c' }} />)}
                   {opts.grid > 0 && Array.from({ length: Math.floor((h * opts.grid) / w) + 1 }, (_, g) => <i key={`r${g}`} style={{ position: 'absolute', left: 0, right: 0, top: `${(g * w) / opts.grid - t}in`, borderTop: '1px solid #59c' }} />)}
                 </div>
