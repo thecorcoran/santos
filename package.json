@@ -16,7 +16,8 @@
     "images": "node scripts/prepare-images.mjs",
     "predev": "npm run curate && npm run images",
     "prebuild": "npm run curate && npm run images",
-    "import:nga": "node scripts/import-nga.mjs"
+    "import:nga": "node scripts/import-open.mjs nga",
+    "import:open": "node scripts/import-open.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
