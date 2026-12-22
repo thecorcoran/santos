@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const D = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
-const arts = new Map(read('artworks.json').map((a) => [a.id, a]));
+const arts = new Map([...read('artworks.json'), ...read('import-queue.json')].map((a) => [a.id, a]));
 const subjects = new Set(read('saints.json').map((s) => s.id));
 const { forms, compositions, motifs } = read('vocabulary.json');
 const out = {}, errors = [];

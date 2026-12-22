@@ -382,7 +382,7 @@ async function runHarvest({ limit, onlySource }) {
 
   const seenUrls = new Set([...existing.map((a) => a.sourceUrl), ...(state.prunedUrls || [])]);
   let nextNum =
-    existing.reduce((max, a) => {
+    [...existing, ...JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/import-queue.json'), 'utf8'))].reduce((max, a) => {
       const m = a.id.match(/^art-(\d+)$/);
       return m ? Math.max(max, Number(m[1])) : max;
     }, 0) + 1;

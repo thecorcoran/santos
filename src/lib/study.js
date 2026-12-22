@@ -2,7 +2,16 @@
 const cache = new Map();
 export function loadImage(src) {
   if (!cache.has(src)) {
-    cache.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { cache.delete(src); no(new Error('image')); }; i.src = src; }));
+    cache.set(src, new Promise((ok, no) => { 
+      const attempt = (cors) => {
+        const i = new Image();
+        if (cors) i.crossOrigin = 'anonymous';
+        i.onload = () => ok(i);
+        i.onerror = () => { if (cors) attempt(false); else { cache.delete(src); no(new Error('image')); } };
+        i.src = src;
+      };
+      attempt(/^https?:/.test(src));
+    }));
   }
   return cache.get(src);
 }

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Printer, Share2, X } from 'lucide-react';
 import { COMPS, FORMS, MOTIFS, byId } from '../lib/data';
 import { go, href } from '../lib/router';
 import { setBench, toggleBench, useStore } from '../lib/store';
+import { enrich } from '../lib/linked';
 import { inches, render } from '../lib/study';
 import { Chip, SaveButton, Title } from '../components/ui';
 
@@ -10,7 +11,7 @@ function Pane({ work, mode }) {
   const host = useRef(null);
   useEffect(() => {
     let live = true;
-    render(work, { mode, max: 900 }).then((c) => { if (live && host.current) { c.className = 'absolute inset-0 w-full h-full object-contain p-2'; host.current.replaceChildren(c); } }).catch(() => {});
+    enrich(work).then(() => render(work, { mode, max: 900 })).then((c) => { if (live && host.current) { c.className = 'absolute inset-0 w-full h-full object-contain p-2'; host.current.replaceChildren(c); } }).catch(() => {});
     return () => { live = false; };
   }, [work, mode]);
   return <div ref={host} className="relative h-72 sm:h-96 bg-linen border border-sand rounded-lg p-2 overflow-hidden" role="img" aria-label={work.subject.primaryName} />;

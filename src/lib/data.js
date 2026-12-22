@@ -1,10 +1,12 @@
 /** Joins the harvested records, the hand-reviewed studio layer and the image measurements. */
 import saintsData from '../data/saints.json';
 import artworksData from '../data/artworks.json';
+import queue from '../data/import-queue.json';
 import studio from '../data/studio.json';
 import measurements from '../data/measurements.json';
 import originalSizes from '../data/original-sizes.json';
 import vocab from '../data/vocabulary.json';
+import { MUSEUMS, toRecord } from './records';
 
 export const FORMS = vocab.forms;
 export const COMPS = vocab.compositions;
@@ -29,11 +31,11 @@ export const COLORS = {
 export const norm = (v) =>
   String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
+const num = (id) => Number(id.slice(4));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const asset = (p) => (/^https?:/.test(p) ? p : `${base}/${p.replace(/^\/+/, '')}`);
+const asset = (p) => (!p ? '' : /^https?:/.test(p) ? p : `${base}/${p.replace(/^\/+/, '')}`);
 const subjectRow = new Map(saintsData.map((s) => [s.id, s]));
 
-const num = (id) => Number(id.slice(4));
 const inRange = (n, a, b) => n >= a && n <= b;
 
 /** The harvester sometimes stored the photographer or uploader as the artist. */
@@ -72,12 +74,18 @@ function shortTitle(t) {
     .trim();
 }
 
-export const WORKS = artworksData.map((a) => {
+/** Open-access pieces shown from the museums' own servers. */
+const linked = queue.map((q) => {
+  const at = MUSEUMS[q.source].image;
+  return { ...toRecord(q, at ? at(q, '1600,1600') : '', at ? at(q, '520,640') : ''), linked: { source: q.source, objectId: q.objectId, px: q.px }, size: q.originalSize };
+});
+
+export const WORKS = [...artworksData, ...linked].map((a) => {
   const s = studio[a.id] || {
     subject: a.saintId, comp: 'full', motifs: [], unreviewed: true,
     form: a.formHint || (a.type === 'santo' ? 'bulto' : a.type === 'peruvian-retablo' ? 'box' : a.region === 'New Mexico' ? 'panel' : 'canvas'),
   };
-  const m = measurements[a.id] || { w: 4, h: 5, box: null, palette: [] };
+  const m = measurements[a.id] || { w: a.linked?.px?.[0] || 4, h: a.linked?.px?.[1] || 5, box: null, palette: [] };
   const subject = subjectRow.get(s.subject) || { id: s.subject, primaryName: a.title, alternateNames: [], attributes: [] };
   const box = m.box || [0, 0, 1, 1];
   const isPlate = /NGA|National Gallery/i.test(`${a.sourceName} ${a.sourceUrl} ${a.citation}`) && a.region === 'New Mexico';
@@ -87,7 +95,7 @@ export const WORKS = artworksData.map((a) => {
     versionOf: s.versionOf || null, unreviewed: s.unreviewed, title: shortTitle(a.title), region: a.region, era: a.era,
     maker: maker(a, s.form), medium: mediumText(a, s.form), isPlate, flat,
     license: a.license, citation: a.citation, sourceName: a.sourceName, sourceUrl: a.sourceUrl,
-    image: asset(a.fullImageUrl), thumb: asset(`images/thumbs/${a.id}.webp`),
+    image: asset(a.fullImageUrl), thumb: a.linked ? a.thumbnailUrl : asset(`images/thumbs/${a.id}.webp`), linked: a.linked, sizeNote: a.size,
     box, isolated: Boolean(m.box), px: [m.w, m.h], ratio: (box[3] * m.h) / (box[2] * m.w),
     palette: m.palette.map(([hex, pct, family]) => ({ hex, pct, family })),
   };
@@ -99,6 +107,8 @@ const colorsOf = (w, min) => [...new Set(w.palette.map((p) => p.family))].filter
 );
 /** Reads a height such as 14 1/2"high out of the museum's note, in inches. */
 function tall(note) {
+  const h = note.match(/^H\. (\d+)(?: (\d+)\/(\d+))? in/) || (/ in\. \(/.test(note) && !/;|a–|Christ:/.test(note) && note.match(/^(?:Overall|Unframed)?:? ?(\d+)(?: (\d+)[\/⁄](\d+))? ×? ?x?/));
+  if (h) return +h[1] + (h[2] ? h[2] / h[3] : 0);
   const m = note.match(/(\d+(?: \d+\/\d+)?|\d+\/\d+)\s*(?:"|inches)?\s*(?:high|tall|overall)/i);
   if (!m || /figure|scale|x \d/i.test(note.slice(0, m.index + m[0].length))) return null;
   return m[1].split(' ').reduce((t, p) => { const [a, b] = p.split('/'); return t + (b ? a / b : +a); }, 0);
@@ -108,9 +118,10 @@ const FORM_ORDER = Object.keys(FORMS);
 for (const w of WORKS) {
   w.versions = WORKS.filter((o) => o !== w && (o.versionOf || o.id) === (w.versionOf || w.id));
   w.colors = colorsOf(w, 7);
-  const sized = [w, ...w.versions].find((x) => originalSizes[x.id]);
-  w.original = sized ? originalSizes[sized.id].replace(/\s*("|')\s*/g, '$1 ').replace(/ ([;,.)])/g, '$1').trim() : null;
-  w.originalHeight = sized ? tall(originalSizes[sized.id]) : null;
+  const sizeOf = (x) => originalSizes[x.id] || x.sizeNote;
+  const sized = [w, ...w.versions].find(sizeOf);
+  w.original = sized ? sizeOf(sized).replace(/\s*("|')\s*/g, '$1 ').replace(/ ([;,.)])/g, '$1').trim() : null;
+  w.originalHeight = sized ? tall(sizeOf(sized)) : null;
   const words = (...x) => norm(x.flat().join(' ')).split(/[^a-z0-9]+/).filter(Boolean);
   w._index = [
     [6, words(w.subject.primaryName, w.subject.alternateNames || [])],

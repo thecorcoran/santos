@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, Share2 } from 'lucide-react';
 import { COLORS, COMPS, FORMS, MOTIFS, MOTIF_GROUPS, PIGMENTS, REGION_LABEL, byId, similar } from '../lib/data';
 import { go, href } from '../lib/router';
+import { enrich } from '../lib/linked';
 import { setNote, useStore } from '../lib/store';
 import Viewer from '../components/Viewer';
 import PatternPrint from '../components/PatternPrint';
@@ -11,6 +12,8 @@ const START = { mode: 'color', crop: true, grid: 0, mirror: false, steps: 4, det
 
 export default function Piece({ id }) {
   const work = byId.get(`art-${String(id).padStart(3, '0')}`);
+  const [ready, setReady] = useState(!work?.linked || work.palette.length > 0 || work.viewOnly);
+  useEffect(() => { let on = true; if (!ready) enrich(work).catch(() => {}).finally(() => on && setReady(true)); return () => { on = false; }; }, [work, ready]);
   const { notes, lastResults } = useStore();
   const [opts, setOpts] = useState(START), [copied, setCopied] = useState('');
   const i = work ? lastResults.indexOf(work.id) : -1;
@@ -36,7 +39,7 @@ export default function Piece({ id }) {
         </div>}
       </div>
       <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-x-10 gap-y-7">
-        <div className="lg:sticky lg:top-24 self-start min-w-0"><Viewer work={work} opts={opts} setOpts={setOpts} /></div>
+        <div className="lg:sticky lg:top-24 self-start min-w-0">{ready ? <Viewer work={work} opts={opts} setOpts={setOpts} /> : <div className="grid place-items-center bg-linen border border-sand rounded-xl h-[min(68vh,640px)] text-umber" role="status">Loading from the museum…</div>}</div>
         <div className="space-y-6 min-w-0">
           <header>
             <h1 className="font-display text-[2.5rem] sm:text-5xl font-semibold leading-none text-balance">{work.probable && <span className="italic font-normal">Probably </span>}{work.subject.primaryName}</h1>
@@ -50,7 +53,7 @@ export default function Piece({ id }) {
             </div>
           </header>
 
-          <section className="panel">
+          {work.palette.length > 0 && <section className="panel">
             <h2 className="h2">Palette</h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
               {work.palette.map((p) => (
@@ -62,9 +65,9 @@ export default function Piece({ id }) {
             </ul>
             {newMexican && <p className="mt-4 text-[14px] leading-relaxed text-umber"><strong className="text-ink font-medium">Period pigments to try:</strong> {[...new Set(work.palette.map((p) => p.family))].map((x) => `${COLORS[x].label.toLowerCase()}: ${PIGMENTS[x]}`).join('; ')}. A suggestion from the tradition, not a test of this piece. <a className="link" href={href('making')}>See the making guide.</a></p>}
             {work.isPlate && <p className="mt-3 text-[14px] leading-relaxed text-umber">This is a 1930s watercolor of the object, so these are the illustrator’s colors.</p>}
-          </section>
+          </section>}
 
-          <PatternPrint work={work} opts={opts} />
+          {ready && <PatternPrint work={work} opts={opts} />}
 
           {work.motifs.length > 0 && <section className="panel">
             <h2 className="h2">What is in it</h2>

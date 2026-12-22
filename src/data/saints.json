@@ -1047,5 +1047,94 @@
       "dragon",
       "crescent moon"
     ]
+  },
+  {
+    "id": "death",
+    "primaryName": "Doña Sebastiana, Death",
+    "alternateNames": [
+      "La Muerte",
+      "Doña Sebastiana"
+    ],
+    "patronage": "Holy Week reminder to prepare for a good death",
+    "attributes": [
+      "skeleton",
+      "bow and arrow",
+      "cart"
+    ]
+  },
+  {
+    "id": "santa-clara",
+    "primaryName": "St. Clare of Assisi",
+    "alternateNames": [
+      "Santa Clara de Asís"
+    ],
+    "patronage": "Eyesight and the Poor Clares",
+    "attributes": [
+      "monstrance",
+      "habit",
+      "veil"
+    ]
+  },
+  {
+    "id": "san-buenaventura",
+    "primaryName": "St. Bonaventure",
+    "alternateNames": [
+      "San Buenaventura"
+    ],
+    "patronage": "Franciscan scholars",
+    "attributes": [
+      "cardinal's hat",
+      "book",
+      "cross"
+    ]
+  },
+  {
+    "id": "santa-liberata",
+    "primaryName": "St. Liberata",
+    "alternateNames": [
+      "Santa Librada",
+      "Santa Liberata"
+    ],
+    "patronage": "Women in hard marriages",
+    "attributes": [
+      "woman on a cross",
+      "long gown"
+    ]
+  },
+  {
+    "id": "santa-lucia",
+    "primaryName": "St. Lucy",
+    "alternateNames": [
+      "Santa Lucía"
+    ],
+    "patronage": "Eyesight",
+    "attributes": [
+      "eyes on a dish",
+      "palm"
+    ]
+  },
+  {
+    "id": "holy-ghost",
+    "primaryName": "The Holy Ghost",
+    "alternateNames": [
+      "Espíritu Santo"
+    ],
+    "patronage": "Gifts of the Spirit",
+    "attributes": [
+      "dove",
+      "crown of flowers"
+    ]
+  },
+  {
+    "id": "santa-ana",
+    "primaryName": "St. Anne",
+    "alternateNames": [
+      "Santa Ana"
+    ],
+    "patronage": "Mothers and grandmothers",
+    "attributes": [
+      "the child Mary",
+      "book"
+    ]
   }
 ]

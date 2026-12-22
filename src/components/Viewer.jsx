@@ -5,19 +5,19 @@ import { Chip } from './ui';
 
 export default function Viewer({ work, opts, setOpts }) {
   const host = useRef(null), stage = useRef(null), pts = useRef(new Map());
-  const [size, setSize] = useState(null), [err, setErr] = useState(false);
+  const [size, setSize] = useState(null), [err, setErr] = useState('');
   const [v, setV] = useState({ z: 1, x: 0, y: 0 });
   const { mode, crop, grid, mirror, steps, detail } = opts;
   useEffect(() => setV({ z: 1, x: 0, y: 0 }), [work.id, crop]);
   useEffect(() => {
     let live = true;
-    setErr(false);
+    setErr('');
     render(work, { mode, crop, mirror, steps, detail }).then((c) => {
       if (!live || !host.current) return;
       c.className = 'block w-full h-full'; c.setAttribute('role', 'img');
       c.setAttribute('aria-label', `${work.subject.primaryName}, ${mode === 'lines' ? 'outline' : mode === 'values' ? 'light and dark steps' : 'in color'}`);
       host.current.replaceChildren(c); setSize([c.width, c.height]);
-    }).catch(() => live && setErr(true));
+    }).catch((e) => live && setErr(e.name === 'SecurityError' ? 'This museum allows its picture to be shown but not processed. Use Color here, or download it from the source record.' : 'This image did not load.'));
     return () => { live = false; };
   }, [work, mode, crop, mirror, steps, detail]);
 
@@ -50,7 +50,7 @@ export default function Viewer({ work, opts, setOpts }) {
         onPointerDown={(e) => { if (e.target.closest('button')) return; pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (v.z > 1 || pts.current.size > 1) stage.current.setPointerCapture(e.pointerId); }}
         onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up}
         onDoubleClick={(e) => { const r = stage.current.getBoundingClientRect(); zoom(v.z > 1 ? 1 : 2.5, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); }}>
-        {err ? <p className="text-umber">This image did not load.</p> : (
+        {err ? <p className="text-umber px-8 text-center">{err}</p> : (
           <div className="absolute inset-3 grid place-items-center pointer-events-none" style={{ transform: `translate(${v.x}px,${v.y}px) scale(${v.z})`, containerType: 'size' }}>
             <div className="relative" style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: ratio }}>
               <div ref={host} className="w-full h-full" />
