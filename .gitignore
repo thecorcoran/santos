@@ -25,3 +25,6 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Rebuilt by scripts/prepare-images.mjs
+public/images/thumbs/
