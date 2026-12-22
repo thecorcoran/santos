@@ -121,7 +121,6 @@ export default function Find({ params }) {
           <button type="button" className="btn btn-dark mt-5" onClick={() => go(href(''), true)}>Start over</button>
         </div>
       )}
-      {shown >= results.length && results.length > 0 && <p className="mt-12 border-t border-sand pt-5 text-[16px]">That is all of them here. <a className="link" href={href('more')}>See thousands more retablos in other collections</a>.</p>}
       {shown < results.length && <div className="mt-10 text-center"><button type="button" className="btn" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, results.length - shown)} more</button></div>}
     </>
   );

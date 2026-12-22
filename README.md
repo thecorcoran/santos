@@ -30,7 +30,7 @@ One line in `curation.txt`:
 ## Commands
 
 - `npm run dev` / `npm run build`: also rebuilds the curation data and thumbnails.
-- `npm run import:open`: save local copies of the hand-picked open-access santos (National Gallery, Met, Minneapolis) in `src/data/import-queue.json`. The site shows these from the museums' servers until then, with the size of each original.
+- `npm run import:open`: downloads anything listed in `src/data/import-queue.json` (National Gallery, Met, Minneapolis, Smithsonian American Art Museum) into the site, with the size of each original. Links to other websites belong only in `src/pages/Resources.jsx`.
 - `npm run harvest`: fetch more. New pieces show as "not yet reviewed" until they have a line in `curation.txt`.
 - `npm run harvest:prune -- art-123`: remove a record for good. Its source goes on a blocklist (`harvest-state.json`).
 - `npm run images -- --remeasure`: redo every palette and outline.

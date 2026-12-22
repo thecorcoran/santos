@@ -1,20 +1,17 @@
 /** Joins the harvested records, the hand-reviewed studio layer and the image measurements. */
 import saintsData from '../data/saints.json';
 import artworksData from '../data/artworks.json';
-import queue from '../data/import-queue.json';
 import studio from '../data/studio.json';
 import measurements from '../data/measurements.json';
-import linkedMeasurements from '../data/linked-measurements.json';
 import originalSizes from '../data/original-sizes.json';
 import vocab from '../data/vocabulary.json';
-import { MUSEUMS, toRecord } from './records';
 
 export const FORMS = vocab.forms;
 export const COMPS = vocab.compositions;
 export const MOTIF_GROUPS = vocab.motifGroups;
 export const MOTIFS = Object.fromEntries(Object.values(vocab.motifs).map((m) => [m.id, m]));
-export const REGIONS = ['New Mexico', 'Mexico', 'Other Latino'];
-export const REGION_LABEL = { 'New Mexico': 'New Mexico', Mexico: 'Mexico', 'Other Latino': 'Andes & South America' };
+export const REGIONS = ['New Mexico', 'Mexico', 'Puerto Rico', 'Other Latino'];
+export const REGION_LABEL = { 'New Mexico': 'New Mexico', Mexico: 'Mexico', 'Puerto Rico': 'Puerto Rico', 'Other Latino': 'Other Latin America' };
 export const COLORS = {
   red: { label: 'Red', hex: '#b3322c', syn: 'rojo crimson' },
   pink: { label: 'Pink', hex: '#dc9a90', syn: 'rosa salmon' },
@@ -75,18 +72,12 @@ function shortTitle(t) {
     .trim();
 }
 
-/** Open-access pieces shown from the museums' own servers. */
-const linked = queue.map((q) => {
-  const at = MUSEUMS[q.source].image;
-  return { ...toRecord(q, at ? at(q, '1600,1600') : '', at ? at(q, '520,640') : ''), linked: { source: q.source, objectId: q.objectId, px: q.px }, size: q.originalSize };
-});
-
-export const WORKS = [...artworksData, ...linked].map((a) => {
+export const WORKS = artworksData.map((a) => {
   const s = studio[a.id] || {
     subject: a.saintId, comp: 'full', motifs: [], unreviewed: true,
     form: a.formHint || (a.type === 'santo' ? 'bulto' : a.type === 'peruvian-retablo' ? 'box' : a.region === 'New Mexico' ? 'panel' : 'canvas'),
   };
-  const m = measurements[a.id] || linkedMeasurements[a.id] || { w: a.linked?.px?.[0] || 4, h: a.linked?.px?.[1] || 5, box: null, palette: [] };
+  const m = measurements[a.id] || { w: 4, h: 5, box: null, palette: [] };
   const subject = subjectRow.get(s.subject) || { id: s.subject, primaryName: a.title, alternateNames: [], attributes: [] };
   const box = m.box || [0, 0, 1, 1];
   const isPlate = /NGA|National Gallery/i.test(`${a.sourceName} ${a.sourceUrl} ${a.citation}`) && a.region === 'New Mexico';
@@ -96,8 +87,8 @@ export const WORKS = [...artworksData, ...linked].map((a) => {
     versionOf: s.versionOf || null, unreviewed: s.unreviewed, title: shortTitle(a.title), region: a.region, era: a.era,
     maker: maker(a, s.form), medium: mediumText(a, s.form), isPlate, flat,
     license: a.license, citation: a.citation, sourceName: a.sourceName, sourceUrl: a.sourceUrl,
-    image: asset(a.fullImageUrl), thumb: a.linked ? a.thumbnailUrl : asset(`images/thumbs/${a.id}.webp`), linked: a.linked, sizeNote: a.size,
-    box, isolated: a.linked ? Boolean(m.cut) : Boolean(m.box), measured: !a.linked, tone: m.tone, px: [m.w, m.h], ratio: (box[3] * m.h) / (box[2] * m.w),
+    image: asset(a.fullImageUrl), thumb: asset(`images/thumbs/${a.id}.webp`),
+    box, isolated: Boolean(m.box), px: [m.w, m.h], ratio: (box[3] * m.h) / (box[2] * m.w),
     palette: m.palette.map(([hex, pct, family]) => ({ hex, pct, family })),
   };
 });
@@ -119,7 +110,7 @@ const FORM_ORDER = Object.keys(FORMS);
 for (const w of WORKS) {
   w.versions = WORKS.filter((o) => o !== w && (o.versionOf || o.id) === (w.versionOf || w.id));
   w.colors = colorsOf(w, 7);
-  const sizeOf = (x) => originalSizes[x.id] || x.sizeNote;
+  const sizeOf = (x) => originalSizes[x.id];
   const sized = [w, ...w.versions].find(sizeOf);
   w.original = sized ? sizeOf(sized).replace(/\s*("|')\s*/g, '$1 ').replace(/ ([;,.)])/g, '$1').trim() : null;
   w.originalHeight = sized ? tall(sizeOf(sized)) : null;

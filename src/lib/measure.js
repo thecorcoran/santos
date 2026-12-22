@@ -1,4 +1,4 @@
-/** Finds the piece within its picture, and its palette. Used by the build and, for linked museum images, in the browser. */
+/** Finds the piece within its picture, and its palette. Used by the build. */
 const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
 function toLab(r, g, b) {
@@ -55,6 +55,17 @@ export function measurePixels(data, W, H) {
         if (j >= 0 && j < W * H && !bg[j] && chroma(j) < 6 && dist(lab[j], lab[i]) < 3.2) { bg[j] = 1; stack.push(j); }
     }
   }
+  // Lit figures on black, and paintings photographed with a black margin.
+  const black = med[0] < 7 && ring.filter((i) => dist(lab[i], med) < 6).length / ring.length > 0.7;
+  if (black) {
+    const stack = ring.filter((i) => dist(lab[i], med) < 6);
+    stack.forEach((i) => (bg[i] = 1));
+    while (stack.length) {
+      const i = stack.pop(), x = i % W;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W])
+        if (j >= 0 && j < W * H && !bg[j] && dist(lab[j], med) < 6) { bg[j] = 1; stack.push(j); }
+    }
+  }
   // Box around the dense part of the piece, so signatures and page numbers are ignored.
   const span = (n, m, at) => {
     const counts = Array.from({ length: n }, (_, i) => { let c = 0; for (let j = 0; j < m; j++) c += bg[at(i, j)] ? 0 : 1; return c / m; });
@@ -66,7 +77,7 @@ export function measurePixels(data, W, H) {
     return best;
   };
   let box = [0, 0, 1, 1], isolated = false;
-  if (plain || studio) {
+  if (plain || studio || black) {
     const [y0, y1] = span(H, W, (i, j) => i * W + j), [x0, x1] = span(W, H, (i, j) => j * W + i);
     if (x1 - x0 > W * 0.12 && y1 - y0 > H * 0.12) {
       box = [x0 / W, y0 / H, (x1 - x0 + 1) / W, (y1 - y0 + 1) / H].map((v) => +v.toFixed(3));
