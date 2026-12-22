@@ -75,7 +75,7 @@ function shortTitle(t) {
 export const WORKS = artworksData.map((a) => {
   const s = studio[a.id] || {
     subject: a.saintId, comp: 'full', motifs: [], unreviewed: true,
-    form: a.type === 'santo' ? 'bulto' : a.type === 'peruvian-retablo' ? 'box' : a.region === 'New Mexico' ? 'panel' : 'canvas',
+    form: a.formHint || (a.type === 'santo' ? 'bulto' : a.type === 'peruvian-retablo' ? 'box' : a.region === 'New Mexico' ? 'panel' : 'canvas'),
   };
   const m = measurements[a.id] || { w: 4, h: 5, box: null, palette: [] };
   const subject = subjectRow.get(s.subject) || { id: s.subject, primaryName: a.title, alternateNames: [], attributes: [] };
