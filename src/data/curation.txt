@@ -1,0 +1,383 @@
+# Hand-reviewed curation layer. One line per artwork (or group of near-identical records).
+#   ids | subject | form | composition | motif codes | note
+# ids: first id is the primary; ids after "=" are other versions of the same object or plate.
+# subject "-" keeps saintId from artworks.json. "?" before a subject = identified from its attributes, not its catalog title.
+# Codes are spelled out in src/data/vocabulary.json. Run `npm run curate` after editing.
+138=220,001 | st-rita | panel | full | cr sk cn ar cu dt ba co |
+002 | st-rita | panel | full | cr sk cn cu bo hg |
+021 | st-rita | bulto | full | pr ba |
+022 | st-rita | bulto | full | sk ba jo |
+023 | st-rita | bulto | full | sk ba jo |
+157 | st-rita | bulto | full | ba pr |
+196 | st-rita | bulto | full | sk ba pr |
+082 | st-rita | panel | full | cr sk cu |
+097 | ?st-rita | panel | half | cr cn bo hg | Catalogued only as "Virgin"; the cross, thorn crown and black habit suggest St. Rita.
+537 | st-rita | canvas | half | cr sk fw cb ov |
+003 | our-lady-of-guadalupe | tin | full | ma ry cn ss mn cb fw cl |
+004 | our-lady-of-guadalupe | tin | full | ma ry cn ss mn cb |
+005 | our-lady-of-guadalupe | tin | full | ma ry cn ss mn cb fw ov | 
+035 | our-lady-of-guadalupe | tin | full | ma ry cn ss cb fw wa |
+081 | our-lady-of-guadalupe | panel | full | cu |
+246=255,492,150 | our-lady-of-guadalupe | bulto | full | ma ry cn mn cb ba |
+155 | our-lady-of-guadalupe | bulto | full | ma ry cn ss mn cb ba |
+158 | our-lady-of-guadalupe | bulto | full | pr ba |
+247=497 | our-lady-of-guadalupe | altar | group | ma ry fw fo cu bo |
+123=124 | ?marian-devotion | bulto | full | ry cn ba sb fo | Untitled in the source; a standing Virgin with a rayed, wheel-like halo.
+293=294 | our-lady-of-guadalupe | altar | group | co go ma |
+337 | our-lady-of-guadalupe | canvas | full | cn cu ch cb | The Spanish (Extremadura) Guadalupe, not the Mexican one.
+411 | our-lady-of-guadalupe | canvas | full | ma ry ss mn cb fr |
+424 | our-lady-of-guadalupe | canvas | scene | ma ry ss |
+545 | our-lady-of-guadalupe | altar | ornament | ma fw go |
+561 | our-lady-of-guadalupe | bulto | full | ma ry cn mn ba | Attribution to Villalpando is unverified; he is known as a painter.
+006 | san-jose | tin | full | ch st li cn cl ti |
+007 | holy-family | tin | group | ch st ry fw do |
+226=482,008,480 | holy-family | bulto | group | cn ba ni wa dt | art-480 is a pure line drawing: the best one to trace.
+026 | holy-family | bulto | group | cn ba jo dt |
+041 | holy-family | tin | group | ch st do cl fw |
+042 | holy-family | panel | group | cu bo ry |
+083 | san-jose | panel | full | st ch cu fw |
+101 | ?st-francis-of-assisi | bulto | full | cr sk kn ba | Untitled "Santo Bulto"; tonsure, skull, cross and cord point to St. Francis.
+140=256,165 | san-jose | bulto | full | ch ni fw wa bo dt |
+251=166 | san-jose | panel | full | ch st ar ry dt cu |
+172 | ?san-jose | panel | full | ch st lu fr ls | Untitled; bearded man with child and flowering staff.
+195 | san-jose | bulto | full | ch st fw |
+197 | san-jose | bulto | full | ch cn ba |
+199 | san-jose | bulto | full | ch ba pr |
+217 | san-jose | bulto | full | cn ba jo |
+205 | ?san-jose | panel | full | ch cn ov wa bo | Untitled; bearded, crowned figure holding a child.
+129 | devotional-saints | bulto | full | ba jo dt |
+130 | devotional-saints | bulto | full | jo |
+059 | nativity | canvas | group | ch an wi |
+060 | marian-devotion | canvas | group | go cn |
+061 | marian-devotion | canvas | group | go ch |
+074 | holy-family | tin | group | ch st ha an wi |
+075 | nativity | tin | group | ch st cn an ar |
+109 | nativity | box | group | bo fw ch an pd |
+110 | nativity | box | group | bo fw ch an pd |
+111 | nativity | box | group | fw ch pd |
+116=269 | nativity | box | group | fw ch an gd |
+265 | nativity | box | group | fw ch an gd |
+300=301 | san-jose | canvas | full | ch li go fw ry |
+319 | holy-family | canvas | half | ch cb fw |
+321 | san-jose | canvas | scene | cb ch |
+327 | holy-family | canvas | group | ch ha st |
+340 | san-lucas | canvas | seated | bk an wi |
+345 | san-lucas | canvas | half | an |
+423 | marian-devotion | canvas | scene | cu ch |
+436 | santa-teresa | canvas | group | do cb co |
+546 | san-jose | canvas | group | li cb go |
+567 | marian-devotion | canvas | group | cb st |
+009 | st-francis-of-assisi | bulto | full | bk jo |
+085=210 | st-francis-of-assisi | bulto | full | cr ar fo ni ba |
+090 | st-francis-of-assisi | bulto | full | cr sk kn ba | Catalogued "Priest carrying cross and skull".
+100 | st-francis-of-assisi | bulto | full | ba jo |
+102 | ?st-francis-of-assisi | bulto | full | kn | Untitled; hooded friar in a corded habit.
+127 | devotional-saints | bulto | full | ro gc ba jo |
+131 | st-francis-of-assisi | panel | full | cr ov bk bo |
+200 | st-francis-of-assisi | bulto | full | cr ba jo kn |
+438 | st-francis-of-assisi | canvas | full | an sk fr |
+080 | san-francisco-de-paula | tin | full | st an cl fl |
+410 | san-francisco-javier | canvas | half | li ov fw cb |
+527 | san-francisco-javier | canvas | full | st cb |
+542 | ?san-francisco-javier | canvas | half | li st | Titled only "Saint Francis"; the lily, flame and staff match Cabrera's Francis Xavier.
+408 | san-francisco-javier | canvas | scene | |
+010 | san-miguel-arcangel | tin | full | wi sc ss le |
+011 | angels | bulto | full | cn ba |
+024 | san-miguel-arcangel | bulto | full | sc dr ba jo |
+084 | san-miguel-arcangel | panel | full | wi sw sc dr lu dt bo |
+142=233,486 | san-miguel-arcangel | bulto | full | sw dr cn le ba |
+053 | san-miguel-arcangel | canvas | full | wi sh dr pl go |
+177 | ?angels | panel | group | wi cn dr bo fi | Untitled; three archangels, probably Raphael, Michael and Gabriel.
+054 | san-rafael | canvas | full | wi sh st pl go fw |
+118 | san-rafael | bulto | full | ba |
+194 | ?san-rafael | bulto | full | fi ba dt jo | Untitled; the hanging fish is Raphael's sign.
+012 | san-antonio | panel | half | ch cn fw fo bo hg lu |
+013 | san-antonio | bulto | kneel | |
+062 | san-antonio | canvas | half | ch li fw kn |
+121 | san-antonio | bulto | full | ba |
+125=232,484 | san-antonio | bulto | full | ba kn fw bo hl |
+164 | san-antonio | bulto | full | jo ba |
+180 | ?san-antonio | panel | full | ch li dt | Untitled; friar with child and lily.
+183 | ?san-antonio | panel | full | ch pa ry | Untitled; friar holding the Child.
+193 | ?san-antonio | bulto | full | ch kn ba pr | Untitled; shown from three sides.
+198 | san-antonio | bulto | full | ch fw ba pr |
+209 | san-antonio | bulto | full | ch bk kn ba jo |
+250 | san-antonio | panel | full | ch pa cu fo dt |
+273=274 | altar-screens | altar | group | co ni |
+328 | san-antonio | bulto | half | ch li go gl |
+343 | san-antonio | canvas | full | ch li ss fr |
+014 | santo-nino-de-atocha | tin | seated | ha bs st fw |
+015 | santo-nino-de-atocha | tin | seated | ha bs st fw ry |
+016 | santo-nino-de-atocha | panel | seated | ha st fw le bo |
+098 | santo-nino-de-atocha | panel | seated | ha bs st fw va cu le |
+120 | santo-nino-de-atocha | bulto | seated | ha |
+128 | ?santo-nino-de-atocha | bulto | seated | ha ni | Untitled; seated child in a top hat inside a wooden nicho.
+476 | santo-nino-de-atocha | tinwork | full | tf ha st le hg |
+475 | santo-nino-de-atocha | tinwork | full | tf ni fw fo |
+202 | ?santo-nino | panel | full | gl bo wa | Untitled; a child holding an orb.
+228=483,493,025 | san-isidro-labrador | bulto | group | ha ox ba |
+036 | san-isidro-labrador | tin | group | ox wi st ls |
+160 | ?san-isidro-labrador | bulto | group | ox st ba | Untitled; oxen, plow and small angel.
+018 | santiago | bulto | mounted | ho sw |
+153=027 | santiago | bulto | mounted | ho sw ba | art-027 shows the same figure from behind.
+104 | santiago | box | mounted | ho ar co |
+143=236,237 | santa-barbara | panel | seated | to mo pa cl fo le |
+019 | santa-barbara | bulto | full | sb pr |
+020 | our-lady-of-sorrows | tin | half | pi ss |
+032 | our-lady-of-sorrows | bulto | full | ba fw |
+033 | our-lady-of-sorrows | bulto | full | |
+037 | our-lady-of-sorrows | tin | half | pi th ry |
+038 | our-lady-of-sorrows | panel | half | pi ry bo dt |
+073 | our-lady-of-sorrows | tin | group | cl |
+091 | our-lady-of-sorrows | bulto | full | sb ba |
+095 | our-lady-of-sorrows | panel | full | ry ov fo | 
+117 | our-lady-of-sorrows | bulto | full | ba |
+147 | ?our-lady-of-sorrows | bulto | full | ba | Untitled; mantled Virgin with clasped hands.
+159 | ?marian-devotion | bulto | full | ba pr | Untitled; possibly Our Lady of Sorrows.
+185 | ?our-lady-of-sorrows | panel | full | pi cu fo | Untitled; the sword at the breast is her sign.
+203 | ?our-lady-of-sorrows | panel | full | dt bo hg | Untitled; dark-mantled woman with hands at breast.
+338 | our-lady-of-sorrows | canvas | group | wi |
+400 | mexican-exvoto | canvas | scene | le |
+432=431,568 | our-lady-of-sorrows | canvas | group | pi hf wi |
+435 | our-lady-of-solitude | canvas | full | cu va ro cn fw |
+176 | ?our-lady-of-solitude | panel | full | cn ry cd sb | Untitled; crowned, dark-mantled Virgin between two candles. May be a local advocation.
+204 | ?our-lady-of-solitude | panel | full | ry cd sb cu hg | Untitled; triangular gown and candles, close to art-176.
+039 | our-lady-of-mount-carmel | tin | full | ch cn sp cl fw |
+040 | our-lady-of-mount-carmel | panel | half | ch cn sp cu fr |
+184 | ?our-lady-of-mount-carmel | panel | full | ch cn sp fo go | Untitled; two hanging scapulars.
+332 | our-lady-of-mount-carmel | altar | full | go co cn |
+052 | our-lady-of-refuge | tin | half | ch cn cl fw le |
+079 | our-lady-of-refuge | tin | half | ch cn cl fw ry |
+144=238,487,488,169 | sacred-heart | panel | ornament | he th ov ry bo |
+043 | sacred-heart | tin | half | he ry |
+044 | sacred-heart | panel | ornament | he th cu fl |
+284 | sacred-heart | exvoto | half | he th le |
+224=244,491 | christ-crucified | bulto | full | xx |
+225=245,477,479 | christ-crucified | bulto | full | xx th fw le |
+088 | christ-crucified | bulto | full | xx th hr |
+089 | christ-crucified | bulto | full | xx th le |
+182 | christ-crucified | panel | full | xx va dt cu fo |
+240=253,254,490 | altar-screens | altar | ornament | xx cu wa co fw |
+241 | altar-screens | altar | ornament | xx cu th co |
+257 | altar-screens | altar | ornament | xx co fw cu fo |
+258 | altar-screens | altar | group | co ov fo |
+223 | altar-screens | altar | group | co cb fo wa |
+221=489 | altar-screens | altar | ornament | wt bo wa |
+242 | altar-screens | altar | ornament | gr bo wa |
+218=239,252 | altar-screens | altar | ornament | do ar bo hl |
+170 | altar-screens | altar | ornament | fo fw bo |
+495 | altar-screens | tinwork | ornament | xx tf fo |
+416 | christ-crucified | canvas | full | xx va |
+502 | christ-crucified | tin | group | xx ls le |
+505 | mexican-exvoto | tin | scene | xx cl le |
+133 | mexican-exvoto | tin | scene | xx cl |
+281 | mexican-exvoto | exvoto | full | xx le |
+282 | mexican-exvoto | exvoto | full | xx le |
+283 | mexican-exvoto | exvoto | full | xx le |
+034 | jesus-nazareno | bulto | full | jo ba pr |
+087 | jesus-nazareno | bulto | full | th hr jo pr |
+161 | ?jesus-nazareno | bulto | full | jo hr ba pr gc | Untitled; jointed arms and wounds.
+162 | devotional-saints | bulto | face | pr |
+134 | jesus-nazareno | tin | half | th |
+189 | ?jesus-nazareno | panel | full | re lu | Untitled; low relief on hide or gessoed board.
+324=323 | jesus-nazareno | bulto | full | hr |
+325 | jesus-nazareno | bulto | seated | hr ry |
+346 | jesus-nazareno | bulto | seated | hr ry |
+334 | jesus-nazareno | canvas | full | xx he le fr |
+347 | jesus-nazareno | canvas | scene | le |
+145=235,234 | santo-entierro | bulto | lying | cf fw fo |
+192 | santo-entierro | bulto | lying | cf jo |
+126 | ?job | bulto | seated | ni | Untitled; seated, sore-covered figure with chin on hand: Job, or the pensive Christ.
+229=496 | holy-trinity | panel | group | cu cb cl mt gl |
+156=211 | holy-trinity | bulto | group | ca |
+077 | mano-poderosa | tin | ornament | cl an fw |
+311 | holy-trinity | canvas | group | do cb go |
+543 | holy-trinity | canvas | group | xx do cb cl |
+308 | marian-devotion | canvas | group | cb cn fr |
+309 | marian-devotion | canvas | group | cb cn cl |
+312 | san-juan-de-dios | canvas | scene | cb he |
+339 | marian-devotion | canvas | full | cn ry go fo |
+426=552 | san-juan-bautista | canvas | group | do wi |
+107 | ayacucho-folk | box | ornament | xx le he |
+113 | ayacucho-folk | box | group | |
+114 | ayacucho-folk | box | group | |
+115 | ayacucho-folk | box | group | |
+275 | altar-screens | altar | group | co fw xx |
+276=278 | altar-screens | altar | group | co go |
+277 | altar-screens | altar | group | co ni |
+393=394 | mexican-exvoto | canvas | scene | le |
+028 | san-lorenzo | bulto | full | ba jo |
+045 | san-lorenzo | tin | scene | fl le |
+029 | san-ignacio | bulto | full | ha ba jo bo |
+046 | san-ignacio | canvas | half | |
+437 | san-ignacio | canvas | scene | |
+439 | san-ignacio | canvas | scene | |
+440=564 | san-ignacio | canvas | scene | ls |
+441=557 | san-ignacio | canvas | scene | |
+442 | san-ignacio | canvas | scene | |
+531=540 | san-ignacio | canvas | scene | |
+535 | san-ignacio | canvas | full | bk cb cr |
+544 | san-ignacio | canvas | scene | cb |
+565=573,574 | san-ignacio | canvas | scene | |
+570 | san-ignacio | canvas | scene | |
+572 | san-ignacio | canvas | group | |
+141=230,231,485,030 | san-roque | bulto | full | ba dt |
+139=227,481,494,031 | san-acacio | bulto | group | xx ba bo |
+152 | san-acacio | bulto | group | xx ba bo cn |
+047 | san-jorge | tin | full | sw dr fl wi |
+048 | santa-teresa | tin | full | cr cl |
+307 | santa-teresa | canvas | seated | bk do fw go |
+330 | santa-teresa | canvas | half | do |
+049 | san-jeronimo | tin | seated | bk sk |
+132 | san-jeronimo | panel | seated | cu |
+358 | san-jeronimo | tin | kneel | sk |
+050 | san-juan-bautista | tin | group | do cr |
+051 | san-cristobal | panel | full | ch gl st fo bo cu |
+504 | san-cristobal | tin | full | ch st |
+063 | san-andres | tin | full | xx le |
+064 | san-julian | tin | scene | tf fw le |
+065 | san-juan-nepomuceno | tin | half | cr pa |
+248=163,154 | san-juan-nepomuceno | bulto | full | ha ba wa |
+249=171 | san-juan-nepomuceno | panel | full | cr pa wa bo ha |
+174 | ?san-juan-nepomuceno | panel | full | cr ha cu bo hg | Untitled; biretta, cross and cape fit Nepomucene.
+188 | ?san-juan-nepomuceno | panel | full | cr pa ov lu fr ls ha | Untitled; biretta, surplice, palm and crucifix.
+208 | ?san-juan-nepomuceno | panel | full | cr pa lu ha | Untitled; biretta, cross and palm fit Nepomucene.
+415 | san-juan-nepomuceno | canvas | seated | cb pa |
+548 | san-juan-nepomuceno | canvas | full | cr cb ls |
+066 | san-vicente-ferrer | tin | full | wi pa ti |
+067 | san-pascual-bailon | tin | scene | mo cl |
+068 | santa-gertrudis | tin | full | cz he fw |
+173 | ?santa-gertrudis | panel | half | he cz bo | Untitled; abbess with crozier and heart.
+186 | ?santa-gertrudis | panel | full | st he ov fw fo bo | Untitled; black habit, staff and heart. The corner flowers are worth copying.
+534=536 | santa-gertrudis | canvas | half | he bk cz pa |
+069 | santa-eduviges | tin | kneel | cn xx le |
+070 | san-camilo | tin | scene | le cu |
+409 | san-camilo | canvas | kneel | bk cr cu |
+071 | our-lady-of-light | tin | full | ch cb wi |
+191 | our-lady-of-light | panel | full | cu cn bo |
+072 | santa-veronica | tin | face | hf th bo |
+099 | santa-veronica | panel | face | hf bo hg |
+222=478,175 | santa-veronica | panel | full | hf ry cu bo |
+243=168 | santa-veronica | panel | group | hf th cu bo dt |
+076 | animas | tin | group | mo fl ca cl sk le |
+500 | animas | tin | half | fl ca le |
+078 | immaculate-conception | tin | full | cn ss cl gl dr |
+096 | immaculate-conception | panel | full | ov lu fr cb |
+122 | immaculate-conception | bulto | full | cn sb ba |
+055 | immaculate-conception | canvas | full | cn mn cb go |
+303=304 | immaculate-conception | canvas | full | cn mn cb go dr |
+333 | immaculate-conception | canvas | full | wi gl cb |
+344 | immaculate-conception | canvas | full | fr cl cb fw |
+056 | our-lady-of-the-rosary | canvas | full | ch cn ro fw go |
+057 | our-lady-of-the-rosary | canvas | full | ch ha fw go bo |
+058 | our-lady-of-the-rosary | canvas | full | ch cn cu mn go |
+094 | our-lady-of-the-rosary | panel | half | ch cn ar fo wa |
+206 | ?marian-devotion | panel | half | ch cn cu hg | Untitled; crowned Virgin with Child under a curtain.
+179 | ?marian-devotion | panel | full | ar co ry lu | Untitled; Virgin in a painted niche with columns.
+219 | marian-devotion | panel | half | do ry cu bo | Titled Annunciation.
+086 | santo-domingo | bulto | full | ar ni ba co |
+533 | santo-domingo | canvas | group | cb |
+092 | san-longino | panel | full | lu cu st fr |
+093 | san-procopio | panel | half | cr an ry bo |
+119 | devotional-saints | bulto | full | ni |
+146 | devotional-saints | bulto | full | ba jo ha | Titled "Saint with hands extended".
+148 | devotional-saints | bulto | full | |
+149 | devotional-saints | bulto | full | ba dt jo |
+151 | devotional-saints | bulto | full | ar ry fw ni |
+167 | devotional-saints | panel | full | cr cu |
+178 | devotional-saints | panel | full | cn pa cu ry | Untitled crowned martyr with a palm.
+181=212 | devotional-saints | panel | full | lu ry |
+187 | devotional-saints | panel | full | st co cu to |
+201 | devotional-saints | bulto | full | ba jo |
+207 | devotional-saints | panel | full | re fr |
+216 | devotional-saints | panel | full | cu | Titled "San Juan".
+135 | marian-devotion | tin | half | ch cd ry le |
+136 | san-aniceto | tin | full | mt bk cu ti le |
+137 | san-cayetano | tin | kneel | xx cl le | Catalogued as St. Callistus, but the panel is lettered "San Calletano": St. Cajetan.
+103 | ayacucho-folk | box | group | bo fw pd |
+105 | ayacucho-folk | box | group | bo fw pd |
+106 | ayacucho-folk | box | group | bo fw pd |
+108 | ayacucho-folk | box | scene | |
+112 | ayacucho-folk | box | group | bo fw pd |
+259 | ayacucho-folk | box | scene | an |
+260 | ayacucho-folk | box | group | le pd an |
+262 | ayacucho-folk | box | scene | an |
+263 | ayacucho-folk | box | scene | |
+264 | ayacucho-folk | box | group | bo fw pd |
+267=268 | ayacucho-folk | box | scene | ls |
+270 | ayacucho-folk | box | group | bo fw pd |
+272 | ayacucho-folk | box | group | bo fw pd |
+295 | san-antonio-abad | altar | group | co go ni |
+296 | altar-screens | altar | group | co go ni |
+297 | altar-screens | altar | group | co go ni |
+298 | altar-screens | altar | group | co go ni |
+302=313 | santa-rosa-de-lima | canvas | full | ch cn fw ro |
+310 | san-antonio-abad | canvas | full | bk go le |
+314 | san-martin-de-tours | canvas | mounted | ho sw pl |
+318 | san-martin-de-tours | canvas | mounted | ho sw pl |
+316 | san-nicolas-de-tolentino | canvas | full | cr an ss go fw |
+317 | marian-devotion | canvas | seated | cn cb go |
+320 | santa-rosa-de-lima | canvas | group | fw cu cb |
+322 | virgin-of-quito | bulto | full | wi ry mn ba go |
+336 | virgin-of-quito | bulto | full | wi ry mn ba go cb |
+348 | virgin-of-quito | bulto | full | wi ry ba go |
+349 | virgin-of-quito | bulto | full | ry mn ba |
+326=341 | san-pedro-de-alcantara | canvas | full | sk xx |
+329 | marian-devotion | canvas | group | do ss mn cl gl |
+342 | marian-devotion | canvas | full | ch cn fw fr |
+370 | mexican-exvoto | tin | scene | cn le |
+396 | mexican-exvoto | tin | scene | le |
+397 | mexican-exvoto | tin | scene | le |
+398 | mexican-exvoto | tin | scene | le ch |
+399=401 | mexican-exvoto | tin | group | le |
+499 | mexican-exvoto | tin | scene | le |
+503 | mexican-exvoto | tin | scene | xx cd le fw |
+402 | marian-devotion | canvas | group | ov do |
+403 | virgin-of-the-apocalypse | canvas | group | wi dr ch cb |
+417 | virgin-of-the-apocalypse | canvas | full | wi dr ch |
+418=554,555,429,550,553 | virgin-of-the-apocalypse | canvas | group | wi ha mn |
+433 | virgin-of-the-apocalypse | canvas | group | wi sw |
+547 | virgin-of-the-apocalypse | canvas | full | cb ss |
+566 | virgin-of-the-apocalypse | canvas | scene | cb cl |
+405 | devotional-saints | canvas | seated | go fr an |
+541 | devotional-saints | canvas | full | go fr st |
+406 | devotional-saints | canvas | scene | | Martyrdom of St. Prisca.
+407 | marian-devotion | canvas | group | ov fr wi do |
+412 | marian-devotion | canvas | group | ov wi bo |
+559 | marian-devotion | canvas | group | wi do bk |
+413 | marian-devotion | canvas | group | cn xx cb |
+420 | marian-devotion | canvas | scene | cb cl |
+421=422 | marian-devotion | canvas | group | cn ch bk |
+551 | marian-devotion | canvas | full | ch cn go fw co |
+556 | marian-devotion | canvas | full | ch cn cu cd |
+569 | marian-devotion | canvas | group | ch cb |
+425 | angels | canvas | full | wi go |
+427 | santa-catalina | canvas | full | pa sw cn wh |
+434 | santa-catalina | canvas | full | pa sw cn |
+529=530,538 | altar-screens | altar | group | |
+532 | altar-screens | altar | scene | |
+539 | altar-screens | altar | scene | |
+528 | angels | canvas | group | wi | A donor portrait with her guardian angel.
+443 | angels | canvas | full | wi mu ha pl go le |
+444 | angels | canvas | full | wi wt lc |
+445 | angels | canvas | full | wi lc |
+446 | angels | canvas | full | wi lc fw fr |
+447=453 | angels | canvas | full | wi mu ha pl go |
+448 | angels | canvas | full | wi st lc |
+449 | angels | canvas | full | wi sw lc |
+450 | angels | canvas | full | wi ha dm go |
+451 | angels | canvas | full | wi sh pl go |
+452 | angels | canvas | full | wi ha go |
+455 | angels | canvas | full | wi mu ha pl |
+460 | angels | canvas | full | wi mu ha pl go |
+461 | angels | canvas | full | wi mu ha pl go |
+462 | angels | canvas | full | wi ha fg |
+466 | angels | canvas | full | wi mu ha pl go |
+467 | angels | canvas | full | wi mu ha pl go |
+468 | angels | canvas | full | wi ha dm fw go |
+469 | angels | canvas | full | wi mu ha pl go |
+471 | angels | canvas | full | wi mu ha pl go |
+472 | angels | canvas | full | wi mu ha pl go |
+473 | angels | canvas | full | wi mu ha pl go fw |
+474 | angels | canvas | full | wi mu ha pl go |
+501 | san-jacinto | tin | full | mo ls ry |

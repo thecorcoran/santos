@@ -2,323 +2,1050 @@
   {
     "id": "st-rita",
     "primaryName": "St. Rita of Cascia",
-    "alternateNames": ["Santa Rita", "Santa Rita de Casia", "Saint Rita"],
+    "alternateNames": [
+      "Santa Rita",
+      "Santa Rita de Casia",
+      "Saint Rita"
+    ],
     "patronage": "Impossible causes, reconciliation, widows, and healing",
-    "attributes": ["thorn wound", "roses", "crucifix", "Augustinian habit", "bees"]
+    "attributes": [
+      "thorn wound",
+      "roses",
+      "crucifix",
+      "Augustinian habit",
+      "bees"
+    ]
   },
   {
     "id": "our-lady-of-guadalupe",
     "primaryName": "Our Lady of Guadalupe",
-    "alternateNames": ["Nuestra Señora de Guadalupe", "Virgen de Guadalupe", "La Morenita"],
+    "alternateNames": [
+      "Nuestra Señora de Guadalupe",
+      "Virgen de Guadalupe",
+      "La Morenita"
+    ],
     "patronage": "Mexico, the Americas, and spiritual protection",
-    "attributes": ["starry mantle", "sunburst mandorla", "crescent moon", "cherub", "Castilian roses"]
+    "attributes": [
+      "starry mantle",
+      "sunburst mandorla",
+      "crescent moon",
+      "cherub",
+      "Castilian roses"
+    ]
   },
   {
     "id": "san-jose",
     "primaryName": "St. Joseph",
-    "alternateNames": ["San José", "San Jose", "San José Patriarca", "Saint Joseph"],
+    "alternateNames": [
+      "San José",
+      "San Jose",
+      "San José Patriarca",
+      "Saint Joseph"
+    ],
     "patronage": "Fathers, carpenters, workers, and a peaceful death",
-    "attributes": ["flowering staff", "Christ Child", "lilies", "carpenter's square", "crown"]
+    "attributes": [
+      "flowering staff",
+      "Christ Child",
+      "lilies",
+      "carpenter's square",
+      "crown"
+    ]
   },
   {
     "id": "st-francis-of-assisi",
     "primaryName": "St. Francis of Assisi",
-    "alternateNames": ["San Francisco de Asís", "San Francisco", "Saint Francis"],
+    "alternateNames": [
+      "San Francisco de Asís",
+      "San Francisco",
+      "Saint Francis"
+    ],
     "patronage": "Animals, nature, peace, and Santa Fe",
-    "attributes": ["stigmata", "Franciscan habit", "crucifix", "skull", "birds"]
+    "attributes": [
+      "stigmata",
+      "Franciscan habit",
+      "crucifix",
+      "skull",
+      "birds"
+    ]
   },
   {
     "id": "san-miguel-arcangel",
     "primaryName": "St. Michael the Archangel",
-    "alternateNames": ["San Miguel Arcángel", "San Miguel", "Archangel Michael"],
+    "alternateNames": [
+      "San Miguel Arcángel",
+      "San Miguel",
+      "Archangel Michael"
+    ],
     "patronage": "Protection, justice, travelers, and soldiers",
-    "attributes": ["flaming sword", "scales of justice", "wings", "dragon"]
+    "attributes": [
+      "flaming sword",
+      "scales of justice",
+      "wings",
+      "dragon"
+    ]
   },
   {
     "id": "san-antonio",
     "primaryName": "St. Anthony of Padua",
-    "alternateNames": ["San Antonio de Padua", "San Antonio", "Saint Anthony"],
+    "alternateNames": [
+      "San Antonio de Padua",
+      "San Antonio",
+      "Saint Anthony"
+    ],
     "patronage": "Lost items, the poor, and travelers",
-    "attributes": ["Christ Child", "white lily", "open book", "Franciscan habit"]
+    "attributes": [
+      "Christ Child",
+      "white lily",
+      "open book",
+      "Franciscan habit"
+    ]
   },
   {
     "id": "santo-nino-de-atocha",
     "primaryName": "Holy Child of Atocha",
-    "alternateNames": ["Santo Niño de Atocha", "El Santo Niño", "Child of Atocha"],
+    "alternateNames": [
+      "Santo Niño de Atocha",
+      "El Santo Niño",
+      "Child of Atocha"
+    ],
     "patronage": "Prisoners, miners, travelers, and children",
-    "attributes": ["pilgrim hat", "wicker basket", "staff with gourd", "scallop shell"]
+    "attributes": [
+      "pilgrim hat",
+      "wicker basket",
+      "staff with gourd",
+      "scallop shell"
+    ]
   },
   {
     "id": "san-isidro-labrador",
     "primaryName": "St. Isidore the Farmer",
-    "alternateNames": ["San Isidro Labrador", "San Isidro", "Saint Isidore"],
+    "alternateNames": [
+      "San Isidro Labrador",
+      "San Isidro",
+      "Saint Isidore"
+    ],
     "patronage": "Farmers, agriculture, rain, and rural communities",
-    "attributes": ["oxen and plow", "attendant angel", "goad", "broad-brimmed hat"]
+    "attributes": [
+      "oxen and plow",
+      "attendant angel",
+      "goad",
+      "broad-brimmed hat"
+    ]
   },
   {
     "id": "santiago",
     "primaryName": "St. James the Greater",
-    "alternateNames": ["Santiago", "Santiago Matamoros", "Saint James"],
+    "alternateNames": [
+      "Santiago",
+      "Santiago Matamoros",
+      "Saint James"
+    ],
     "patronage": "Pilgrims, travelers, horsemen, and Spain",
-    "attributes": ["white horse", "scallop shell", "pilgrim hat", "sword"]
+    "attributes": [
+      "white horse",
+      "scallop shell",
+      "pilgrim hat",
+      "sword"
+    ]
   },
   {
     "id": "santa-barbara",
     "primaryName": "St. Barbara",
-    "alternateNames": ["Santa Bárbara", "Santa Barbara", "Saint Barbara"],
+    "alternateNames": [
+      "Santa Bárbara",
+      "Santa Barbara",
+      "Saint Barbara"
+    ],
     "patronage": "Protection against lightning, storms, and miners",
-    "attributes": ["three-windowed tower", "chalice", "palm branch", "crown"]
+    "attributes": [
+      "three-windowed tower",
+      "chalice",
+      "palm branch",
+      "crown"
+    ]
   },
   {
     "id": "our-lady-of-sorrows",
     "primaryName": "Our Lady of Sorrows",
-    "alternateNames": ["Nuestra Señora de los Dolores", "Virgen de los Dolores", "Mater Dolorosa"],
+    "alternateNames": [
+      "Nuestra Señora de los Dolores",
+      "Virgen de los Dolores",
+      "Mater Dolorosa"
+    ],
     "patronage": "Comfort in grief, endurance, and compassion",
-    "attributes": ["pierced heart", "seven daggers", "dark mantle", "folded hands"]
+    "attributes": [
+      "pierced heart",
+      "seven daggers",
+      "dark mantle",
+      "folded hands"
+    ]
   },
   {
     "id": "our-lady-of-mount-carmel",
     "primaryName": "Our Lady of Mount Carmel",
-    "alternateNames": ["Nuestra Señora del Carmen", "Virgen del Carmen"],
+    "alternateNames": [
+      "Nuestra Señora del Carmen",
+      "Virgen del Carmen"
+    ],
     "patronage": "Souls in Purgatory, Carmelites, and sailors",
-    "attributes": ["brown scapular", "Christ Child", "crown", "Carmelite habit"]
+    "attributes": [
+      "brown scapular",
+      "Christ Child",
+      "crown",
+      "Carmelite habit"
+    ]
   },
   {
     "id": "our-lady-of-refuge",
     "primaryName": "Our Lady, Refuge of Sinners",
-    "alternateNames": ["Nuestra Señora del Refugio", "Refugio de Pecadores"],
+    "alternateNames": [
+      "Nuestra Señora del Refugio",
+      "Refugio de Pecadores"
+    ],
     "patronage": "Mercy, forgiveness, and protection of the home",
-    "attributes": ["blue mantle", "Christ Child", "clouds", "cherubs"]
+    "attributes": [
+      "blue mantle",
+      "Christ Child",
+      "clouds",
+      "cherubs"
+    ]
   },
   {
     "id": "sacred-heart",
-    "primaryName": "Sacred Heart & Christ",
-    "alternateNames": ["Sagrado Corazón de Jesús", "Nuestro Padre Jesús Nazareno", "Cristo"],
+    "primaryName": "The Sacred Heart",
+    "alternateNames": [
+      "Sagrado Corazón de Jesús",
+      "Nuestro Padre Jesús Nazareno",
+      "Cristo"
+    ],
     "patronage": "Devotion, mercy, and spiritual renewal",
-    "attributes": ["flaming heart", "crown of thorns", "crimson robe", "cross"]
+    "attributes": [
+      "flaming heart",
+      "crown of thorns",
+      "crimson robe",
+      "cross"
+    ]
   },
   {
     "id": "san-lorenzo",
     "primaryName": "St. Lawrence",
-    "alternateNames": ["San Lorenzo", "Saint Laurence"],
+    "alternateNames": [
+      "San Lorenzo",
+      "Saint Laurence"
+    ],
     "patronage": "The poor, cooks, and protection from fire",
-    "attributes": ["gridiron", "deacon's dalmatic", "palm of martyrdom"]
+    "attributes": [
+      "gridiron",
+      "deacon's dalmatic",
+      "palm of martyrdom"
+    ]
   },
   {
     "id": "san-ignacio",
     "primaryName": "St. Ignatius of Loyola",
-    "alternateNames": ["San Ignacio de Loyola", "Saint Ignatius"],
+    "alternateNames": [
+      "San Ignacio de Loyola",
+      "Saint Ignatius"
+    ],
     "patronage": "Spiritual discernment, soldiers, and educators",
-    "attributes": ["Jesuit cassock", "IHS monogram", "open book"]
+    "attributes": [
+      "Jesuit cassock",
+      "IHS monogram",
+      "open book"
+    ]
   },
   {
     "id": "san-roque",
     "primaryName": "St. Roch",
-    "alternateNames": ["San Roque", "Saint Rocce", "St. Rocco"],
+    "alternateNames": [
+      "San Roque",
+      "Saint Rocce",
+      "St. Rocco"
+    ],
     "patronage": "Protection from plague, illness, and dogs",
-    "attributes": ["pilgrim staff", "faithful dog", "traveler's cloak"]
+    "attributes": [
+      "pilgrim staff",
+      "faithful dog",
+      "traveler's cloak"
+    ]
   },
   {
     "id": "san-acacio",
     "primaryName": "St. Acacius",
-    "alternateNames": ["San Acacio", "Saint Acacio"],
+    "alternateNames": [
+      "San Acacio",
+      "Saint Acacio"
+    ],
     "patronage": "Soldiers, courage, and northern New Mexico villages",
-    "attributes": ["military coat", "crucifix", "attendant soldiers"]
+    "attributes": [
+      "military coat",
+      "crucifix",
+      "attendant soldiers"
+    ]
   },
   {
     "id": "san-jorge",
     "primaryName": "St. George",
-    "alternateNames": ["San Jorge", "Saint George"],
+    "alternateNames": [
+      "San Jorge",
+      "Saint George"
+    ],
     "patronage": "Courage, chivalry, and protection from evil",
-    "attributes": ["armor", "lance", "dragon", "white horse"]
+    "attributes": [
+      "armor",
+      "lance",
+      "dragon",
+      "white horse"
+    ]
   },
   {
     "id": "santa-teresa",
     "primaryName": "St. Teresa of Ávila",
-    "alternateNames": ["Santa Teresa", "Santa Teresa de Jesús", "Saint Theresa"],
+    "alternateNames": [
+      "Santa Teresa",
+      "Santa Teresa de Jesús",
+      "Saint Theresa"
+    ],
     "patronage": "Writers, prayer, and spiritual reform",
-    "attributes": ["Carmelite habit", "quill and book", "dove"]
+    "attributes": [
+      "Carmelite habit",
+      "quill and book",
+      "dove"
+    ]
   },
   {
     "id": "san-jeronimo",
     "primaryName": "St. Jerome",
-    "alternateNames": ["San Jerónimo", "Saint Jerome"],
+    "alternateNames": [
+      "San Jerónimo",
+      "Saint Jerome"
+    ],
     "patronage": "Scholars, translators, and librarians",
-    "attributes": ["cardinal's red robe", "lion", "trumpet", "skull"]
+    "attributes": [
+      "cardinal's red robe",
+      "lion",
+      "trumpet",
+      "skull"
+    ]
   },
   {
     "id": "san-juan-bautista",
     "primaryName": "St. John the Baptist",
-    "alternateNames": ["San Juan Bautista", "Saint John the Baptist"],
+    "alternateNames": [
+      "San Juan Bautista",
+      "Saint John the Baptist"
+    ],
     "patronage": "Water, baptisms, and summer rains",
-    "attributes": ["lamb", "reed cross", "banner", "camel-hair tunic"]
+    "attributes": [
+      "lamb",
+      "reed cross",
+      "banner",
+      "camel-hair tunic"
+    ]
   },
   {
     "id": "san-cristobal",
     "primaryName": "St. Christopher",
-    "alternateNames": ["San Cristóbal", "San Christopher", "Saint Christopher"],
+    "alternateNames": [
+      "San Cristóbal",
+      "San Christopher",
+      "Saint Christopher"
+    ],
     "patronage": "Travelers, motorists, and safe passage",
-    "attributes": ["Christ Child on shoulder", "flowering staff", "river crossing"]
+    "attributes": [
+      "Christ Child on shoulder",
+      "flowering staff",
+      "river crossing"
+    ]
   },
   {
     "id": "san-andres",
     "primaryName": "St. Andrew the Apostle",
-    "alternateNames": ["San Andrés", "Saint Andrew"],
+    "alternateNames": [
+      "San Andrés",
+      "Saint Andrew"
+    ],
     "patronage": "Fishermen, mariners, and perseverance",
-    "attributes": ["X-shaped cross", "fishing net", "apostle's book"]
+    "attributes": [
+      "X-shaped cross",
+      "fishing net",
+      "apostle's book"
+    ]
   },
   {
     "id": "san-julian",
     "primaryName": "St. Julian",
-    "alternateNames": ["San Julián", "Saint Julian"],
+    "alternateNames": [
+      "San Julián",
+      "Saint Julian"
+    ],
     "patronage": "Hospitality, travelers, and ferrymen",
-    "attributes": ["palm of martyrdom", "cloak", "staff"]
+    "attributes": [
+      "palm of martyrdom",
+      "cloak",
+      "staff"
+    ]
   },
   {
     "id": "san-juan-nepomuceno",
     "primaryName": "St. John Nepomucene",
-    "alternateNames": ["San Juan Nepomuceno", "Saint John Nepomucene"],
+    "alternateNames": [
+      "San Juan Nepomuceno",
+      "Saint John Nepomucene"
+    ],
     "patronage": "Confessors, bridges, and protection from floods",
-    "attributes": ["five stars", "crucifix", "finger on lips", "canon's cape"]
+    "attributes": [
+      "five stars",
+      "crucifix",
+      "finger on lips",
+      "canon's cape"
+    ]
   },
   {
     "id": "san-vicente-ferrer",
     "primaryName": "St. Vincent Ferrer",
-    "alternateNames": ["San Vicente Ferrer", "Saint Vincent Ferrer"],
+    "alternateNames": [
+      "San Vicente Ferrer",
+      "Saint Vincent Ferrer"
+    ],
     "patronage": "Preachers, builders, and reconciliation",
-    "attributes": ["Dominican habit", "flame above head", "trumpet", "wings"]
+    "attributes": [
+      "Dominican habit",
+      "flame above head",
+      "trumpet",
+      "wings"
+    ]
   },
   {
     "id": "san-pascual-bailon",
     "primaryName": "St. Paschal Baylón",
-    "alternateNames": ["San Pascual Bailón", "Saint Paschal Baylon"],
+    "alternateNames": [
+      "San Pascual Bailón",
+      "Saint Paschal Baylon"
+    ],
     "patronage": "Cooks, kitchens, and Eucharistic devotion",
-    "attributes": ["Franciscan habit", "monstrance", "halo"]
+    "attributes": [
+      "Franciscan habit",
+      "monstrance",
+      "halo"
+    ]
   },
   {
     "id": "santa-gertrudis",
     "primaryName": "St. Gertrude the Great",
-    "alternateNames": ["Santa Gertrudis", "Saint Gertrude"],
+    "alternateNames": [
+      "Santa Gertrudis",
+      "Saint Gertrude"
+    ],
     "patronage": "Mystics, gardeners, and the West Indies",
-    "attributes": ["Benedictine habit", "abbess's crozier", "sacred heart"]
+    "attributes": [
+      "Benedictine habit",
+      "abbess's crozier",
+      "sacred heart"
+    ]
   },
   {
     "id": "santa-eduviges",
     "primaryName": "St. Hedwig",
-    "alternateNames": ["Santa Eduviges", "Saint Hedwig"],
+    "alternateNames": [
+      "Santa Eduviges",
+      "Saint Hedwig"
+    ],
     "patronage": "Debtors, widows, and homebuilding",
-    "attributes": ["model of a church", "crown", "rosary"]
+    "attributes": [
+      "model of a church",
+      "crown",
+      "rosary"
+    ]
   },
   {
     "id": "san-camilo",
     "primaryName": "St. Camillus de Lellis",
-    "alternateNames": ["San Camilo de Lelis", "Saint Camillus"],
+    "alternateNames": [
+      "San Camilo de Lelis",
+      "Saint Camillus"
+    ],
     "patronage": "The sick, hospitals, nurses, and physicians",
-    "attributes": ["red cross on black cassock", "crucifix"]
+    "attributes": [
+      "red cross on black cassock",
+      "crucifix"
+    ]
   },
   {
     "id": "santo-domingo",
     "primaryName": "St. Dominic",
-    "alternateNames": ["Santo Domingo de Guzmán", "Saint Dominic"],
+    "alternateNames": [
+      "Santo Domingo de Guzmán",
+      "Saint Dominic"
+    ],
     "patronage": "Astronomers, preachers, and the Rosary",
-    "attributes": ["Dominican habit", "star on forehead", "lily", "rosary"]
+    "attributes": [
+      "Dominican habit",
+      "star on forehead",
+      "lily",
+      "rosary"
+    ]
   },
   {
     "id": "san-rafael",
     "primaryName": "St. Raphael the Archangel",
-    "alternateNames": ["San Rafael Arcángel", "Archangel Raphael"],
+    "alternateNames": [
+      "San Rafael Arcángel",
+      "Archangel Raphael"
+    ],
     "patronage": "Travelers, healing, and the blind",
-    "attributes": ["wings", "fish", "pilgrim staff", "gourd"]
+    "attributes": [
+      "wings",
+      "fish",
+      "pilgrim staff",
+      "gourd"
+    ]
   },
   {
     "id": "san-longino",
     "primaryName": "St. Longinus",
-    "alternateNames": ["San Longino", "Saint Longinus"],
+    "alternateNames": [
+      "San Longino",
+      "Saint Longinus"
+    ],
     "patronage": "Soldiers and conversion of heart",
-    "attributes": ["lance", "Roman armor", "helmet"]
+    "attributes": [
+      "lance",
+      "Roman armor",
+      "helmet"
+    ]
   },
   {
     "id": "san-procopio",
     "primaryName": "St. Procopius",
-    "alternateNames": ["San Procopio", "St. Procopio"],
+    "alternateNames": [
+      "San Procopio",
+      "St. Procopio"
+    ],
     "patronage": "Farmers, miners, and fortitude",
-    "attributes": ["cross", "monastic habit", "staff"]
+    "attributes": [
+      "cross",
+      "monastic habit",
+      "staff"
+    ]
   },
   {
     "id": "our-lady-of-light",
     "primaryName": "Our Lady of Light",
-    "alternateNames": ["Nuestra Señora de la Luz", "The Most Holy Mother of Light"],
+    "alternateNames": [
+      "Nuestra Señora de la Luz",
+      "The Most Holy Mother of Light"
+    ],
     "patronage": "Deliverance from danger and spiritual illumination",
-    "attributes": ["rescuing soul from dragon", "Christ Child", "angels with hearts"]
+    "attributes": [
+      "rescuing soul from dragon",
+      "Christ Child",
+      "angels with hearts"
+    ]
   },
   {
     "id": "immaculate-conception",
     "primaryName": "Immaculate Conception",
-    "alternateNames": ["La Purísima", "Inmaculada Concepción"],
+    "alternateNames": [
+      "La Purísima",
+      "Inmaculada Concepción"
+    ],
     "patronage": "Purity, Spain, and the Americas",
-    "attributes": ["crescent moon", "twelve stars", "white tunic and blue mantle"]
+    "attributes": [
+      "crescent moon",
+      "twelve stars",
+      "white tunic and blue mantle"
+    ]
   },
   {
     "id": "our-lady-of-the-rosary",
     "primaryName": "Our Lady of the Rosary",
-    "alternateNames": ["Nuestra Señora del Rosario", "Virgen del Rosario"],
+    "alternateNames": [
+      "Nuestra Señora del Rosario",
+      "Virgen del Rosario"
+    ],
     "patronage": "Prayer, families, and protection",
-    "attributes": ["rosary beads", "Christ Child", "gold-brocaded robe"]
+    "attributes": [
+      "rosary beads",
+      "Christ Child",
+      "gold-brocaded robe"
+    ]
   },
   {
     "id": "santa-veronica",
-    "primaryName": "St. Veronica & Passion",
-    "alternateNames": ["Santa Verónica", "Veil of Veronica", "Divino Rostro"],
+    "primaryName": "St. Veronica & the Holy Face",
+    "alternateNames": [
+      "Santa Verónica",
+      "Veil of Veronica",
+      "Divino Rostro"
+    ],
     "patronage": "Compassion and contemplation of the Passion",
-    "attributes": ["linen veil", "crown of thorns", "Holy Face"]
+    "attributes": [
+      "linen veil",
+      "crown of thorns",
+      "Holy Face"
+    ]
   },
   {
     "id": "ayacucho-folk",
-    "primaryName": "Andean Devotion & Fiestas",
-    "alternateNames": ["Retablo Ayacuchano", "San Marcos", "Fiesta de las Cruces", "Nacimiento Andino"],
+    "primaryName": "Andean Fiestas & Scenes",
+    "alternateNames": [
+      "Retablo Ayacuchano",
+      "San Marcos",
+      "Fiesta de las Cruces",
+      "Nacimiento Andino"
+    ],
     "patronage": "Andean harvest, livestock, community festivals, and household blessings",
-    "attributes": ["folding wooden box", "polychrome plaster figures", "painted floral doors", "tiered diorama"]
+    "attributes": [
+      "folding wooden box",
+      "polychrome plaster figures",
+      "painted floral doors",
+      "tiered diorama"
+    ]
   },
   {
     "id": "san-aniceto",
     "primaryName": "St. Anicetus",
-    "alternateNames": ["San Aniceto", "Pope Anicetus"],
+    "alternateNames": [
+      "San Aniceto",
+      "Pope Anicetus"
+    ],
     "patronage": "Early Church devotion and martyrdom",
-    "attributes": ["papal tiara", "cross", "palm of martyrdom"]
+    "attributes": [
+      "papal tiara",
+      "cross",
+      "palm of martyrdom"
+    ]
   },
   {
     "id": "san-calixto",
     "primaryName": "St. Callistus",
-    "alternateNames": ["San Calixto", "Pope Callistus I"],
+    "alternateNames": [
+      "San Calixto",
+      "Pope Callistus I"
+    ],
     "patronage": "Cemetery workers and steadfast faith",
-    "attributes": ["papal vestments", "cross", "palm branch"]
+    "attributes": [
+      "papal vestments",
+      "cross",
+      "palm branch"
+    ]
   },
   {
     "id": "mexican-exvoto",
-    "primaryName": "Mexican Ex-Votos & Miracles",
-    "alternateNames": ["Ex-Votos Mexicanos", "Retablos Votivos", "Milagros"],
+    "primaryName": "Mexican Ex-Votos",
+    "alternateNames": [
+      "Ex-Votos Mexicanos",
+      "Retablos Votivos",
+      "Milagros"
+    ],
     "patronage": "Thanksgiving for miraculous healing, safe return, and deliverance",
-    "attributes": ["painted tinplate", "votive inscription", "heavenly apparition", "narrative scene"]
+    "attributes": [
+      "painted tinplate",
+      "votive inscription",
+      "heavenly apparition",
+      "narrative scene"
+    ]
   },
   {
     "id": "marian-devotion",
-    "primaryName": "Marian Devotion & Virgin Mary",
-    "alternateNames": ["Nuestra Señora", "La Virgen María", "Madonna"],
+    "primaryName": "The Virgin Mary, other titles",
+    "alternateNames": [
+      "Nuestra Señora",
+      "La Virgen María",
+      "Madonna"
+    ],
     "patronage": "Maternal protection, grace, and intercession",
-    "attributes": ["blue mantle", "crown of stars", "Christ Child", "roses"]
+    "attributes": [
+      "blue mantle",
+      "crown of stars",
+      "Christ Child",
+      "roses"
+    ]
   },
   {
     "id": "devotional-saints",
-    "primaryName": "New Mexico & Colonial Santos",
-    "alternateNames": ["Santos", "Bultos", "Retablos Históricos"],
+    "primaryName": "Unidentified Santos",
+    "alternateNames": [
+      "Santos",
+      "Bultos",
+      "Retablos Históricos"
+    ],
     "patronage": "Household altars, moradas, and regional devotional heritage",
-    "attributes": ["hand-carved cottonwood", "gesso and natural pigments", "tinwork"]
+    "attributes": [
+      "hand-carved cottonwood",
+      "gesso and natural pigments",
+      "tinwork"
+    ]
   },
   {
     "id": "santa-rosa-de-lima",
     "primaryName": "St. Rose of Lima",
-    "alternateNames": ["Santa Rosa de Lima", "Saint Rose of Lima"],
+    "alternateNames": [
+      "Santa Rosa de Lima",
+      "Saint Rose of Lima"
+    ],
     "patronage": "Peru, the Americas, florists, and gardeners",
-    "attributes": ["crown of roses", "Dominican habit", "Christ Child", "anchor"]
+    "attributes": [
+      "crown of roses",
+      "Dominican habit",
+      "Christ Child",
+      "anchor"
+    ]
+  },
+  {
+    "id": "altar-screens",
+    "primaryName": "Altar Screens & Ornament",
+    "alternateNames": [
+      "Retablo Mayor",
+      "Reredos",
+      "Colaterales"
+    ],
+    "patronage": "Church and chapel altars",
+    "attributes": [
+      "painted columns",
+      "curtains",
+      "altar panels"
+    ]
+  },
+  {
+    "id": "angels",
+    "primaryName": "Angels & Archangels",
+    "alternateNames": [
+      "Ángeles",
+      "Arcángeles",
+      "Ángel Arcabucero"
+    ],
+    "patronage": "Protection, messengers, and guardianship",
+    "attributes": [
+      "wings",
+      "plumed hat",
+      "musket",
+      "lace"
+    ]
+  },
+  {
+    "id": "animas",
+    "primaryName": "Souls in Purgatory",
+    "alternateNames": [
+      "Ánimas Benditas",
+      "Ánima Sola"
+    ],
+    "patronage": "Prayer for the dead",
+    "attributes": [
+      "flames",
+      "chains",
+      "clasped hands"
+    ]
+  },
+  {
+    "id": "christ-crucified",
+    "primaryName": "Christ Crucified",
+    "alternateNames": [
+      "Cristo",
+      "Crucifijo",
+      "Señor de la Buena Muerte"
+    ],
+    "patronage": "Lent, Holy Week, and a good death",
+    "attributes": [
+      "cross",
+      "crown of thorns",
+      "five wounds"
+    ]
+  },
+  {
+    "id": "holy-family",
+    "primaryName": "The Holy Family",
+    "alternateNames": [
+      "La Sagrada Familia",
+      "Flight into Egypt"
+    ],
+    "patronage": "Families and households",
+    "attributes": [
+      "Christ Child between parents",
+      "flowering staff",
+      "dove"
+    ]
+  },
+  {
+    "id": "holy-trinity",
+    "primaryName": "The Holy Trinity",
+    "alternateNames": [
+      "La Santísima Trinidad"
+    ],
+    "patronage": "The mystery of God in three persons",
+    "attributes": [
+      "three matching figures",
+      "dove",
+      "globe"
+    ]
+  },
+  {
+    "id": "jesus-nazareno",
+    "primaryName": "Jesus of Nazareth in His Passion",
+    "alternateNames": [
+      "Nuestro Padre Jesús Nazareno",
+      "Ecce Homo"
+    ],
+    "patronage": "Holy Week processions and penance",
+    "attributes": [
+      "red robe",
+      "crown of thorns",
+      "bound hands"
+    ]
+  },
+  {
+    "id": "job",
+    "primaryName": "Job",
+    "alternateNames": [
+      "San Job",
+      "Santo Job"
+    ],
+    "patronage": "Patience in suffering",
+    "attributes": [
+      "sores",
+      "seated pose",
+      "chin on hand"
+    ]
+  },
+  {
+    "id": "mano-poderosa",
+    "primaryName": "The Powerful Hand",
+    "alternateNames": [
+      "La Mano Poderosa",
+      "The Hand of God"
+    ],
+    "patronage": "Family intercession",
+    "attributes": [
+      "wounded hand",
+      "Holy Family on fingertips",
+      "lambs"
+    ]
+  },
+  {
+    "id": "nativity",
+    "primaryName": "The Nativity",
+    "alternateNames": [
+      "Nacimiento",
+      "Belén"
+    ],
+    "patronage": "Christmas",
+    "attributes": [
+      "manger",
+      "ox and donkey",
+      "shepherds"
+    ]
+  },
+  {
+    "id": "our-lady-of-solitude",
+    "primaryName": "Our Lady of Solitude",
+    "alternateNames": [
+      "Nuestra Señora de la Soledad",
+      "La Soledad"
+    ],
+    "patronage": "The bereaved",
+    "attributes": [
+      "triangular mantle",
+      "candles",
+      "rosary"
+    ]
+  },
+  {
+    "id": "san-antonio-abad",
+    "primaryName": "St. Anthony Abbot",
+    "alternateNames": [
+      "San Antonio Abad",
+      "Anthony the Great"
+    ],
+    "patronage": "Animals and livestock",
+    "attributes": [
+      "tau staff",
+      "pig",
+      "book"
+    ]
+  },
+  {
+    "id": "san-cayetano",
+    "primaryName": "St. Cajetan",
+    "alternateNames": [
+      "San Cayetano"
+    ],
+    "patronage": "Work and daily bread",
+    "attributes": [
+      "black cassock",
+      "cross",
+      "clouds"
+    ]
+  },
+  {
+    "id": "san-francisco-de-paula",
+    "primaryName": "St. Francis of Paola",
+    "alternateNames": [
+      "San Francisco de Paula"
+    ],
+    "patronage": "Seafarers and hermits",
+    "attributes": [
+      "staff",
+      "long white beard",
+      "hooded habit"
+    ]
+  },
+  {
+    "id": "san-francisco-javier",
+    "primaryName": "St. Francis Xavier",
+    "alternateNames": [
+      "San Francisco Javier"
+    ],
+    "patronage": "Missions and missionaries",
+    "attributes": [
+      "lily",
+      "pilgrim staff",
+      "flaming breast"
+    ]
+  },
+  {
+    "id": "san-jacinto",
+    "primaryName": "St. Hyacinth",
+    "alternateNames": [
+      "San Jacinto"
+    ],
+    "patronage": "Dominican missions",
+    "attributes": [
+      "monstrance",
+      "statue of the Virgin",
+      "Dominican habit"
+    ]
+  },
+  {
+    "id": "san-juan-de-dios",
+    "primaryName": "St. John of God",
+    "alternateNames": [
+      "San Juan de Dios"
+    ],
+    "patronage": "Hospitals, nurses, and the sick",
+    "attributes": [
+      "dark habit",
+      "crown of thorns"
+    ]
+  },
+  {
+    "id": "san-lucas",
+    "primaryName": "St. Luke the Evangelist",
+    "alternateNames": [
+      "San Lucas"
+    ],
+    "patronage": "Painters and physicians",
+    "attributes": [
+      "ox",
+      "book",
+      "portrait of the Virgin"
+    ]
+  },
+  {
+    "id": "san-martin-de-tours",
+    "primaryName": "St. Martin of Tours",
+    "alternateNames": [
+      "San Martín de Tours",
+      "San Martín Caballero"
+    ],
+    "patronage": "Soldiers, horsemen, and beggars",
+    "attributes": [
+      "horse",
+      "sword",
+      "divided cloak"
+    ]
+  },
+  {
+    "id": "san-nicolas-de-tolentino",
+    "primaryName": "St. Nicholas of Tolentino",
+    "alternateNames": [
+      "San Nicolás de Tolentino"
+    ],
+    "patronage": "Souls in Purgatory",
+    "attributes": [
+      "starry black habit",
+      "dish with a bird",
+      "crucifix"
+    ]
+  },
+  {
+    "id": "san-pedro-de-alcantara",
+    "primaryName": "St. Peter of Alcántara",
+    "alternateNames": [
+      "San Pedro de Alcántara"
+    ],
+    "patronage": "Penitents and night watchmen",
+    "attributes": [
+      "patched habit",
+      "cross",
+      "skull"
+    ]
+  },
+  {
+    "id": "santa-catalina",
+    "primaryName": "St. Catherine of Alexandria",
+    "alternateNames": [
+      "Santa Catalina de Alejandría"
+    ],
+    "patronage": "Students and philosophers",
+    "attributes": [
+      "broken wheel",
+      "sword",
+      "palm"
+    ]
+  },
+  {
+    "id": "santo-entierro",
+    "primaryName": "Christ in the Sepulchre",
+    "alternateNames": [
+      "Santo Entierro"
+    ],
+    "patronage": "Good Friday",
+    "attributes": [
+      "reclining Christ",
+      "openwork coffin"
+    ]
+  },
+  {
+    "id": "santo-nino",
+    "primaryName": "The Holy Child",
+    "alternateNames": [
+      "Santo Niño",
+      "Infant of Prague"
+    ],
+    "patronage": "Children and households",
+    "attributes": [
+      "orb",
+      "long tunic"
+    ]
+  },
+  {
+    "id": "virgin-of-quito",
+    "primaryName": "The Virgin of Quito",
+    "alternateNames": [
+      "Virgen de Quito",
+      "Virgen Alada",
+      "Winged Virgin"
+    ],
+    "patronage": "Quito and Ecuador",
+    "attributes": [
+      "wings",
+      "dancing pose",
+      "crescent moon"
+    ]
+  },
+  {
+    "id": "virgin-of-the-apocalypse",
+    "primaryName": "Virgin of the Apocalypse",
+    "alternateNames": [
+      "Virgen del Apocalipsis",
+      "Mujer del Apocalipsis"
+    ],
+    "patronage": "The Church triumphant",
+    "attributes": [
+      "wings",
+      "dragon",
+      "crescent moon"
+    ]
   }
 ]

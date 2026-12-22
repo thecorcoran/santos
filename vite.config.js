@@ -11,9 +11,9 @@ function getGitShortSha() {
   }
 }
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
   // Use repo subpath for GitHub Pages production builds, root path for local dev
-  base: command === 'build' ? '/santos/' : '/',
+  base: command === 'build' || isPreview ? '/santos/' : '/',
   plugins: [react(), tailwindcss()],
   define: {
     __BUILD_COMMIT__: JSON.stringify(getGitShortSha()),
