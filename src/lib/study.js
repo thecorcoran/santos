@@ -30,6 +30,32 @@ function blur(a, w, h, r) {
   };
   return pass(pass(a, w, h, (i, j) => j * w + i), h, w, (i, j) => i * w + j);
 }
+/** SVG filters that give the outline and tone views without reading pixels, for museums that forbid it. */
+export function paint(work, { mode, steps = 4, detail = 5, shown = 380 }) {
+  if (mode === 'color') return '';
+  const id = mode === 'lines' ? `lines-${detail}-${Math.round(shown / 95)}` : `tone-${steps}-${(work.tone || [0, 255]).join('-')}`;
+  if (!document.getElementById(id)) {
+    let body;
+    const z = Math.min(5, Math.max(1, shown / 380)); // line width follows the size on screen or paper
+    if (mode === 'lines') {
+      const cut = 23 - detail * 2, slope = (-0.92 * 255) / 7, at = 1 + (0.92 * (127.5 + cut)) / 7;
+      const only = (row, name) => `<feColorMatrix in="edge" type="matrix" values="${`${row} 0 0 `.repeat(3)}0 0 0 0 1" result="${name}"/>`;
+      body = `<feGaussianBlur in="SourceGraphic" stdDeviation="${0.7 * z}" result="a"/><feGaussianBlur in="a" stdDeviation="${2.6 * z}" result="b"/>
+        <feComponentTransfer in="a" result="n">${['R', 'G', 'B'].map((c) => `<feFunc${c} type="linear" slope="-1" intercept="1"/>`).join('')}</feComponentTransfer>
+        <feComposite in="n" in2="b" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.5" result="d"/>
+        <feComponentTransfer in="d" result="edge">${['R', 'G', 'B'].map((c) => `<feFunc${c} type="linear" slope="${slope}" intercept="${at}"/>`).join('')}</feComponentTransfer>
+        ${only('1 0 0', 'r')}${only('0 1 0', 'g')}${only('0 0 1', 'bl')}<feBlend in="r" in2="g" mode="darken" result="rg"/><feBlend in="rg" in2="bl" mode="darken" result="ink"/><feComposite in="ink" in2="SourceGraphic" operator="in"/>`;
+    } else {
+      const [lo, hi] = work.tone || [0, 255], k = 255 / Math.max(1, hi - lo);
+      const table = Array.from({ length: steps }, (_, i) => ((28 + (i / (steps - 1)) * 220) / 255).toFixed(3)).join(' ');
+      const each = (f) => ['R', 'G', 'B'].map((c) => `<feFunc${c} ${f}/>`).join('');
+      body = `<feGaussianBlur stdDeviation="0.8"/><feColorMatrix type="matrix" values="${'.3 .59 .11 0 0 '.repeat(3)}0 0 0 1 0"/>
+        <feComponentTransfer>${each(`type="linear" slope="${k}" intercept="${(-lo * k) / 255}"`)}</feComponentTransfer><feComponentTransfer>${each(`type="discrete" tableValues="${table}"`)}</feComponentTransfer>`;
+    }
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">${body}</filter></svg>`);
+  }
+  return `url(#${id})`;
+}
 export async function render(work, { mode = 'color', crop = true, steps = 4, detail = 5, mirror = false, max = 1300 } = {}) {
   const img = await loadImage(work.image);
   const pad = work.isolated ? 0.012 : 0;
@@ -43,7 +69,10 @@ export async function render(work, { mode = 'color', crop = true, steps = 4, det
   ctx.drawImage(img, bx * img.naturalWidth, by * img.naturalHeight, sw, sh, 0, 0, c.width, c.height);
   if (mode === 'color') return c;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const w = c.width, h = c.height, id = ctx.getImageData(0, 0, w, h), d = id.data;
+  const w = c.width, h = c.height;
+  let id;
+  try { id = ctx.getImageData(0, 0, w, h); } catch { c.style.filter = paint(work, { mode, steps, detail, shown: max > 1000 ? 620 : 380 }); return c; }
+  const d = id.data;
   let g = new Float32Array(w * h);
   for (let i = 0; i < g.length; i++) g[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];
   if (mode === 'values') {

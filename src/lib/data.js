@@ -4,6 +4,7 @@ import artworksData from '../data/artworks.json';
 import queue from '../data/import-queue.json';
 import studio from '../data/studio.json';
 import measurements from '../data/measurements.json';
+import linkedMeasurements from '../data/linked-measurements.json';
 import originalSizes from '../data/original-sizes.json';
 import vocab from '../data/vocabulary.json';
 import { MUSEUMS, toRecord } from './records';
@@ -85,7 +86,7 @@ export const WORKS = [...artworksData, ...linked].map((a) => {
     subject: a.saintId, comp: 'full', motifs: [], unreviewed: true,
     form: a.formHint || (a.type === 'santo' ? 'bulto' : a.type === 'peruvian-retablo' ? 'box' : a.region === 'New Mexico' ? 'panel' : 'canvas'),
   };
-  const m = measurements[a.id] || { w: a.linked?.px?.[0] || 4, h: a.linked?.px?.[1] || 5, box: null, palette: [] };
+  const m = measurements[a.id] || linkedMeasurements[a.id] || { w: a.linked?.px?.[0] || 4, h: a.linked?.px?.[1] || 5, box: null, palette: [] };
   const subject = subjectRow.get(s.subject) || { id: s.subject, primaryName: a.title, alternateNames: [], attributes: [] };
   const box = m.box || [0, 0, 1, 1];
   const isPlate = /NGA|National Gallery/i.test(`${a.sourceName} ${a.sourceUrl} ${a.citation}`) && a.region === 'New Mexico';
@@ -96,7 +97,7 @@ export const WORKS = [...artworksData, ...linked].map((a) => {
     maker: maker(a, s.form), medium: mediumText(a, s.form), isPlate, flat,
     license: a.license, citation: a.citation, sourceName: a.sourceName, sourceUrl: a.sourceUrl,
     image: asset(a.fullImageUrl), thumb: a.linked ? a.thumbnailUrl : asset(`images/thumbs/${a.id}.webp`), linked: a.linked, sizeNote: a.size,
-    box, isolated: Boolean(m.box), px: [m.w, m.h], ratio: (box[3] * m.h) / (box[2] * m.w),
+    box, isolated: a.linked ? Boolean(m.cut) : Boolean(m.box), measured: !a.linked, tone: m.tone, px: [m.w, m.h], ratio: (box[3] * m.h) / (box[2] * m.w),
     palette: m.palette.map(([hex, pct, family]) => ({ hex, pct, family })),
   };
 });

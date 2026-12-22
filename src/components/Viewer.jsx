@@ -17,7 +17,7 @@ export default function Viewer({ work, opts, setOpts }) {
       c.className = 'block w-full h-full'; c.setAttribute('role', 'img');
       c.setAttribute('aria-label', `${work.subject.primaryName}, ${mode === 'lines' ? 'outline' : mode === 'values' ? 'light and dark steps' : 'in color'}`);
       host.current.replaceChildren(c); setSize([c.width, c.height]);
-    }).catch((e) => live && setErr(e.name === 'SecurityError' ? 'This museum allows its picture to be shown but not processed. Use Color here, or download it from the source record.' : 'This image did not load.'));
+    }).catch(() => live && setErr('This image did not load.'));
     return () => { live = false; };
   }, [work, mode, crop, mirror, steps, detail]);
 
