@@ -1,104 +1,582 @@
 {
   "forms": {
-    "panel":   { "label": "Painted panel", "plural": "Painted panels", "hint": "New Mexican retablos on gessoed wood", "santo": true },
-    "bulto":   { "label": "Bulto", "plural": "Bultos", "hint": "Figures carved in the round", "santo": true },
-    "tin":     { "label": "Painted tin", "plural": "Painted tin", "hint": "Mexican láminas and ex-votos in oil on metal", "santo": true },
-    "box":     { "label": "Ayacucho box", "plural": "Ayacucho boxes", "hint": "Peruvian retablos with modeled figures", "santo": true },
-    "tinwork": { "label": "Tinwork", "plural": "Tinwork", "hint": "Stamped and cut tin frames, nichos, crosses", "santo": true },
-    "altar":   { "label": "Altar screen", "plural": "Altar screens", "hint": "Altarpieces and their painted ornament", "santo": true },
-    "exvoto":  { "label": "Modern votive", "plural": "Modern votives", "hint": "Contemporary votive drawings and paintings", "santo": true },
-    "canvas":  { "label": "Colonial painting", "plural": "Colonial paintings", "hint": "Workshop and academic oils: the models folk makers borrowed from", "santo": false }
+    "panel": {
+      "label": "Painted panel",
+      "plural": "Painted panels",
+      "hint": "New Mexican retablos on gessoed wood",
+      "santo": true
+    },
+    "hide": {
+      "label": "Hide painting",
+      "plural": "Hide paintings",
+      "hint": "Saints painted on buffalo hide and deerskin",
+      "santo": true
+    },
+    "bulto": {
+      "label": "Bulto",
+      "plural": "Bultos",
+      "hint": "Figures carved in the round",
+      "santo": true
+    },
+    "tin": {
+      "label": "Painted tin",
+      "plural": "Painted tin",
+      "hint": "Mexican láminas and ex-votos in oil on metal",
+      "santo": true
+    },
+    "box": {
+      "label": "Ayacucho box",
+      "plural": "Ayacucho boxes",
+      "hint": "Peruvian retablos with modeled figures",
+      "santo": true
+    },
+    "tinwork": {
+      "label": "Tinwork",
+      "plural": "Tinwork",
+      "hint": "Stamped and cut tin frames, nichos, crosses",
+      "santo": true
+    },
+    "altar": {
+      "label": "Altar screen",
+      "plural": "Altar screens",
+      "hint": "Altarpieces and their painted ornament",
+      "santo": true
+    },
+    "exvoto": {
+      "label": "Modern votive",
+      "plural": "Modern votives",
+      "hint": "Contemporary votive drawings and paintings",
+      "santo": true
+    },
+    "canvas": {
+      "label": "Colonial painting",
+      "plural": "Colonial paintings",
+      "hint": "Workshop and academic oils: the models folk makers borrowed from",
+      "santo": false
+    }
   },
   "compositions": {
-    "full": "Full figure", "half": "Half-length", "face": "Head or face", "seated": "Seated", "kneel": "Kneeling",
-    "mounted": "On horseback", "lying": "Lying", "group": "Several figures", "scene": "Story scene", "ornament": "Ornament or emblem"
+    "full": "Full figure",
+    "half": "Half-length",
+    "face": "Head or face",
+    "seated": "Seated",
+    "kneel": "Kneeling",
+    "mounted": "On horseback",
+    "lying": "Lying",
+    "group": "Several figures",
+    "scene": "Story scene",
+    "ornament": "Ornament or emblem"
   },
   "motifGroups": [
-    { "id": "held", "label": "Held and worn" },
-    { "id": "company", "label": "Creatures and companions" },
-    { "id": "ornament", "label": "Borders, sky and ground" },
-    { "id": "build", "label": "How it is built" }
+    {
+      "id": "held",
+      "label": "Held and worn"
+    },
+    {
+      "id": "company",
+      "label": "Creatures and companions"
+    },
+    {
+      "id": "ornament",
+      "label": "Borders, sky and ground"
+    },
+    {
+      "id": "build",
+      "label": "How it is built"
+    }
   ],
   "motifs": {
-    "cr": { "id": "hand-cross", "label": "Cross in hand", "group": "held", "syn": "crucifix cruz" },
-    "sk": { "id": "skull", "label": "Skull", "group": "held", "syn": "calavera death" },
-    "bk": { "id": "book", "label": "Book", "group": "held", "syn": "libro" },
-    "st": { "id": "staff", "label": "Staff", "group": "held", "syn": "flowering staff baculo rod vara" },
-    "li": { "id": "lily", "label": "Lily", "group": "held", "syn": "azucena flower" },
-    "pa": { "id": "palm", "label": "Martyr's palm", "group": "held", "syn": "palma branch" },
-    "sw": { "id": "sword", "label": "Sword", "group": "held", "syn": "espada" },
-    "sh": { "id": "shield", "label": "Shield", "group": "held", "syn": "escudo" },
-    "sc": { "id": "scales", "label": "Scales", "group": "held", "syn": "balanza" },
-    "he": { "id": "heart", "label": "Heart", "group": "held", "syn": "corazon sacred" },
-    "pi": { "id": "pierced-breast", "label": "Sword at the breast", "group": "held", "syn": "dagger pierced heart dolor" },
-    "cn": { "id": "crown", "label": "Crown", "group": "held", "syn": "corona" },
-    "th": { "id": "crown-of-thorns", "label": "Crown of thorns", "group": "held", "syn": "espinas" },
-    "fi": { "id": "fish", "label": "Fish", "group": "held", "syn": "pez pescado" },
-    "ro": { "id": "rosary", "label": "Rosary", "group": "held", "syn": "rosario beads" },
-    "sp": { "id": "scapular", "label": "Scapular", "group": "held", "syn": "escapulario" },
-    "mo": { "id": "monstrance", "label": "Monstrance or chalice", "group": "held", "syn": "custodia host eucharist" },
-    "cz": { "id": "crozier", "label": "Crozier", "group": "held", "syn": "bishop abbess staff" },
-    "ha": { "id": "hat", "label": "Hat or biretta", "group": "held", "syn": "sombrero cap" },
-    "mt": { "id": "tiara", "label": "Tiara or mitre", "group": "held", "syn": "pope bishop" },
-    "bs": { "id": "basket", "label": "Basket", "group": "held", "syn": "canasta" },
-    "mu": { "id": "musket", "label": "Musket", "group": "held", "syn": "gun arcabuz arquebus" },
-    "gl": { "id": "orb", "label": "Orb or globe", "group": "held", "syn": "globe world" },
-    "hf": { "id": "holy-face", "label": "Holy Face on a veil", "group": "held", "syn": "veronica divino rostro" },
-    "kn": { "id": "cord", "label": "Knotted cord belt", "group": "held", "syn": "rope franciscan habit" },
-    "ca": { "id": "chains", "label": "Chains", "group": "held", "syn": "cadena" },
-    "pl": { "id": "plumes", "label": "Plumes", "group": "held", "syn": "feathers" },
-    "lc": { "id": "lace", "label": "Lace", "group": "held", "syn": "encaje" },
-    "dm": { "id": "drum", "label": "Drum", "group": "held", "syn": "tambor" },
-    "fg": { "id": "banner", "label": "Banner", "group": "held", "syn": "flag" },
-    "wh": { "id": "wheel", "label": "Wheel", "group": "held", "syn": "catherine" },
-    "ch": { "id": "christ-child", "label": "Christ Child", "group": "company", "syn": "nino baby infant jesus" },
-    "wi": { "id": "wings", "label": "Wings", "group": "company", "syn": "angel alas" },
-    "cb": { "id": "cherubs", "label": "Cherubs", "group": "company", "syn": "angels putti" },
-    "do": { "id": "dove", "label": "Dove", "group": "company", "syn": "holy spirit paloma bird" },
-    "ox": { "id": "oxen", "label": "Oxen", "group": "company", "syn": "bueyes plow cattle" },
-    "ho": { "id": "horse", "label": "Horse", "group": "company", "syn": "caballo" },
-    "dr": { "id": "dragon", "label": "Dragon or devil", "group": "company", "syn": "serpent snake demon" },
-    "an": { "id": "animals", "label": "Other animals", "group": "company", "syn": "lamb deer donkey sheep lion bull" },
-    "ry": { "id": "rays", "label": "Rayed halo", "group": "ornament", "syn": "halo nimbus sunburst aureole" },
-    "ma": { "id": "mandorla", "label": "Full-body rays", "group": "ornament", "syn": "mandorla sunburst" },
-    "ss": { "id": "stars", "label": "Stars", "group": "ornament", "syn": "estrellas" },
-    "mn": { "id": "moon", "label": "Crescent moon", "group": "ornament", "syn": "luna" },
-    "cl": { "id": "clouds", "label": "Clouds", "group": "ornament", "syn": "nubes" },
-    "fl": { "id": "flames", "label": "Flames", "group": "ornament", "syn": "fire purgatory" },
-    "cu": { "id": "curtains", "label": "Curtains", "group": "ornament", "syn": "drapes swag cortina" },
-    "ar": { "id": "arch", "label": "Arch", "group": "ornament", "syn": "arco" },
-    "co": { "id": "columns", "label": "Columns", "group": "ornament", "syn": "pillar salomonic twisted" },
-    "ov": { "id": "oval", "label": "Oval medallion", "group": "ornament", "syn": "oval frame" },
-    "bo": { "id": "painted-border", "label": "Painted border", "group": "ornament", "syn": "frame edge" },
-    "wa": { "id": "wavy-line", "label": "Wavy or scalloped line", "group": "ornament", "syn": "scallop edge zigzag" },
-    "dt": { "id": "dots-dashes", "label": "Dots and dashes", "group": "ornament", "syn": "pattern cloth spots" },
-    "fw": { "id": "flowers", "label": "Flowers", "group": "ornament", "syn": "roses rosas floral" },
-    "fo": { "id": "foliage", "label": "Leaves and vines", "group": "ornament", "syn": "plants leaf" },
-    "va": { "id": "vases", "label": "Vases", "group": "ornament", "syn": "pots" },
-    "wt": { "id": "wheat", "label": "Wheat", "group": "ornament", "syn": "trigo" },
-    "gr": { "id": "grapes", "label": "Grapes", "group": "ornament", "syn": "uvas vine" },
-    "cd": { "id": "candles", "label": "Candles", "group": "ornament", "syn": "velas" },
-    "to": { "id": "tower", "label": "Tower", "group": "ornament", "syn": "torre church" },
-    "ti": { "id": "tiled-floor", "label": "Tiled floor", "group": "ornament", "syn": "tile" },
-    "ls": { "id": "landscape", "label": "Landscape", "group": "ornament", "syn": "hills trees" },
-    "go": { "id": "gold-pattern", "label": "Gold patterning", "group": "ornament", "syn": "brocade gilding brocateado leaf" },
-    "le": { "id": "lettering", "label": "Lettering", "group": "ornament", "syn": "inscription words text name" },
-    "lu": { "id": "lunette", "label": "Lunette top", "group": "build", "syn": "shell fan crest pediment" },
-    "fr": { "id": "raised-frame", "label": "Raised or carved frame", "group": "build", "syn": "molding wood frame" },
-    "re": { "id": "relief", "label": "Low relief", "group": "build", "syn": "gesso relief" },
-    "hg": { "id": "hanging-cord", "label": "Hanging loop", "group": "build", "syn": "hanger cord thong" },
-    "ba": { "id": "base", "label": "Base or plinth", "group": "build", "syn": "stand pedestal" },
-    "jo": { "id": "jointed-arms", "label": "Separate or jointed arms", "group": "build", "syn": "dowel articulated hands" },
-    "sb": { "id": "banded-skirt", "label": "Banded bell skirt", "group": "build", "syn": "hollow skirt dress" },
-    "gc": { "id": "cloth-body", "label": "Cloth-covered body", "group": "build", "syn": "gessoed cloth hollow frame" },
-    "ni": { "id": "nicho", "label": "Nicho", "group": "build", "syn": "niche box shrine case" },
-    "xx": { "id": "large-cross", "label": "Large cross", "group": "build", "syn": "crucifix cruz" },
-    "hl": { "id": "carved-extras", "label": "Turned or carved extras", "group": "build", "syn": "shell halo spindle balustrade" },
-    "hr": { "id": "real-hair", "label": "Hair or cloth added", "group": "build", "syn": "dressed vestir wig" },
-    "cf": { "id": "sepulchre", "label": "Sepulchre case", "group": "build", "syn": "coffin tomb" },
-    "tf": { "id": "tin-frame", "label": "Tin frame", "group": "build", "syn": "stamped tinwork" },
-    "pd": { "id": "painted-doors", "label": "Painted doors", "group": "build", "syn": "shutters" },
-    "gd": { "id": "gourd-case", "label": "Gourd case", "group": "build", "syn": "calabaza mate" },
-    "pr": { "id": "side-view", "label": "Shown from the side", "group": "build", "syn": "profile depth" }
+    "cr": {
+      "id": "hand-cross",
+      "label": "Cross in hand",
+      "group": "held",
+      "syn": "crucifix cruz"
+    },
+    "sk": {
+      "id": "skull",
+      "label": "Skull",
+      "group": "held",
+      "syn": "calavera death"
+    },
+    "bk": {
+      "id": "book",
+      "label": "Book",
+      "group": "held",
+      "syn": "libro"
+    },
+    "st": {
+      "id": "staff",
+      "label": "Staff",
+      "group": "held",
+      "syn": "flowering staff baculo rod vara"
+    },
+    "li": {
+      "id": "lily",
+      "label": "Lily",
+      "group": "held",
+      "syn": "azucena flower"
+    },
+    "pa": {
+      "id": "palm",
+      "label": "Martyr's palm",
+      "group": "held",
+      "syn": "palma branch"
+    },
+    "sw": {
+      "id": "sword",
+      "label": "Sword",
+      "group": "held",
+      "syn": "espada"
+    },
+    "sh": {
+      "id": "shield",
+      "label": "Shield",
+      "group": "held",
+      "syn": "escudo"
+    },
+    "sc": {
+      "id": "scales",
+      "label": "Scales",
+      "group": "held",
+      "syn": "balanza"
+    },
+    "he": {
+      "id": "heart",
+      "label": "Heart",
+      "group": "held",
+      "syn": "corazon sacred"
+    },
+    "pi": {
+      "id": "pierced-breast",
+      "label": "Sword at the breast",
+      "group": "held",
+      "syn": "dagger pierced heart dolor"
+    },
+    "cn": {
+      "id": "crown",
+      "label": "Crown",
+      "group": "held",
+      "syn": "corona"
+    },
+    "th": {
+      "id": "crown-of-thorns",
+      "label": "Crown of thorns",
+      "group": "held",
+      "syn": "espinas"
+    },
+    "fi": {
+      "id": "fish",
+      "label": "Fish",
+      "group": "held",
+      "syn": "pez pescado"
+    },
+    "ro": {
+      "id": "rosary",
+      "label": "Rosary",
+      "group": "held",
+      "syn": "rosario beads"
+    },
+    "sp": {
+      "id": "scapular",
+      "label": "Scapular",
+      "group": "held",
+      "syn": "escapulario"
+    },
+    "mo": {
+      "id": "monstrance",
+      "label": "Monstrance or chalice",
+      "group": "held",
+      "syn": "custodia host eucharist"
+    },
+    "cz": {
+      "id": "crozier",
+      "label": "Crozier",
+      "group": "held",
+      "syn": "bishop abbess staff"
+    },
+    "ha": {
+      "id": "hat",
+      "label": "Hat or biretta",
+      "group": "held",
+      "syn": "sombrero cap"
+    },
+    "mt": {
+      "id": "tiara",
+      "label": "Tiara or mitre",
+      "group": "held",
+      "syn": "pope bishop"
+    },
+    "bs": {
+      "id": "basket",
+      "label": "Basket",
+      "group": "held",
+      "syn": "canasta"
+    },
+    "mu": {
+      "id": "musket",
+      "label": "Musket",
+      "group": "held",
+      "syn": "gun arcabuz arquebus"
+    },
+    "gl": {
+      "id": "orb",
+      "label": "Orb or globe",
+      "group": "held",
+      "syn": "globe world"
+    },
+    "hf": {
+      "id": "holy-face",
+      "label": "Holy Face on a veil",
+      "group": "held",
+      "syn": "veronica divino rostro"
+    },
+    "kn": {
+      "id": "cord",
+      "label": "Knotted cord belt",
+      "group": "held",
+      "syn": "rope franciscan habit"
+    },
+    "ca": {
+      "id": "chains",
+      "label": "Chains",
+      "group": "held",
+      "syn": "cadena"
+    },
+    "pl": {
+      "id": "plumes",
+      "label": "Plumes",
+      "group": "held",
+      "syn": "feathers"
+    },
+    "lc": {
+      "id": "lace",
+      "label": "Lace",
+      "group": "held",
+      "syn": "encaje"
+    },
+    "dm": {
+      "id": "drum",
+      "label": "Drum",
+      "group": "held",
+      "syn": "tambor"
+    },
+    "fg": {
+      "id": "banner",
+      "label": "Banner",
+      "group": "held",
+      "syn": "flag"
+    },
+    "wh": {
+      "id": "wheel",
+      "label": "Wheel",
+      "group": "held",
+      "syn": "catherine"
+    },
+    "ch": {
+      "id": "christ-child",
+      "label": "Christ Child",
+      "group": "company",
+      "syn": "nino baby infant jesus"
+    },
+    "wi": {
+      "id": "wings",
+      "label": "Wings",
+      "group": "company",
+      "syn": "angel alas"
+    },
+    "cb": {
+      "id": "cherubs",
+      "label": "Cherubs",
+      "group": "company",
+      "syn": "angels putti"
+    },
+    "do": {
+      "id": "dove",
+      "label": "Dove",
+      "group": "company",
+      "syn": "holy spirit paloma bird"
+    },
+    "ox": {
+      "id": "oxen",
+      "label": "Oxen",
+      "group": "company",
+      "syn": "bueyes plow cattle"
+    },
+    "ho": {
+      "id": "horse",
+      "label": "Horse",
+      "group": "company",
+      "syn": "caballo"
+    },
+    "dr": {
+      "id": "dragon",
+      "label": "Dragon or devil",
+      "group": "company",
+      "syn": "serpent snake demon"
+    },
+    "an": {
+      "id": "animals",
+      "label": "Other animals",
+      "group": "company",
+      "syn": "lamb deer donkey sheep lion bull"
+    },
+    "ry": {
+      "id": "rays",
+      "label": "Rayed halo",
+      "group": "ornament",
+      "syn": "halo nimbus sunburst aureole"
+    },
+    "ma": {
+      "id": "mandorla",
+      "label": "Full-body rays",
+      "group": "ornament",
+      "syn": "mandorla sunburst"
+    },
+    "ss": {
+      "id": "stars",
+      "label": "Stars",
+      "group": "ornament",
+      "syn": "estrellas"
+    },
+    "mn": {
+      "id": "moon",
+      "label": "Crescent moon",
+      "group": "ornament",
+      "syn": "luna"
+    },
+    "cl": {
+      "id": "clouds",
+      "label": "Clouds",
+      "group": "ornament",
+      "syn": "nubes"
+    },
+    "fl": {
+      "id": "flames",
+      "label": "Flames",
+      "group": "ornament",
+      "syn": "fire purgatory"
+    },
+    "cu": {
+      "id": "curtains",
+      "label": "Curtains",
+      "group": "ornament",
+      "syn": "drapes swag cortina"
+    },
+    "ar": {
+      "id": "arch",
+      "label": "Arch",
+      "group": "ornament",
+      "syn": "arco"
+    },
+    "co": {
+      "id": "columns",
+      "label": "Columns",
+      "group": "ornament",
+      "syn": "pillar salomonic twisted"
+    },
+    "ov": {
+      "id": "oval",
+      "label": "Oval medallion",
+      "group": "ornament",
+      "syn": "oval frame"
+    },
+    "bo": {
+      "id": "painted-border",
+      "label": "Painted border",
+      "group": "ornament",
+      "syn": "frame edge"
+    },
+    "wa": {
+      "id": "wavy-line",
+      "label": "Wavy or scalloped line",
+      "group": "ornament",
+      "syn": "scallop edge zigzag"
+    },
+    "dt": {
+      "id": "dots-dashes",
+      "label": "Dots and dashes",
+      "group": "ornament",
+      "syn": "pattern cloth spots"
+    },
+    "fw": {
+      "id": "flowers",
+      "label": "Flowers",
+      "group": "ornament",
+      "syn": "roses rosas floral"
+    },
+    "fo": {
+      "id": "foliage",
+      "label": "Leaves and vines",
+      "group": "ornament",
+      "syn": "plants leaf"
+    },
+    "va": {
+      "id": "vases",
+      "label": "Vases",
+      "group": "ornament",
+      "syn": "pots"
+    },
+    "wt": {
+      "id": "wheat",
+      "label": "Wheat",
+      "group": "ornament",
+      "syn": "trigo"
+    },
+    "gr": {
+      "id": "grapes",
+      "label": "Grapes",
+      "group": "ornament",
+      "syn": "uvas vine"
+    },
+    "cd": {
+      "id": "candles",
+      "label": "Candles",
+      "group": "ornament",
+      "syn": "velas"
+    },
+    "to": {
+      "id": "tower",
+      "label": "Tower",
+      "group": "ornament",
+      "syn": "torre church"
+    },
+    "ti": {
+      "id": "tiled-floor",
+      "label": "Tiled floor",
+      "group": "ornament",
+      "syn": "tile"
+    },
+    "ls": {
+      "id": "landscape",
+      "label": "Landscape",
+      "group": "ornament",
+      "syn": "hills trees"
+    },
+    "go": {
+      "id": "gold-pattern",
+      "label": "Gold patterning",
+      "group": "ornament",
+      "syn": "brocade gilding brocateado leaf"
+    },
+    "le": {
+      "id": "lettering",
+      "label": "Lettering",
+      "group": "ornament",
+      "syn": "inscription words text name"
+    },
+    "lu": {
+      "id": "lunette",
+      "label": "Lunette top",
+      "group": "build",
+      "syn": "shell fan crest pediment"
+    },
+    "fr": {
+      "id": "raised-frame",
+      "label": "Raised or carved frame",
+      "group": "build",
+      "syn": "molding wood frame"
+    },
+    "re": {
+      "id": "relief",
+      "label": "Low relief",
+      "group": "build",
+      "syn": "gesso relief"
+    },
+    "hg": {
+      "id": "hanging-cord",
+      "label": "Hanging loop",
+      "group": "build",
+      "syn": "hanger cord thong"
+    },
+    "ba": {
+      "id": "base",
+      "label": "Base or plinth",
+      "group": "build",
+      "syn": "stand pedestal"
+    },
+    "jo": {
+      "id": "jointed-arms",
+      "label": "Separate or jointed arms",
+      "group": "build",
+      "syn": "dowel articulated hands"
+    },
+    "sb": {
+      "id": "banded-skirt",
+      "label": "Banded bell skirt",
+      "group": "build",
+      "syn": "hollow skirt dress"
+    },
+    "gc": {
+      "id": "cloth-body",
+      "label": "Cloth-covered body",
+      "group": "build",
+      "syn": "gessoed cloth hollow frame"
+    },
+    "ni": {
+      "id": "nicho",
+      "label": "Nicho",
+      "group": "build",
+      "syn": "niche box shrine case"
+    },
+    "xx": {
+      "id": "large-cross",
+      "label": "Large cross",
+      "group": "build",
+      "syn": "crucifix cruz"
+    },
+    "hl": {
+      "id": "carved-extras",
+      "label": "Turned or carved extras",
+      "group": "build",
+      "syn": "shell halo spindle balustrade"
+    },
+    "hr": {
+      "id": "real-hair",
+      "label": "Hair or cloth added",
+      "group": "build",
+      "syn": "dressed vestir wig"
+    },
+    "cf": {
+      "id": "sepulchre",
+      "label": "Sepulchre case",
+      "group": "build",
+      "syn": "coffin tomb"
+    },
+    "tf": {
+      "id": "tin-frame",
+      "label": "Tin frame",
+      "group": "build",
+      "syn": "stamped tinwork"
+    },
+    "pd": {
+      "id": "painted-doors",
+      "label": "Painted doors",
+      "group": "build",
+      "syn": "shutters"
+    },
+    "gd": {
+      "id": "gourd-case",
+      "label": "Gourd case",
+      "group": "build",
+      "syn": "calabaza mate"
+    },
+    "pr": {
+      "id": "side-view",
+      "label": "Shown from the side",
+      "group": "build",
+      "syn": "profile depth"
+    },
+    "bw": {
+      "id": "bow",
+      "label": "Bow and arrow",
+      "group": "held",
+      "syn": "arco flecha"
+    },
+    "ct": {
+      "id": "cart",
+      "label": "Cart",
+      "group": "build",
+      "syn": "carreta wheels"
+    }
   }
 }

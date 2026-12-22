@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bookmark, BookmarkCheck } from 'lucide-react';
 import { FORMS, MOTIFS } from '../lib/data';
 import { href } from '../lib/router';
+import { resolve } from '../lib/linked';
 import { toggleBench, useStore } from '../lib/store';
 
 export const cx = (...a) => a.filter(Boolean).join(' ');
@@ -27,8 +28,20 @@ export function SaveButton({ id, full }) {
 
 export function Thumb({ work, className, eager }) {
   const [bad, setBad] = useState(false);
+  const [src, setSrc] = useState(work.thumb), box = useRef(null);
+  useEffect(() => {
+    if (work.thumb) { setSrc(work.thumb); return undefined; }
+    const io = new IntersectionObserver((e) => {
+      if (!e.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      resolve(work).then((w) => setSrc(w.thumb)).catch(() => setBad(true));
+    }, { rootMargin: '300px' });
+    if (box.current) io.observe(box.current);
+    return () => io.disconnect();
+  }, [work]);
+  if (!src && !bad) return <div ref={box} className={cx('bg-linen', className)} />;
   return bad ? <div className={cx('grid place-items-center text-sm text-umber', className)}>Image unavailable</div>
-    : <img src={work.thumb} alt={`${work.subject.primaryName}, ${FORMS[work.form].label.toLowerCase()}`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} className={className} />;
+    : <img src={src} alt={`${work.subject.primaryName}, ${FORMS[work.form].label.toLowerCase()}`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} className={className} />;
 }
 
 export function WorkCard({ work, eager }) {
