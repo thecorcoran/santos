@@ -481,3 +481,55 @@
 696 | san-antonio | bulto | full | ba |
 697 | devotional-saints | bulto | full | kn | A friar in a habit with a knotted cord.
 698 | san-antonio | bulto | full | ch cr ba |
+# Smithsonian American Art Museum (Vidal and Hemphill collections) and four more from the Met. Tagged from the pictures.
+699 | san-antonio | panel | full | ch li cu kn | By the painter known as the Eighteenth-Century Novice.
+700 | san-rafael | bulto | full | wi st fi ba |
+701 | san-gregorio | bulto | full | mt cr ba |
+702 | marian-devotion | bulto | full | ro ba dt | A slab-sided, flat-backed Ortega figure, close to the board it was cut from.
+703 | three-kings | bulto | group | ho cn ss re fr | Shallow relief in a painted box frame.
+704 | sacred-heart | bulto | full | he ba pr fw |
+705 | santa-barbara | panel | half | to pa cn ov le fo |
+706 | san-jose | canvas | full | li cb ch ls |
+707 | jesus-nazareno | bulto | group | xx ba | Small carved Penitentes in procession, one under a cross.
+708 | christ-crucified | bulto | group | xx le ba hl | With the Virgin and a loose ladder.
+709 | our-lady-of-monserrate | panel | seated | ch cn ry ar fr ls | The sawn mountains stand behind her.
+710 | san-jose | bulto | full | ch cn st ry ba |
+711 | christ-crucified | bulto | full | xx hr jo | The museum does not say where it was made.
+712 | jesus-nazareno | bulto | full | ba |
+713 | san-rafael | bulto | group | wi fi st ba | Raphael leads young Tobias, who carries the fish.
+714 | jesus-nazareno | bulto | seated | ba | Christ waiting, head on hand: "Lord of Humility and Patience".
+715 | nativity | canvas | group | ch cb |
+716 | three-kings | bulto | group | ho cn ba mo |
+717 | jesus-nazareno | bulto | full | th jo ba | Ortega made this one to be dressed. The wooden frame under the skirt and the jointed shoulders show plainly.
+718 | santo-nino | bulto | full | gl ry ba |
+719 | jesus-nazareno | bulto | full | th ba |
+720 | devotional-saints | bulto | half | ca | A captive freed by Our Lady of Mercy, from a larger group.
+721 | san-juan-nepomuceno | canvas | half | cr pa ss lc bk |
+722 | san-juan-nepomuceno | bulto | full | ha ba |
+723 | marian-devotion | canvas | full | ch cn cb cl co | Our Lady of the Pillar.
+724 | mano-poderosa | bulto | ornament | | A figure of the Holy Family's kin stands on each fingertip.
+725 | san-antonio | bulto | full | ch kn ba |
+726 | san-miguel-arcangel | bulto | full | sw wi dr ba |
+727 | st-rita | bulto | half | jo hl | A figure made to be dressed: finished head and shoulders, plain body, loose arms missing. The thorn wound is on her forehead.
+728 | santiago | bulto | full | ba |
+729 | santa-catalina | bulto | full | cn |
+730 | our-lady-of-sorrows | bulto | full | ba |
+731 | christ-crucified | bulto | full | xx le |
+732 | our-lady-of-mount-carmel | bulto | full | ch sp pr go |
+733 | san-juan-nepomuceno | bulto | full | ha ba |
+734 | once-mil-virgenes | bulto | group | cn ba | Ten matching figures on a stepped stand.
+735 | santa-barbara | bulto | full | to cn ba |
+736 | jesus-nazareno | bulto | full | ba |
+737 | san-benito | bulto | full | |
+738 | san-ramon-nonato | bulto | full | ba |
+739 | san-jose | bulto | full | ch st ba |
+740 | our-lady-of-mount-carmel | bulto | full | ba fo |
+741 | our-lady-of-guadalupe | panel | full | ma cn cb ov wa bo lu | By Pedro Antonio Fresquis.
+742 | san-antonio | panel | full | ch pa dt hg |
+743 | san-jose | bulto | full | |
+744 | marian-devotion | tin | half | ch | Our Lady of Bethlehem, nursing the Child.
+745 | santa-barbara | bulto | full | to pa ba |
+746 | san-jeronimo | tin | kneel | cr sk ls |
+747 | san-jose | canvas | group | do cu cb | The marriage of the Virgin and St. Joseph.
+748 | san-cristobal | canvas | full | ch st gl |
+749 | immaculate-conception | tin | group | ov fr | A nun's badge worn at the shoulder, only 5 inches across.

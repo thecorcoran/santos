@@ -1,24 +1,8 @@
 import { byId } from '../lib/data';
+import { SOURCES } from '../data/making-sources';
 import { href } from '../lib/router';
 import { Thumb, Title } from '../components/ui';
 
-const S = {
-  lyon: ['A Century of Retablos, exhibition notes', 'https://tfaoi.org/aa/7aa/7aa877.htm'],
-  tesoros: ['Tesoros de Devoción, New Mexico History Museum', 'https://tesoros.nmhistorymuseum.org/collection.html'],
-  market: ['Arlene Cisneros Sena, Traditional Spanish Market', 'https://traditionalspanishmarket.org/market_artists/arlene-cisneros-sena/'],
-  goler: ['Master santeros conserve 1830s works, Southwest Contemporary', 'https://southwestcontemporary.com/master-santeros-conserve-1830s-works/'],
-  moifa: ['Fresquís relief retablo, Museum of International Folk Art', 'https://collection.internationalfolkart.org/objects/23779/retablo'],
-  trees: ['What are santos bultos?, Treenotes', 'https://treenotes.blogspot.com/2008/01/what-are-santos-bultos.html?m=1'],
-  tepapa: ['Santos, Te Papa collections', 'https://collections.tepapa.govt.nz/category/313698'],
-  hyper: ['Bultos at the Dallas Museum of Art, Hyperallergic', 'https://hyperallergic.com/bultos-the-wooden-sculptures-that-offer-heavenly-help'],
-  ortega: ['Bulto by José Benito Ortega, American Folk Art Museum', 'https://collection.folkartmuseum.org/objects/1913/bulto'],
-  pasa: ['A bulto deconstructed, Pasatiempo', 'https://www.pressreader.com/usa/pasatiempo/20190726/282093458337945'],
-  giff: ['Interview with Gloria Fraser Giffords', 'https://law-journals-books.vlex.com/vid/tin-fraser-giffords-retablos-revealing-54417475'],
-  nmsu: ['Mexican tin retablos at New Mexico State University', 'https://tfaoi.org/aa/1aa/1aa55.htm'],
-  peru: ['Peruvian retablo, Wikipedia', 'https://en.wikipedia.org/wiki/Peruvian_retablo'],
-  ocean: ['Retablos: a Peruvian tradition, Ocean State Media', 'https://www.oceanstatemedia.org/arts-entertainment/retablos-a-peruvian-tradition-and-treasure?p=44'],
-  nic: ['The art of the retablo in Peru’s Andes', 'https://www.yahoo.com/lifestyle/articles/peru-andes-centuries-old-art-170000819.html'],
-};
 const GUIDES = [
   { id: 'panel', title: 'Painted panel', sub: 'New Mexican retablo', works: [2, 38, 186, 131], browse: { form: 'panel' }, steps: [
     ['Board', 'Pine, usually ponderosa. Originals were hand-adzed, so a faintly uneven face is right. A half-round lunette on top and a loop of cord through a hole are both period.', ['lyon', 'moifa']],
@@ -52,7 +36,7 @@ const GUIDES = [
 export default function Making() {
   return (
     <>
-      <Title lead="Four kinds of santo and the order of work for each. Traditional materials come from the linked sources. Notes without a source are advice from looking closely at this collection.">How they are made</Title>
+      <Title lead="Four kinds of santo and the order of work for each. Traditional materials come from the sources named under each step. Notes without a source are advice from looking closely at this collection.">How they are made</Title>
       <nav className="flex flex-wrap gap-2 mb-8" aria-label="Guides">{GUIDES.map((g) => <button key={g.id} type="button" className="chip" onClick={() => document.getElementById(g.id)?.scrollIntoView({ behavior: 'smooth' })}>{g.title}</button>)}</nav>
       {GUIDES.map((g) => (
         <section key={g.id} id={g.id} className="scroll-mt-24 border-t border-sand pt-7 pb-10 grid lg:grid-cols-[20rem_1fr] gap-x-12 gap-y-6">
@@ -64,7 +48,7 @@ export default function Making() {
           <ol className="space-y-5 max-w-2xl">
             {g.steps.map(([h, text, src]) => (
               <li key={h}><h3 className="font-display text-2xl font-semibold leading-tight">{h}</h3><p className="mt-1 text-[16px] leading-relaxed">{text}</p>
-                {src.length > 0 && <p className="mt-1 text-[13px] text-umber">{src.map((k, i) => <span key={k}>{i > 0 && ' · '}<a className="link" href={S[k][1]} target="_blank" rel="noopener noreferrer">{S[k][0]}</a></span>)}</p>}</li>
+                {src.length > 0 && <p className="mt-1 text-[13px] text-umber">{src.map((k, i) => <span key={k}>{i > 0 && ' · '}{SOURCES[k][0]}</span>)}</p>}</li>
             ))}
           </ol>
         </section>

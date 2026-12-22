@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Printer } from 'lucide-react';
-import { inches, paint, render } from '../lib/study';
+import { inches, render } from '../lib/study';
 
 const PW = 7.5, PH = 9.4, LAP = 0.5; // printable inches on a Letter page, and overlap for taping
 
@@ -21,7 +21,7 @@ export default function PatternPrint({ work, opts }) {
   }, [src]);
   async function print() {
     setBusy(true);
-    try { const c = await render(work, { ...opts, crop: true, max: 2400 }); let url; try { url = c.toDataURL('image/png'); } catch { url = work.image; } setSrc(url); } catch { /* the viewer already says so */ } finally { setBusy(false); }
+    try { const c = await render(work, { ...opts, crop: true, max: 2400 }); setSrc(c.toDataURL('image/png')); } catch { /* the viewer already says so */ } finally { setBusy(false); }
   }
   return (
     <section className="panel">
@@ -44,11 +44,7 @@ export default function PatternPrint({ work, opts }) {
             return (
               <div className="tile" key={i}>
                 <div style={{ position: 'relative', overflow: 'hidden', width: `${tw}in`, height: `${th}in`, outline: '1px dashed #888' }}>
-                  {src === work.image
-                    ? <div style={{ position: 'absolute', overflow: 'hidden', left: `${-l}in`, top: `${-t}in`, width: `${w}in`, height: `${h}in`, transform: opts.mirror ? 'scaleX(-1)' : 'none' }}>
-                      <img src={src} alt="" style={{ position: 'absolute', left: `${(-w * work.box[0]) / work.box[2]}in`, top: `${(-h * work.box[1]) / work.box[3]}in`, width: `${w / work.box[2]}in`, height: `${h / work.box[3]}in`, maxWidth: 'none', filter: paint(work, { ...opts, shown: h * 96 }) || undefined }} />
-                    </div>
-                    : <img src={src} alt="" style={{ position: 'absolute', left: `${-l}in`, top: `${-t}in`, width: `${w}in`, height: `${h}in`, maxWidth: 'none' }} />}
+                  <img src={src} alt="" style={{ position: 'absolute', left: `${-l}in`, top: `${-t}in`, width: `${w}in`, height: `${h}in`, maxWidth: 'none' }} />
                   {opts.grid > 0 && Array.from({ length: opts.grid + 1 }, (_, g) => <i key={g} style={{ position: 'absolute', top: 0, bottom: 0, left: `${(g * w) / opts.grid - l}in`, borderLeft: '1px solid #59c' }} />)}
                   {opts.grid > 0 && Array.from({ length: Math.floor((h * opts.grid) / w) + 1 }, (_, g) => <i key={`r${g}`} style={{ position: 'absolute', left: 0, right: 0, top: `${(g * w) / opts.grid - t}in`, borderTop: '1px solid #59c' }} />)}
                 </div>

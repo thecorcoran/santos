@@ -1136,5 +1136,84 @@
       "the child Mary",
       "book"
     ]
+  },
+  {
+    "id": "three-kings",
+    "primaryName": "The Three Kings",
+    "alternateNames": [
+      "Los Reyes Magos",
+      "Santos Reyes"
+    ],
+    "patronage": "Travelers, and gifts to children at Epiphany",
+    "attributes": [
+      "three crowned riders",
+      "gifts",
+      "star"
+    ]
+  },
+  {
+    "id": "san-gregorio",
+    "primaryName": "St. Gregory the Great",
+    "alternateNames": [
+      "San Gregorio Magno"
+    ],
+    "patronage": "Teachers, singers and the souls in purgatory",
+    "attributes": [
+      "papal tiara",
+      "dove",
+      "book"
+    ]
+  },
+  {
+    "id": "san-ramon-nonato",
+    "primaryName": "St. Raymond Nonnatus",
+    "alternateNames": [
+      "San Ramón Nonato"
+    ],
+    "patronage": "Childbirth, midwives, and against gossip",
+    "attributes": [
+      "cardinal's red cape",
+      "monstrance",
+      "palm with crowns"
+    ]
+  },
+  {
+    "id": "san-benito",
+    "primaryName": "St. Benedict",
+    "alternateNames": [
+      "San Benito Abad"
+    ],
+    "patronage": "Monks, a good death, and against poison",
+    "attributes": [
+      "black habit",
+      "crozier",
+      "cup",
+      "raven"
+    ]
+  },
+  {
+    "id": "once-mil-virgenes",
+    "primaryName": "The Eleven Thousand Virgins",
+    "alternateNames": [
+      "Las Once Mil Vírgenes",
+      "Santa Úrsula"
+    ],
+    "patronage": "Puerto Rico's defenders in the siege of 1797",
+    "attributes": [
+      "rows of crowned women"
+    ]
+  },
+  {
+    "id": "our-lady-of-monserrate",
+    "primaryName": "Our Lady of Monserrate",
+    "alternateNames": [
+      "Nuestra Señora de Monserrate",
+      "La Monserrate"
+    ],
+    "patronage": "Hormigueros, Puerto Rico; rescue from danger",
+    "attributes": [
+      "seated with the Child",
+      "sawn mountains"
+    ]
   }
 ]

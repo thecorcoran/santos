@@ -1,12 +1,14 @@
-import { SUBJECTS } from '../lib/data';
-import { Title } from '../components/ui';
+import { SOURCES } from '../data/making-sources';
+import { SUBJECTS, WORKS, byId } from '../lib/data';
+import { href } from '../lib/router';
+import { Thumb, Title } from '../components/ui';
 
 const MOIFA = 'https://collection.internationalfolkart.org';
 const NMSU = 'https://www.artworkarchive.com/profile/university-art-museum-at-new-mexico-state-university/collection/retablo';
 /** The museum titles most santos in Spanish, so search with the short Spanish name. */
 const TERM = { 'our-lady-of-guadalupe': 'Guadalupe', 'sacred-heart': 'Sagrado Corazón', 'jesus-nazareno': 'Jesús Nazareno', 'santo-nino-de-atocha': 'Niño de Atocha', 'christ-crucified': 'Crucifixion', 'our-lady-of-sorrows': 'Dolores', 'our-lady-of-mount-carmel': 'Carmen', 'our-lady-of-refuge': 'Refugio', 'our-lady-of-solitude': 'Soledad', 'our-lady-of-the-rosary': 'Rosario', 'holy-trinity': 'Trinidad', 'holy-family': 'Holy Family', 'immaculate-conception': 'Immaculate Conception', 'santa-veronica': 'Veronica', 'san-ignacio': 'San Ignacio', 'santo-domingo': 'Santo Domingo', 'san-rafael': 'San Rafael' };
-export const spanish = (s) => TERM[s.id] || (s.alternateNames || []).filter((n) => /^(San|Santa|Santo|Santiago|Nuestra|La |El |Cristo|Nacimiento|Ánimas)/.test(n)).sort((a, b) => a.length - b.length)[0] || s.primaryName;
-export const moifaSearch = (s) => `${MOIFA}/search/${encodeURIComponent(spanish(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}/objects/images`;
+const spanish = (s) => TERM[s.id] || (s.alternateNames || []).filter((n) => /^(San|Santa|Santo|Santiago|Nuestra|La |El |Cristo|Nacimiento|Ánimas)/.test(n)).sort((a, b) => a.length - b.length)[0] || s.primaryName;
+const moifaSearch = (s) => `${MOIFA}/search/${encodeURIComponent(spanish(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}/objects/images`;
 
 const FREE = [
   { name: 'Denver Art Museum', what: 'New Mexican retablos and bultos', href: 'https://www.denverartmuseum.org/en/search/collections',
@@ -47,20 +49,45 @@ const Place = ({ p }) => (
   </li>
 );
 
-export default function More() {
+/** Every picture's origin, gathered by the museum or library that holds the piece. */
+const HOUSES = [['Index of American Design', /^National Gallery/], ['Metropolitan Museum', /Metropolitan/], ['Smithsonian', /Smithsonian/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Walters Art Museum', /Walters/]];
+const house = (w) => HOUSES.find(([, re]) => re.test(w.sourceName))?.[0] || 'Other collections and photographers';
+const credits = Object.entries(WORKS.reduce((o, w) => { (o[house(w)] ||= []).push(w); return o; }, {})).sort(([a, x], [b, y]) => (a.startsWith('Other') ? 1 : 0) - (b.startsWith('Other') ? 1 : 0) || y.length - x.length);
+const Out = ({ to, children }) => <a className="link" href={to} target="_blank" rel="noopener noreferrer">{children}</a>;
+const H2 = ({ children, id }) => <h2 id={id} className="font-display text-3xl font-semibold mb-3">{children}</h2>;
+
+export default function Resources({ piece }) {
+  const one = piece && byId.get(`art-${String(piece).padStart(3, '0')}`);
   const list = SUBJECTS.filter((s) => !['devotional-saints', 'altar-screens', 'mexican-exvoto', 'ayacucho-folk', 'marian-devotion', 'angels', 'virgin-of-quito', 'virgin-of-the-apocalypse'].includes(s.id));
   return (
     <>
-      <Title lead="Eleven collections with thousands of santos online, sorted by what you may do with the pictures.">More retablos to study</Title>
-      <h2 className="font-display text-3xl font-semibold mb-3">Free to download and copy</h2>
+      <Title lead="Everything on this page leads to other websites: larger collections, reading, and the record behind each picture here.">Resources</Title>
+      {one && (
+        <section className="panel max-w-3xl mb-10 flex gap-4">
+          <a href={href(`piece/${one.n}`)} className="shrink-0"><Thumb work={one} eager className="w-24 h-28 object-contain" /></a>
+          <div className="min-w-0"><h2 className="h2">{one.subject.primaryName}, no. {one.n}</h2>
+            <p className="mt-1 text-[15px]">{one.citation}</p>
+            <p className="mt-2 text-[15px]"><Out to={one.sourceUrl}>Open the original record</Out> · {one.license}</p></div>
+        </section>
+      )}
+      <H2>Collections free to download and copy</H2>
       <ul className="max-w-3xl mb-8">{FREE.map((p) => <Place key={p.name} p={p} />)}</ul>
-      <h2 className="font-display text-3xl font-semibold">To study on their own sites</h2>
-      <p className="mt-1 mb-3 max-w-2xl text-[16px] text-umber">These images can’t be copied into this site without permission, but you can work from them.</p>
-      <ul className="max-w-3xl">{STUDY.map((p) => <Place key={p.name} p={p} />)}</ul>
-      <section className="mt-6 border-t border-sand pt-6">
-        <h2 className="font-display text-3xl font-semibold">Search the Santa Fe museum by saint</h2>
-        <div className="mt-4 flex flex-wrap gap-2">{list.map((s) => <a key={s.id} className="chip" href={moifaSearch(s)} target="_blank" rel="noopener noreferrer">{s.primaryName}</a>)}</div>
-      </section>
+      <H2>Collections to study on their own sites</H2>
+      <p className="-mt-2 mb-3 max-w-2xl text-[16px] text-umber">These images can’t be copied into this site without permission, but you can work from them.</p>
+      <ul className="max-w-3xl mb-8">{STUDY.map((p) => <Place key={p.name} p={p} />)}</ul>
+      <H2>Search the Santa Fe folk art museum by saint</H2>
+      <div className="mb-12 flex flex-wrap gap-2">{list.map((s) => <a key={s.id} className="chip" href={moifaSearch(s)} target="_blank" rel="noopener noreferrer">{s.primaryName}</a>)}</div>
+      <H2>Reading on how they are made</H2>
+      <ul className="max-w-3xl mb-12 space-y-2 text-[16px]">{Object.values(SOURCES).map(([label, to]) => <li key={to}><Out to={to}>{label}</Out></li>)}</ul>
+      <H2>Where every picture came from</H2>
+      <div className="max-w-3xl">
+        {credits.map(([name, works]) => (
+          <details key={name} className="border-t border-sand py-3">
+            <summary className="cursor-pointer text-[17px] py-1"><span className="font-medium">{name}</span> <span className="text-umber tabular-nums">{works.length}</span></summary>
+            <ul className="mt-2 mb-3 space-y-1.5 text-[14px]">{works.map((w) => <li key={w.id}><span className="text-umber tabular-nums">No. {w.n}</span> <Out to={w.sourceUrl}>{w.title}</Out> · {w.license}</li>)}</ul>
+          </details>
+        ))}
+      </div>
     </>
   );
 }

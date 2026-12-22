@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 /**
- * The site already shows these pieces from the museums' servers. This saves a copy here instead.
  * Imports the hand-picked, open-access santos listed in src/data/import-queue.json from the
  * National Gallery of Art, the Metropolitan Museum and the Minneapolis Institute of Art.
  * Finished entries leave the queue and failures stay in it, so it is safe to re-run.
@@ -11,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 import { MUSEUMS, metApi, toRecord } from '../src/lib/records.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,7 +39,8 @@ for (const q of queue) {
     const res = await get(await imageUrl(q));
     if (!/image\/jpe?g/.test(res.headers.get('content-type') || '')) throw new Error('not a JPEG');
     const { id } = q, image = `/images/artworks/${id}.jpg`;
-    fs.writeFileSync(path.join(ROOT, 'public', image), Buffer.from(await res.arrayBuffer()));
+    await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(ROOT, 'public', image));
+    await new Promise((r) => setTimeout(r, 400));
     arts.push(toRecord(q, image));
     if (q.originalSize) sizes[id] = q.originalSize;
     added++;
