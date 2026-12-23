@@ -1215,5 +1215,84 @@
       "seated with the Child",
       "sawn mountains"
     ]
+  },
+  {
+    "id": "san-felipe-neri",
+    "primaryName": "St. Philip Neri",
+    "alternateNames": [
+      "San Felipe Neri"
+    ],
+    "patronage": "Rome, joy, and the Oratorians",
+    "attributes": [
+      "burning heart",
+      "lily",
+      "black cassock"
+    ]
+  },
+  {
+    "id": "san-sebastian",
+    "primaryName": "St. Sebastian",
+    "alternateNames": [
+      "San Sebastián"
+    ],
+    "patronage": "Against plague; soldiers and archers",
+    "attributes": [
+      "arrows",
+      "tree",
+      "loincloth"
+    ]
+  },
+  {
+    "id": "san-sebastian-de-aparicio",
+    "primaryName": "Bl. Sebastian of Aparicio",
+    "alternateNames": [
+      "Beato Sebastián de Aparicio"
+    ],
+    "patronage": "Carters, drivers and travelers in Mexico",
+    "attributes": [
+      "ox cart",
+      "staff",
+      "Franciscan habit"
+    ]
+  },
+  {
+    "id": "san-nicolas-de-bari",
+    "primaryName": "St. Nicholas of Bari",
+    "alternateNames": [
+      "San Nicolás de Bari"
+    ],
+    "patronage": "Children, sailors, and girls in need",
+    "attributes": [
+      "bishop's mitre",
+      "three boys in a tub",
+      "three gold balls"
+    ]
+  },
+  {
+    "id": "san-juan-evangelista",
+    "primaryName": "St. John the Evangelist",
+    "alternateNames": [
+      "San Juan Evangelista"
+    ],
+    "patronage": "Writers, and friendship",
+    "attributes": [
+      "chalice",
+      "eagle",
+      "book"
+    ]
+  },
+  {
+    "id": "our-lady-of-san-juan-de-los-lagos",
+    "primaryName": "Our Lady of San Juan de los Lagos",
+    "alternateNames": [
+      "Nuestra Señora de San Juan de los Lagos"
+    ],
+    "patronage": "Healing of children; pilgrims from Jalisco to Texas",
+    "attributes": [
+      "bell-shaped dress",
+      "crescent moon",
+      "two candles",
+      "crown"
+    ]
   }
 ]

@@ -50,7 +50,7 @@ const Place = ({ p }) => (
 );
 
 /** Every picture's origin, gathered by the museum or library that holds the piece. */
-const HOUSES = [['Index of American Design', /^National Gallery/], ['Metropolitan Museum', /Metropolitan/], ['Smithsonian', /Smithsonian/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Walters Art Museum', /Walters/]];
+const HOUSES = [['Index of American Design', /^National Gallery/], ['Metropolitan Museum', /Metropolitan/], ['Smithsonian', /Smithsonian|National Museum of American History/], ['Denver Art Museum', /Denver/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Walters Art Museum', /Walters/]];
 const house = (w) => HOUSES.find(([, re]) => re.test(w.sourceName))?.[0] || 'Other collections and photographers';
 const credits = Object.entries(WORKS.reduce((o, w) => { (o[house(w)] ||= []).push(w); return o; }, {})).sort(([a, x], [b, y]) => (a.startsWith('Other') ? 1 : 0) - (b.startsWith('Other') ? 1 : 0) || y.length - x.length);
 const Out = ({ to, children }) => <a className="link" href={to} target="_blank" rel="noopener noreferrer">{children}</a>;
