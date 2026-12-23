@@ -619,72 +619,14 @@
 832 | our-lady-of-san-juan-de-los-lagos | tin | scene | le cl ti cn |
 833 | our-lady-of-san-juan-de-los-lagos | tin | scene | le cu cn |
 834 | santo-nino-de-atocha | panel | full | ha bs st cu bo fw |
-835 | santa-veronica | panel | full | hf th cu | By Pedro Antonio Fresquis. Three faces appear on the veil.
-836 | angels | panel | group | wi sw sc dr ba mo | Three archangels in a row, Michael in the middle.
-837 | our-lady-of-sorrows | panel | full | pi ry re fr | School of the Laguna Santero, with a stepped top.
-838 | our-lady-of-mount-carmel | bulto | full | ch sp fw ba | By Rafael Aragon. The skirt is hollow, painted cloth over a frame.
-839 | san-isidro-labrador | bulto | group | ox wi ba | By Jose Benito Ortega, with the angel and the ox team on one plank.
-840 | christ-crucified | bulto | full | xx th gc | Life-size but light: built of corn-stalk paste for carrying in processions.
-841 | san-acacio | panel | group | xx ha fg mu lu hg | By Jose Rafael Aragon.
-842 | our-lady-of-sorrows | bulto | full | gc lc hr |
-843 | san-rafael | bulto | full | wi go ba |
-844 | san-ignacio | panel | half | ry bk ov go | Painting inlaid with shell.
-845 | our-lady-of-guadalupe | canvas | full | ma ry cb fr |
-846 | our-lady-of-mount-carmel | canvas | full | ch cn cb cl |
-847 | santo-entierro | canvas | group | xx |
-848 | immaculate-conception | canvas | full | bo ry cn | Made of feathers and paper on copper.
-849 | holy-family | canvas | group | ch wi |
-850 | san-jose | canvas | half | ch cb fw ov |
-851 | immaculate-conception | canvas | group | cb cl xx | The Coronation of the Virgin.
-852 | our-lady-of-sorrows | canvas | half | pi ov |
-853 | san-jose | canvas | half | ch li ov |
-854 | marian-devotion | canvas | full | cn ch cb do fo | Virgin of the Oak.
-855 | jesus-nazareno | print | full | xx ry cu le | Christ of Tepalcingo.
-856 | devotional-saints | print | full | ry ti le | Blessed Jose de Oriol.
-857 | jesus-nazareno | print | seated | th ry le | The same pose as the seated Christ bultos.
-858 | san-cayetano | print | kneel | xx cb le |
-859 | san-felipe-neri | print | half | he le | His burning heart rests in his hands.
-860 | devotional-saints | print | group | le | Venerable Maria de Jesus de Agreda.
-861 | marian-devotion | print | group | wi cl le | The Dormition: apostles around her bed.
-862 | our-lady-of-the-rosary | canvas | group | ch cn cl ro | The Virgin gives the rosary to St. Dominic.
-863 | santiago | canvas | full | st ls bk | As a pilgrim, with staff and shell.
-864 | san-nicolas-de-bari | canvas | full | mt cz bk | With the three boys in the tub.
-865 | our-lady-of-mount-carmel | canvas | group | ch sp |
-866 | immaculate-conception | tin | group | cn cl gl | A nun's badge: the Coronation with Sts. Anne and Joachim.
-867 | our-lady-of-sorrows | tin | group | xx fo bo | A nun's badge, painted and embroidered.
-868 | immaculate-conception | tin | group | cl fw | A nun's badge: the Coronation with saints.
-869 | immaculate-conception | tin | group | ry ov | A nun's badge with Sts. Anthony and Francis.
-870 | holy-family | tin | group | ch cn st | A nun's badge.
-871 | virgin-of-the-apocalypse | tin | group | wi cl fw | A nun's badge.
-872 | st-francis-of-assisi | canvas | half | sk |
-873 | san-antonio | canvas | kneel | ch cb |
-874 | san-francisco-de-paula | print | half | ry st le | A small prayer card, the kind that was carried and copied.
-875 | immaculate-conception | print | full | cb ma cn |
-876 | sacred-heart | canvas | group | he cb xx fl | With Sts. Ignatius and Louis Gonzaga.
-877 | santa-liberata | print | full | xx le | A plain, worn print about 3 inches high.
-878 | santa-veronica | print | face | hf th le |
-879 | san-sebastian-de-aparicio | print | full | st ry ox le |
-880 | san-sebastian | print | full | ar va fo le | Vases and an arch frame him, as on many retablos.
-881 | our-lady-of-light | canvas | full | ch cn cb bs he | The basket of hearts and the monster's mouth are her marks.
-882 | san-jose | canvas | seated | ch cn st cb cl |
-883 | devotional-saints | canvas | half | cr li | St. John Francis Regis.
-884 | santo-domingo | bulto | full | go ba | Deep patterning scratched through the paint to gold.
-885 | devotional-saints | canvas | lying | cb he an fw ls le | Christ as the Divine Spouse.
-886 | san-juan-evangelista | canvas | full | bo mo fw | Made of feathers on copper.
-887 | marian-devotion | canvas | full | cn cu mn ba ov | Our Lady of Ocotlan.
-888 | angels | canvas | full | wi cl | The guardian angel leading a child.
-889 | christ-crucified | canvas | scene | xx |
-890 | jesus-nazareno | canvas | scene | xx ho |
-891 | our-lady-of-guadalupe | tin | group | ma ov fw | A nun's badge.
-892 | marian-devotion | canvas | full | cn mn ba | Our Lady of Ocotlan.
-893 | holy-family | panel | group | ch ry wi cn an | The Flight into Egypt.
-894 | our-lady-of-sorrows | panel | full | pi cu cn | Museum photograph in black and white.
-895 | our-lady-of-mount-carmel | panel | full | ch ry sp fw | School of the Laguna Santero. Museum photograph in black and white.
-896 | our-lady-of-san-juan-de-los-lagos | panel | full | cn ry cd sb | The Wikimedia title names Molleno; its record says only New Mexico.
-897 | marian-devotion | canvas | group | ch cn mn cu fw ro | Our Lady of Pomata.
-898 | christ-crucified | tin | full | xx le va fw | From Tepatitlan, Jalisco. Museum photograph in black and white.
-899 | san-juan-nepomuceno | canvas | scene | cr ha | Above the confessional; below, his body in the river.
-900 | our-lady-of-the-rosary | canvas | group | ch cn mn cl cb li ls |
-901 | our-lady-of-mount-carmel | canvas | group | ch cl cb | A scroll made to be carried and unrolled.
-902 | mexican-exvoto | tin | scene | ti cl cd |
-903 | santa-eduviges | tin | full | cn le |
+835 | holy-family | panel | group | ch ry wi cn an | The Flight into Egypt.
+836 | our-lady-of-sorrows | panel | full | pi cu cn | Museum photograph in black and white.
+837 | our-lady-of-mount-carmel | panel | full | ch ry sp fw | School of the Laguna Santero. Museum photograph in black and white.
+838 | our-lady-of-san-juan-de-los-lagos | panel | full | cn ry cd sb | The Wikimedia title names Molleno; its record says only New Mexico.
+839 | marian-devotion | canvas | group | ch cn mn cu fw ro | Our Lady of Pomata.
+840 | christ-crucified | tin | full | xx le va fw | From Tepatitlan, Jalisco. Museum photograph in black and white.
+841 | san-juan-nepomuceno | canvas | scene | cr ha | Above the confessional; below, his body in the river.
+842 | our-lady-of-the-rosary | canvas | group | ch cn mn cl cb li ls |
+843 | our-lady-of-mount-carmel | canvas | group | ch cl cb | A scroll made to be carried and unrolled.
+844 | mexican-exvoto | tin | scene | ti cl cd |
+845 | santa-eduviges | tin | full | cn le |

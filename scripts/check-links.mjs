@@ -151,6 +151,7 @@ async function main() {
       artworksByUrl.set(art.sourceUrl, []);
     }
     artworksByUrl.get(art.sourceUrl).push(art.id);
+    if (artworksByUrl.get(art.sourceUrl).length > 1) errors.push(`[${art.id}] Same source as ${artworksByUrl.get(art.sourceUrl)[0]}`);
   }
 
   console.log(
