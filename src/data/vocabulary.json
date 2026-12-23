@@ -53,6 +53,12 @@
       "plural": "Colonial paintings",
       "hint": "Workshop and academic oils: the models folk makers borrowed from",
       "santo": false
+    },
+    "print": {
+      "label": "Devotional print",
+      "plural": "Devotional prints",
+      "hint": "Small engravings and prayer cards: the pictures santeros copied from",
+      "santo": false
     }
   },
   "compositions": {

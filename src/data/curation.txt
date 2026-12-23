@@ -533,3 +533,89 @@
 747 | san-jose | canvas | group | do cu cb | The marriage of the Virgin and St. Joseph.
 748 | san-cristobal | canvas | full | ch st gl |
 749 | immaculate-conception | tin | group | ov fr | A nun's badge worn at the shoulder, only 5 inches across.
+# Denver Art Museum, Barnes Foundation (via Wikimedia Commons) and others. Tagged from the pictures.
+750 | santa-veronica | panel | full | hf th cu | By Pedro Antonio Fresquis. Three faces appear on the veil.
+751 | angels | panel | group | wi sw sc dr | Three archangels in a row, Michael in the middle.
+752 | our-lady-of-sorrows | panel | full | pi ry re fr | School of the Laguna Santero, with a stepped top.
+753 | our-lady-of-mount-carmel | bulto | full | ch sp fw ba | By Rafael Aragon.
+754 | san-isidro-labrador | bulto | group | ox wi ba | By Jose Benito Ortega, with the angel and the ox team on one plank.
+755 | christ-crucified | bulto | full | xx th gc | Six feet tall but light: built of corn-stalk paste, for carrying in processions.
+756 | san-acacio | panel | group | xx ha fg mu lu hg | By Jose Rafael Aragon.
+757 | our-lady-of-sorrows | bulto | full | gc lc hr |
+758 | san-rafael | bulto | full | wi go ba |
+759 | san-ignacio | panel | half | ry bk ov go | Painting inlaid with shell.
+760 | our-lady-of-guadalupe | canvas | full | ma ry cb fr |
+761 | our-lady-of-mount-carmel | canvas | full | ch cn cb cl |
+762 | santo-entierro | canvas | group | xx |
+763 | immaculate-conception | canvas | full | bo ry cn | Made of feathers and paper on copper.
+764 | holy-family | canvas | group | ch wi |
+765 | san-jose | canvas | half | ch cb fw ov |
+766 | immaculate-conception | canvas | group | cb cl xx | The Coronation of the Virgin.
+767 | our-lady-of-sorrows | canvas | half | pi ov |
+768 | san-jose | canvas | half | ch li ov |
+769 | marian-devotion | canvas | full | cn ch cb do fo | Virgin of the Oak.
+770 | jesus-nazareno | print | full | xx ry cu le | Christ of Tepalcingo.
+771 | devotional-saints | print | full | ry ti le | Blessed Jose de Oriol.
+772 | jesus-nazareno | print | seated | th ry le | The same pose as the seated Christ bultos.
+773 | san-cayetano | print | kneel | xx cb le |
+774 | san-felipe-neri | print | half | he le | His burning heart rests in his hands.
+775 | devotional-saints | print | group | le | Venerable Maria de Jesus de Agreda.
+776 | marian-devotion | print | group | wi cl le | The Dormition: apostles around her bed.
+777 | our-lady-of-the-rosary | canvas | group | ch cn cl ro | The Virgin gives the rosary to St. Dominic.
+778 | santiago | canvas | full | st ls bk | As a pilgrim, with staff and shell.
+779 | san-nicolas-de-bari | canvas | full | mt cz bk | With the three boys in the tub.
+780 | our-lady-of-mount-carmel | canvas | group | ch sp |
+781 | immaculate-conception | tin | group | cn cl gl | A nun's badge: the Coronation with Sts. Anne and Joachim.
+782 | our-lady-of-sorrows | tin | group | xx fo bo | A nun's badge, painted and embroidered.
+783 | immaculate-conception | tin | group | cl fw | A nun's badge: the Coronation with saints.
+784 | immaculate-conception | tin | group | ry ov | A nun's badge with Sts. Anthony and Francis.
+785 | holy-family | tin | group | ch cn st | A nun's badge.
+786 | virgin-of-the-apocalypse | tin | group | wi cl fw | A nun's badge.
+787 | st-francis-of-assisi | canvas | half | sk |
+788 | san-antonio | canvas | kneel | ch cb |
+789 | san-francisco-de-paula | print | half | ry st le | A small prayer card, the kind that was carried and copied.
+790 | immaculate-conception | print | full | cb ma cn |
+791 | sacred-heart | canvas | group | he cb xx fl | With Sts. Ignatius and Louis Gonzaga.
+792 | santa-liberata | print | full | xx le | A plain, worn print about 3 inches high.
+793 | santa-veronica | print | face | hf th le |
+794 | san-sebastian-de-aparicio | print | full | st ry ox le |
+795 | san-sebastian | print | full | ar va fo le | Vases and an arch frame him, as on many retablos.
+796 | our-lady-of-light | canvas | full | ch cn cb bs he | The basket of hearts and the monster's mouth are her marks.
+797 | san-jose | canvas | seated | ch cn st cb cl |
+798 | devotional-saints | canvas | half | cr li | St. John Francis Regis.
+799 | santo-domingo | bulto | full | go ba | Deep patterning scratched through the paint to gold.
+800 | devotional-saints | canvas | lying | cb he an fw ls le | Christ as the Divine Spouse.
+801 | san-juan-evangelista | canvas | full | bo mo fw | Made of feathers on copper.
+802 | marian-devotion | canvas | full | cn cu mn ba ov | Our Lady of Ocotlan.
+803 | angels | canvas | full | wi cl | The guardian angel leading a child.
+804 | christ-crucified | canvas | scene | xx |
+805 | jesus-nazareno | canvas | scene | xx ho |
+806 | our-lady-of-guadalupe | tin | group | ma ov fw | A nun's badge.
+807 | marian-devotion | canvas | full | cn mn ba | Our Lady of Ocotlan.
+808 | san-miguel-arcangel | panel | full | sw sh wi dr cn le bo |
+809 | santo-nino-de-atocha | panel | seated | ha bs st cu lc le va |
+810 | san-jeronimo | panel | seated | cr sk an cu ha | His lion lies under his foot; the trumpet of judgment sounds at his ear.
+811 | san-miguel-arcangel | panel | full | sw sc wi dr cn ry fl bo | The dragon has many heads.
+812 | san-rafael | panel | full | wi st fi cu ry co bo gd |
+813 | santo-nino-de-atocha | panel | seated | ha bs st cu fo |
+814 | san-lorenzo | panel | full | cu ar fo hg |
+815 | our-lady-of-mount-carmel | panel | full | ch cn sp fw ti cu |
+816 | san-acacio | panel | group | xx ha fg mu dm hg |
+817 | san-jose | panel | full | ch cn st ry cu fw bo |
+818 | san-ramon-nonato | panel | full | mo cu bo |
+819 | san-acacio | panel | group | xx cn ov fw | Bright, loose brushwork; soldiers on both sides.
+820 | san-miguel-arcangel | panel | full | sw sc wi dr pl |
+821 | our-lady-of-san-juan-de-los-lagos | panel | full | cn ry mn cd sb bo |
+822 | st-rita | panel | full | cr sk ro wa fo dt | 9 3/4 by 6 1/2 inches. The lines of the rosary and the ground are scratched through the paint.
+823 | our-lady-of-mount-carmel | panel | full | ch cn sp dt |
+824 | marian-devotion | panel | full | ch cn mn st fo | Our Lady of Patronage.
+825 | our-lady-of-sorrows | panel | half | pi ry |
+826 | altar-screens | altar | group | ar co | Eight Molleno panels set in a modern frame.
+827 | jesus-nazareno | bulto | half | ba | Seen in the Harwood Museum in Taos.
+828 | christ-crucified | bulto | full | xx le |
+829 | our-lady-of-guadalupe | exvoto | scene | le | Dated 1938: thanks for a recovered foot.
+830 | our-lady-of-san-juan-de-los-lagos | tin | scene | le cl ti cn | Dated 1887.
+831 | our-lady-of-san-juan-de-los-lagos | tin | scene | le cl ti cn |
+832 | our-lady-of-san-juan-de-los-lagos | tin | scene | le cl ti cn |
+833 | our-lady-of-san-juan-de-los-lagos | tin | scene | le cu cn |
+834 | santo-nino-de-atocha | panel | full | ha bs st cu bo fw |

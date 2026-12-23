@@ -59,7 +59,7 @@ function mediumText(a, form) {
   if (!/devotional painting|gold leaf on canvas|Retablo Ayacuchano|polychrome wood bulto$|Painted wooden retablo/.test(a.medium)) return a.medium;
   return {
     canvas: 'Oil painting', tin: 'Oil on metal', altar: 'Carved, painted or gilded altarpiece', exvoto: 'Modern votive drawing or painting',
-    box: 'Painted box with modeled figures', bulto: 'Carved and painted wood', panel: 'Water-based paint on gessoed wood', tinwork: 'Cut and stamped tin',
+    box: 'Painted box with modeled figures', bulto: 'Carved and painted wood', panel: 'Water-based paint on gessoed wood', print: 'Engraving', tinwork: 'Cut and stamped tin',
   }[form];
 }
 
@@ -81,7 +81,7 @@ export const WORKS = artworksData.map((a) => {
   const subject = subjectRow.get(s.subject) || { id: s.subject, primaryName: a.title, alternateNames: [], attributes: [] };
   const box = m.box || [0, 0, 1, 1];
   const isPlate = /NGA|National Gallery/i.test(`${a.sourceName} ${a.sourceUrl} ${a.citation}`) && a.region === 'New Mexico';
-  const flat = ['panel', 'tin', 'canvas', 'tinwork'].includes(s.form);
+  const flat = ['panel', 'tin', 'canvas', 'tinwork', 'print'].includes(s.form);
   return {
     id: a.id, n: num(a.id), subject, form: s.form, comp: s.comp, motifs: s.motifs, note: s.note, probable: s.probable,
     versionOf: s.versionOf || null, unreviewed: s.unreviewed, title: shortTitle(a.title), region: a.region, era: a.era,
