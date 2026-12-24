@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Share2 } from 'lucide-react';
 import { COLORS, COMPS, FORMS, MOTIFS, MOTIF_GROUPS, PIGMENTS, REGION_LABEL, byId, similar } from '../lib/data';
 import { go, href } from '../lib/router';
@@ -7,12 +7,13 @@ import Viewer from '../components/Viewer';
 import PatternPrint from '../components/PatternPrint';
 import { Chip, Grid, SaveButton, Thumb } from '../components/ui';
 
-const START = { mode: 'color', crop: true, grid: 0, mirror: false, steps: 4, detail: 5 };
+const START = { mode: 'color', crop: true, grid: 0, mirror: false, steps: 4, detail: 5, dark: 5 };
 
 export default function Piece({ id }) {
   const work = byId.get(`art-${String(id).padStart(3, '0')}`);
   const { notes, lastResults } = useStore();
   const [opts, setOpts] = useState(START), [copied, setCopied] = useState('');
+  const next5 = useMemo(() => (work ? similar(work, 5) : []), [work]);
   const i = work ? lastResults.indexOf(work.id) : -1;
   const at = (k) => (i >= 0 && lastResults[i + k] ? href(`piece/${byId.get(lastResults[i + k]).n}`) : null);
   const prev = at(-1), next = at(1);
@@ -95,7 +96,7 @@ export default function Piece({ id }) {
           </section>
         </div>
       </div>
-      <section className="mt-14 border-t border-sand pt-7"><h2 className="font-display text-3xl font-semibold mb-5">Look at these next</h2><Grid works={similar(work, 5)} /></section>
+      <section className="mt-14 border-t border-sand pt-7"><h2 className="font-display text-3xl font-semibold mb-5">Look at these next</h2><Grid works={next5} /></section>
     </>
   );
 }
