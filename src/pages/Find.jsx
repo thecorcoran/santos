@@ -52,7 +52,7 @@ export default function Find({ params }) {
     <>
       {fresh && (
         <div className="mb-5 max-w-3xl">
-          <p className="sm:hidden font-display text-[22px] font-bold leading-none mb-5">Santos &amp; Retablos</p>
+          <p className="lg:hidden font-display text-[22px] font-bold leading-none mb-5">Santos &amp; Retablos</p>
           <h1 className="font-display text-[2.6rem] sm:text-6xl font-semibold leading-[0.98] text-balance">Find a santo.<br />Study it. Make one.</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-umber">{SANTOS} santos you can search by what you can see in them: a skull, a red curtain, a jointed arm. Open any one to pull its colors, trace its outline, and print it at the size of your board.</p>
           <p className="mt-2 text-[15px]">A personal study collection. <a className="link" href={href('about')}>About this site</a></p>
