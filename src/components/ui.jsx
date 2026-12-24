@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bookmark, BookmarkCheck } from 'lucide-react';
-import { FORMS, MOTIFS } from '../lib/data';
+import { MOTIFS } from '../lib/data';
 import { href } from '../lib/router';
 import { toggleBench, useStore } from '../lib/store';
 
@@ -28,7 +28,7 @@ export function SaveButton({ id, full }) {
 export function Thumb({ work, className, eager }) {
   const [bad, setBad] = useState(false);
   return bad ? <div className={cx('grid place-items-center text-sm text-umber', className)}>Image unavailable</div>
-    : <img src={work.thumb} alt={`${work.subject.primaryName}, ${FORMS[work.form].label.toLowerCase()}`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} className={className} />;
+    : <img src={work.thumb} alt={`${work.subject.primaryName}, ${work.kindLine.toLowerCase()}`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} className={className} />;
 }
 
 export function WorkCard({ work, eager }) {
@@ -45,7 +45,7 @@ export function WorkCard({ work, eager }) {
           {work.probable && <span className="font-normal italic">Probably </span>}{work.subject.primaryName}
         </h3>
         <p className="text-[13px] text-umber mt-0.5">
-          {FORMS[work.form].label}{work.versions.length > 0 && `, ${work.versions.length + 1} versions`}
+          {work.kindLine}{work.versions.length > 0 && `, ${work.versions.length + 1} versions`}
         </p>
       </a>
       <div className="absolute top-1.5 right-1.5"><SaveButton id={work.id} /></div>

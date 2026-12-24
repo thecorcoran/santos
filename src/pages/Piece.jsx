@@ -40,7 +40,8 @@ export default function Piece({ id }) {
         <div className="space-y-6 min-w-0">
           <header>
             <h1 className="font-display text-[2.5rem] sm:text-5xl font-semibold leading-none text-balance">{work.probable && <span className="italic font-normal">Probably </span>}{work.subject.primaryName}</h1>
-            <p className="mt-2 text-[16px] text-umber">{FORMS[work.form].label}, {REGION_LABEL[work.region]}. {COMPS[work.comp]}.</p>
+            <p className="mt-2 text-[16px] text-umber">{work.kind}, {REGION_LABEL[work.region]}. {COMPS[work.comp]}.</p>
+            {work.isPlate && <p className="mt-2 text-[15px]">You are looking at a 1930s {/print/i.test(work.kindLine) ? 'print' : 'drawing'} of the santo, made for the Index of American Design. The colors are the illustrator’s.</p>}
             {work.note && <p className="mt-3 text-[15px] border-l-2 border-terracotta pl-3">{work.note}</p>}
             {work.unreviewed && <p className="mt-3 text-[15px] border-l-2 border-terracotta pl-3">Newly added and not yet reviewed. The subject may be wrong.</p>}
             <div className="mt-4 flex flex-wrap gap-2">
@@ -61,7 +62,6 @@ export default function Piece({ id }) {
               ))}
             </ul>
             {newMexican && <p className="mt-4 text-[14px] leading-relaxed text-umber"><strong className="text-ink font-medium">Period pigments to try:</strong> {[...new Set(work.palette.map((p) => p.family))].map((x) => `${COLORS[x].label.toLowerCase()}: ${PIGMENTS[x]}`).join('; ')}. A suggestion from the tradition, not a test of this piece. <a className="link" href={href('making')}>See the making guide.</a></p>}
-            {work.isPlate && <p className="mt-3 text-[14px] leading-relaxed text-umber">This is a 1930s watercolor of the object, so these are the illustrator’s colors.</p>}
           </section>}
 
           <PatternPrint work={work} opts={opts} />
@@ -87,7 +87,8 @@ export default function Piece({ id }) {
             <h2 className="h2">Record</h2>
             <dl className="mt-2 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 [&_dt]:text-umber">
               <dt>Catalog title</dt><dd>{work.title}</dd><dt>{work.isPlate ? 'Illustrator' : 'Maker'}</dt><dd>{work.maker}</dd>
-              <dt>Medium</dt><dd>{work.medium}</dd><dt>Date</dt><dd>{work.era}</dd><dt>License</dt><dd>{work.license}</dd><dt>Number</dt><dd>{work.id}</dd>
+              <dt>{work.isPlate ? 'Medium of the record' : 'Medium'}</dt><dd>{work.medium}</dd><dt>{work.isPlate ? 'Date of the record' : 'Date'}</dt><dd>{work.era}</dd>
+              <dt>Collection</dt><dd>{work.sourceName === 'Wikimedia Commons' ? 'Not recorded' : work.sourceName}</dd>{work.photo && <><dt>Photograph</dt><dd>{work.photo}</dd></>}<dt>Rights</dt><dd>{work.license}</dd><dt>Number</dt><dd>{work.id}</dd>
             </dl>
             <p className="mt-3 text-umber text-[13px]">{work.citation}</p>
             <a className="link inline-flex items-center min-h-11" href={href('resources', { piece: work.n })}>Where this picture came from</a>

@@ -64,7 +64,7 @@ export default function Bench({ shared }) {
             <div className="flex h-7 mt-2 rounded overflow-hidden">{w.palette.map((p) => <span key={p.hex} title={p.hex} style={{ background: p.hex, flexGrow: Math.max(6, p.pct) }} />)}</div>
             <div className="flex items-start justify-between gap-2 mt-2">
               <div><h2 className="font-display text-2xl font-semibold leading-tight">{w.subject.primaryName}</h2>
-                <p className="text-[14px] text-umber">{FORMS[w.form].label}, {COMPS[w.comp].toLowerCase()}. At 10" high, {inches(10 / w.ratio)} wide.</p></div>
+                <p className="text-[14px] text-umber">{w.kindLine}, {COMPS[w.comp].toLowerCase()}. At 10" high, {inches(10 / w.ratio)} wide.</p></div>
               {!shared ? <div className="no-print flex gap-1 shrink-0">
                 {i > 0 && <button type="button" className="round" aria-label="Move earlier" onClick={() => shift(i, -1)}><ArrowLeft className="w-4 h-4" /></button>}
                 {i < works.length - 1 && <button type="button" className="round" aria-label="Move later" onClick={() => shift(i, 1)}><ArrowRight className="w-4 h-4" /></button>}

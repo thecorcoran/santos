@@ -4,7 +4,7 @@ import { href } from '../lib/router';
 import { Thumb, Title } from '../components/ui';
 
 const GUIDES = [
-  { id: 'panel', title: 'Painted panel', sub: 'New Mexican retablo', works: [2, 38, 186, 131], browse: { form: 'panel' }, steps: [
+  { id: 'panel', title: 'Painted panel', sub: 'New Mexican retablo', works: [811, 825, 131, 834], browse: { form: 'panel' }, steps: [
     ['Board', 'Pine, usually ponderosa. Originals were hand-adzed, so a faintly uneven face is right. A half-round lunette on top and a loop of cord through a hole are both period.', ['lyon', 'moifa']],
     ['Knots', 'Glue a patch of cloth over any large knot before the ground goes on. Santeros did the same.', ['lyon']],
     ['Ground', 'Yeso: baked gypsum in animal-hide glue, or in wheat paste. Brush on thin coats and smooth the last one. It should read as warm white.', ['lyon', 'tesoros']],
@@ -12,7 +12,7 @@ const GUIDES = [
     ['Color', 'Water-based paint, thin enough that the gesso glows through. Documented colors: iron oxides for yellow and orange, indigo for blue, cochineal for red and magenta, walnut and micaceous clay for brown, soot for black.', ['market', 'lyon']],
     ['Varnish', 'Piñon sap thinned with grain alcohol. It ambers with age, which is why old grounds look honey-colored. Keep alcohol varnish well away from flame.', ['lyon', 'goler']],
   ] },
-  { id: 'bulto', title: 'Bulto', sub: 'Figure in the round', works: [125, 228, 122, 127], browse: { form: 'bulto' }, steps: [
+  { id: 'bulto', title: 'Bulto', sub: 'Figure in the round', works: [122, 118, 698, 828], browse: { form: 'bulto' }, steps: [
     ['Wood', 'Cottonwood root first: light, easy to carve, and slow to split. Aspen and pine were also used, and are easier to find.', ['trees', 'tesoros']],
     ['Parts', 'Some are one block. Others are carved in sections and pegged, or joined with strips of cloth or leather. Arms and attributes are the usual separate pieces.', ['tepapa', 'hyper']],
     ['Skirts', 'For a wide skirt, study the hollow-frame figures: a light frame, covered in cloth, then stiffened with many coats of gesso.', ['pasa']],
