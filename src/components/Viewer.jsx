@@ -1,25 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
-import { render } from '../lib/study';
+import { prepare } from '../lib/study';
 import { Chip } from './ui';
 
 export default function Viewer({ work, opts, setOpts }) {
   const host = useRef(null), stage = useRef(null), pts = useRef(new Map());
   const [size, setSize] = useState(null), [err, setErr] = useState('');
   const [v, setV] = useState({ z: 1, x: 0, y: 0 });
-  const { mode, crop, grid, mirror, steps, detail } = opts;
+  const [ready, setReady] = useState(null), [busy, setBusy] = useState(false);
+  const { mode, crop, grid, mirror, steps, detail, dark } = opts;
   useEffect(() => setV({ z: 1, x: 0, y: 0 }), [work.id, crop]);
+  // Measuring the picture is slow, so it happens only when the picture itself changes.
   useEffect(() => {
     let live = true;
-    setErr('');
-    render(work, { mode, crop, mirror, steps, detail }).then((c) => {
-      if (!live || !host.current) return;
+    setErr(''); setBusy(mode !== 'color');
+    const start = setTimeout(() => {
+      prepare(work, { mode, crop, mirror }).then((p) => { if (live) { setReady(p); setBusy(false); } })
+        .catch(() => { if (live) { setErr('This image did not load.'); setBusy(false); } });
+    }, mode === 'color' ? 0 : 40); // lets the button light up first
+    return () => { live = false; clearTimeout(start); };
+  }, [work, mode, crop, mirror]);
+  // Moving a slider only repaints, once per screen refresh.
+  useEffect(() => {
+    if (!ready) return undefined;
+    const frame = requestAnimationFrame(() => {
+      const c = ready.canvas;
+      ready.paint({ steps, detail, dark });
+      if (!host.current || host.current.firstChild === c) return;
       c.className = 'block w-full h-full'; c.setAttribute('role', 'img');
       c.setAttribute('aria-label', `${work.subject.primaryName}, ${mode === 'lines' ? 'outline' : mode === 'values' ? 'light and dark steps' : 'in color'}`);
       host.current.replaceChildren(c); setSize([c.width, c.height]);
-    }).catch(() => live && setErr('This image did not load.'));
-    return () => { live = false; };
-  }, [work, mode, crop, mirror, steps, detail]);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [ready, steps, detail, dark]);
 
   const zoom = (z, cx = 0, cy = 0) => setV((o) => {
     const n = Math.min(8, Math.max(1, z)); if (n === 1) return { z: 1, x: 0, y: 0 };
@@ -45,7 +58,7 @@ export default function Viewer({ work, opts, setOpts }) {
   const set = (p) => setOpts({ ...opts, ...p });
   return (
     <div>
-      <div ref={stage} className="relative bg-linen border border-sand rounded-xl overflow-hidden grid place-items-center h-[min(68vh,640px)] select-none"
+      <div ref={stage} className="relative bg-linen border border-sand rounded-xl overflow-hidden grid place-items-center h-[min(52vh,640px)] sm:h-[min(68vh,640px)] select-none"
         style={{ touchAction: v.z > 1 ? 'none' : 'pan-y', cursor: v.z > 1 ? 'grab' : 'zoom-in' }}
         onPointerDown={(e) => { if (e.target.closest('button')) return; pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (v.z > 1 || pts.current.size > 1) stage.current.setPointerCapture(e.pointerId); }}
         onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up}
@@ -64,6 +77,7 @@ export default function Viewer({ work, opts, setOpts }) {
             </div>
           </div>
         )}
+        {busy && <p role="status" className="absolute top-2.5 left-2.5 px-3 py-1.5 rounded-full bg-white/90 border border-sand text-[13px]">{mode === 'lines' ? 'Finding the lines' : 'Finding the tones'}</p>}
         <div className="absolute bottom-2.5 right-2.5 flex gap-1.5">
           {v.z > 1 && <button type="button" className="round" aria-label="Reset zoom" onClick={() => zoom(1)}><RotateCcw className="w-4 h-4" /></button>}
           <button type="button" className="round" aria-label="Zoom out" onClick={() => zoom(v.z / 1.5)}><Minus className="w-5 h-5" /></button>
@@ -80,7 +94,8 @@ export default function Viewer({ work, opts, setOpts }) {
       </div>
       {(mode !== 'color' || grid > 0) && (
         <div className="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[14px]">
-          {mode === 'lines' && <Range label="Line detail" min={1} max={10} value={detail} onChange={(d) => set({ detail: d })} />}
+          {mode === 'lines' && <Range label="Line darkness" min={1} max={10} step={0.5} value={dark} onChange={(d) => set({ dark: d })} />}
+          {mode === 'lines' && <Range label="Line detail" min={1} max={10} step={0.5} value={detail} onChange={(d) => set({ detail: d })} />}
           {mode === 'values' && <Range label="Steps of tone" min={2} max={7} value={steps} onChange={(s) => set({ steps: s })} />}
           {grid > 0 && <Range label="Squares across" min={2} max={16} value={grid} onChange={(g) => set({ grid: g })} />}
         </div>
@@ -89,5 +104,5 @@ export default function Viewer({ work, opts, setOpts }) {
   );
 }
 function Range({ label, value, onChange, ...p }) {
-  return <label className="flex items-center gap-3 min-h-11"><span className="w-28 shrink-0">{label}</span><input type="range" className="flex-1 accent-[#a34828]" value={value} onChange={(e) => onChange(+e.target.value)} {...p} /><output className="w-6 text-right tabular-nums">{value}</output></label>;
+  return <label className="flex items-center gap-3 min-h-11"><span className="w-28 shrink-0">{label}</span><input type="range" className="flex-1 min-w-0 h-11 accent-[#a34828]" value={value} onChange={(e) => onChange(+e.target.value)} {...p} /><output className="w-7 text-right tabular-nums">{value}</output></label>;
 }
