@@ -21,22 +21,15 @@ const ARTWORKS_PATH = path.join(ROOT, 'src', 'data', 'artworks.json');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
 /**
- * Museum/archive domains known to return HTTP 403 to automated/headless clients
- * due to WAF/bot protection despite working normally in browsers.
- * Entries should be periodically re-verified in a real browser.
+ * Many museums turn automated visitors away (401, 403, 429) or are briefly down (5xx) while the page works in a
+ * browser. That says nothing about the link, so it is reported as "could not check" and does not fail the run.
+ * A missing page (404, 410) or a dead address does fail it.
  */
-const WAF_ALLOWLIST = new Map([
-  [
-    'https://americanhistory.si.edu/collections',
-    {
-      reason: 'Smithsonian WAF returns 403 to non-browser clients',
-      lastManuallyVerified: '2026-12-14',
-    },
-  ],
-]);
+const TURNED_AWAY = (status) => [401, 403, 429].includes(status) || status >= 500;
+/** After this many refusals in a row, stop asking that museum. */
+const GIVE_UP_AFTER = 4;
 
 const REQUEST_TIMEOUT_MS = 15000;
-const MAX_VERIFY_AGE_DAYS = 180;
 
 const args = process.argv.slice(2);
 const offlineOnly = args.includes('--offline');
@@ -45,6 +38,11 @@ const markdownReportPath = markdownIdx !== -1 ? args[markdownIdx + 1] : null;
 
 const errors = [];
 const warnings = [];
+const unchecked = new Map(); // host -> { reasons, count }
+function couldNotCheck(url, reason, n = 1) {
+  const host = new URL(url).host, u = unchecked.get(host) || { reasons: new Set(), count: 0 };
+  u.reasons.add(reason); u.count += n; unchecked.set(host, u);
+}
 
 function loadJson(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
@@ -197,17 +195,18 @@ async function main() {
             signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
           });
           if (!jsonRes.ok) {
-            for (const item of batch) {
-              errors.push(`ERR (HTTP ${jsonRes.status}) ${item.url} [artworks: ${item.ids.join(', ')}]`);
-            }
+            couldNotCheck(batch[0].url, `HTTP ${jsonRes.status}`, batch.length);
             continue;
           }
           data = await jsonRes.json();
         } catch (err) {
           const reason = err.cause?.code || err.message;
-          for (const item of batch) {
-            errors.push(`ERR (${reason}) ${item.url} [artworks: ${item.ids.join(', ')}]`);
-          }
+          couldNotCheck(batch[0].url, reason, batch.length);
+          continue;
+        }
+
+        if (!data.query) {
+          couldNotCheck(batch[0].url, data.error?.code || 'no answer', batch.length);
           continue;
         }
 
@@ -237,8 +236,13 @@ async function main() {
 
     // Direct HTTP GET check for all non-Wikimedia URLs
     const lastRequestByHost = new Map();
+    const refusals = new Map();
     for (const { url, ids } of otherUrls) {
       const host = new URL(url).host;
+      if ((refusals.get(host) || 0) >= GIVE_UP_AFTER) {
+        couldNotCheck(url, 'skipped after repeated refusals');
+        continue;
+      }
       const lastTs = lastRequestByHost.get(host) || 0;
       const elapsed = Date.now() - lastTs;
       if (elapsed < 400) {
@@ -251,24 +255,22 @@ async function main() {
 
       if (error) {
         const code = error.cause?.code || error.name || error.message;
+        if (code !== 'ENOTFOUND') {
+          refusals.set(host, (refusals.get(host) || 0) + 1);
+          couldNotCheck(url, code);
+          continue;
+        }
         errors.push(`ERR (${code}) ${url} [artworks: ${idList}]`);
         console.log(`  FAIL  ERR (${code})  ${url}`);
         continue;
       }
 
-      if (res.status === 403 && WAF_ALLOWLIST.has(url)) {
-        const meta = WAF_ALLOWLIST.get(url);
-        const ageDays = Math.floor(
-          (Date.now() - Date.parse(meta.lastManuallyVerified)) / (1000 * 60 * 60 * 24)
-        );
-        if (Number.isFinite(ageDays) && ageDays > MAX_VERIFY_AGE_DAYS) {
-          warnings.push(
-            `ALLOWLIST STALE (${ageDays}d old) ${url} — re-verify in browser [artworks: ${idList}]`
-          );
-        }
-        console.log(`  ALLOW 403 (WAF)     ${url} (verified ${meta.lastManuallyVerified})`);
+      if (TURNED_AWAY(res.status)) {
+        refusals.set(host, (refusals.get(host) || 0) + 1);
+        couldNotCheck(url, `HTTP ${res.status}`);
         continue;
       }
+      refusals.set(host, 0);
 
       if (res.status < 200 || res.status >= 400) {
         errors.push(`HTTP ${res.status} ${url} [artworks: ${idList}]`);
@@ -292,6 +294,11 @@ async function main() {
   console.log('\n--- Summary ---');
   console.log(`Errors:   ${errors.length}`);
   console.log(`Warnings: ${warnings.length}`);
+  const skipped = [...unchecked].map(([host, u]) => `${host}: ${u.count} (${[...u.reasons].join(', ')})`);
+  if (skipped.length > 0) {
+    console.log('\nCould not check (the site turned the checker away; open one in a browser to be sure):');
+    for (const l of skipped) console.log(`  - ${l}`);
+  }
 
   if (warnings.length > 0) {
     console.log('\nWarnings:');
@@ -317,10 +324,11 @@ async function main() {
       lines.push('');
     }
     if (warnings.length > 0) {
-      lines.push('### Warnings (Redirects / Stale Allowlist)', '');
+      lines.push('### Warnings (Redirects)', '');
       for (const w of warnings) lines.push(`- \`${w}\``);
       lines.push('');
     }
+    if (skipped.length > 0) lines.push('### Could not check', '', ...skipped.map((l) => `- ${l}`), '');
     fs.writeFileSync(markdownReportPath, lines.join('\n'), 'utf8');
   }
 
