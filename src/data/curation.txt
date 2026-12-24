@@ -198,7 +198,7 @@
 312 | san-juan-de-dios | canvas | scene | cb he |
 339 | marian-devotion | canvas | full | cn ry go fo |
 426=552 | san-juan-bautista | canvas | group | do wi |
-107 | ayacucho-folk | box | ornament | xx le he |
+107 | christ-crucified | bulto | ornament | xx le he |
 113 | ayacucho-folk | box | group | |
 114 | ayacucho-folk | box | group | |
 115 | ayacucho-folk | box | group | |
@@ -295,18 +295,10 @@
 136 | san-aniceto | tin | full | mt bk cu ti le |
 137 | san-cayetano | tin | kneel | xx cl le | Catalogued as St. Callistus, but the panel is lettered "San Calletano": St. Cajetan.
 103 | ayacucho-folk | box | group | bo fw pd |
-105 | ayacucho-folk | box | group | bo fw pd |
-106 | ayacucho-folk | box | group | bo fw pd |
-108 | ayacucho-folk | box | scene | |
 112 | ayacucho-folk | box | group | bo fw pd |
 259 | ayacucho-folk | box | scene | an |
 260 | san-marcos | box | group | le pd an bk | A cajón San Marcos, blessed to guard the herds. The doors name him patron of the livestock; saints above, herders below.
-262 | ayacucho-folk | box | scene | an |
-263 | ayacucho-folk | box | scene | |
-264 | ayacucho-folk | box | group | bo fw pd |
-267=268 | ayacucho-folk | box | scene | ls |
 270 | ayacucho-folk | box | group | bo fw pd |
-272 | ayacucho-folk | box | group | bo fw pd |
 295 | san-antonio-abad | altar | group | co go ni |
 296 | altar-screens | altar | group | co go ni |
 297 | altar-screens | altar | group | co go ni |
