@@ -23,18 +23,23 @@ const FREE = [
   { name: 'The Metropolitan Museum of Art', what: 'Quito, Guatemalan and Mexican figures and paintings', href: 'https://www.metmuseum.org/art/collection/search?q=retablo&showOnly=openAccess',
     text: 'Strong on finely finished eighteenth-century figures: two Virgins of Quito, nativity sets and a Guatemalan Calvary.',
     start: [['Virgin of Quito, 25 in. high', 'https://www.metmuseum.org/art/collection/search/204325'], ['The Trinity on tin, 14 × 10 in', 'https://www.metmuseum.org/art/collection/search/232212']] },
+  { name: 'Los Angeles County Museum of Art', what: 'Colonial Mexican paintings and Guatemalan carving', href: 'https://collections.lacma.org/',
+    text: 'Search for a saint and turn on the public domain filter. Those images are large and free to use without restriction.',
+    start: [['Saint Michael, Guatemalan carving in gilded wood', 'https://collections.lacma.org/object/271295'], ['Virgin of the Rosary, 11½ in. high', 'https://collections.lacma.org/object/138679']] },
   { name: 'Index of American Design, National Gallery of Art', what: '1930s watercolors of New Mexican santos', href: 'https://www.nga.gov/artworks/index-american-design',
     text: 'The source of most plates here. Its records often give the size of the original object, and those sizes are shown on the pieces in this site.' },
 ];
 const STUDY = [
+  { name: 'Philadelphia Museum of Art', what: 'Small Mexican saints on copper and tin', href: 'https://www.philamuseum.org/collection',
+    text: 'Most came with Robert Lamborn’s collection in 1903. The museum offers its photographs for study, teaching and personal use, so ask it first before selling anything that uses them.' },
   { name: 'New Mexico State University Art Museum', what: 'Over 2,200 Mexican retablos', href: NMSU,
     text: 'The largest collection of its kind in the United States: 41 pages of photographs with titles, and sizes on many. It has its own search box. The page explains how to ask the curator for high-resolution images.' },
   { name: 'Museum of International Folk Art, Santa Fe', what: '423 results for “retablo”', href: `${MOIFA}/search/retablo/objects/images`,
     text: 'The best place for panels by Fresquís, Molleno and the Aragóns. Many records give the board size, wood and pigments, with notes on how the piece was built.' },
   { name: 'Harwood Museum of Art, Taos', what: 'Santos from about 1800 to today', href: 'https://harwood.emuseum.com/collections/3350/hispanic-traditions',
     text: 'Many came from Mabel Dodge Luhan and date from 1800 to 1850. Good for seeing the tradition carried into the present.' },
-  { name: 'Princeton University Art Museum', what: 'Mexican ex-votos on metal', href: 'https://artmuseum.princeton.edu/art/collections/objects/134642',
-    text: 'The Durand and Arias gift: twentieth-century thank-you paintings, with the inscriptions written out and translated.' },
+  { name: 'Princeton University Art Museum', what: 'Mexican ex-votos on metal', href: 'https://artmuseum.princeton.edu/art/exhibitions/3478',
+    text: 'The Durand and Arias gift: about 57 thank-you paintings by Mexican migrants, with the inscriptions written out and translated. The four oldest are also here.' },
   { name: 'Peyton Wright Gallery, Santa Fe', what: 'Archive of historic New Mexican pieces', href: 'https://peytonwright.com/historic/collections/historic-new-mexican/',
     text: 'A dealer’s archive with many named santeros side by side, useful for comparing hands. Attributions are the dealer’s.' },
   { name: 'PESSCA', what: 'Thousands of engravings matched to the paintings copied from them', href: 'https://artecolonial.pucp.edu.pe/',
@@ -50,7 +55,7 @@ const Place = ({ p }) => (
 );
 
 /** Every picture's origin, gathered by the museum or library that holds the piece. */
-const HOUSES = [['Index of American Design', /^National Gallery/], ['Metropolitan Museum', /Metropolitan/], ['Smithsonian', /Smithsonian|National Museum of American History/], ['Denver Art Museum', /Denver/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Walters Art Museum', /Walters/]];
+const HOUSES = [['Index of American Design', /^National Gallery/], ['Metropolitan Museum', /Metropolitan/], ['Smithsonian', /Smithsonian|National Museum of American History/], ['Denver Art Museum', /Denver/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Philadelphia Museum of Art', /Philadelphia/], ['Princeton University Art Museum', /Princeton/], ['Walters Art Museum', /Walters/]];
 const house = (w) => HOUSES.find(([, re]) => re.test(w.sourceName))?.[0] || 'Other collections and photographers';
 const credits = Object.entries(WORKS.reduce((o, w) => { (o[house(w)] ||= []).push(w); return o; }, {})).sort(([a, x], [b, y]) => (a.startsWith('Other') ? 1 : 0) - (b.startsWith('Other') ? 1 : 0) || y.length - x.length);
 const Out = ({ to, children }) => <a className="link" href={to} target="_blank" rel="noopener noreferrer">{children}</a>;
@@ -73,7 +78,7 @@ export default function Resources({ piece }) {
       <H2>Collections free to download and copy</H2>
       <ul className="max-w-3xl mb-8">{FREE.map((p) => <Place key={p.name} p={p} />)}</ul>
       <H2>Collections to study on their own sites</H2>
-      <p className="-mt-2 mb-3 max-w-2xl text-[16px] text-umber">These images can’t be copied into this site without permission, but you can work from them.</p>
+      <p className="-mt-2 mb-3 max-w-2xl text-[16px] text-umber">Most of these images can’t be copied into this site without permission, but you can work from them.</p>
       <ul className="max-w-3xl mb-8">{STUDY.map((p) => <Place key={p.name} p={p} />)}</ul>
       <H2>Search the Santa Fe folk art museum by saint</H2>
       <div className="mb-12 flex flex-wrap gap-2">{list.map((s) => <a key={s.id} className="chip" href={moifaSearch(s)} target="_blank" rel="noopener noreferrer">{s.primaryName}</a>)}</div>
