@@ -78,8 +78,8 @@ export default function Piece({ id }) {
           </section>
 
           {work.versions.length > 0 && <section className="panel">
-            <h2 className="h2">Other versions of this one</h2>
-            <p className="text-[14px] text-umber mt-1">The same object or painting, recorded again. Compare how the colors shift.</p>
+            <h2 className="h2">Other views and versions</h2>
+            <p className="text-[14px] text-umber mt-1">The same piece, photographed or drawn again.</p>
             <div className="mt-3 flex gap-3 overflow-x-auto">{work.versions.map((v) => <a key={v.id} href={href(`piece/${v.n}`)} aria-label={`Version no. ${v.n}`}><Thumb work={v} eager className="h-36 w-auto max-w-none rounded border border-sand hover:border-terracotta" /></a>)}</div>
           </section>}
 

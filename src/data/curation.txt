@@ -300,7 +300,7 @@
 108 | ayacucho-folk | box | scene | |
 112 | ayacucho-folk | box | group | bo fw pd |
 259 | ayacucho-folk | box | scene | an |
-260 | ayacucho-folk | box | group | le pd an |
+260 | san-marcos | box | group | le pd an bk | A cajón San Marcos, blessed to guard the herds. The doors name him patron of the livestock; saints above, herders below.
 262 | ayacucho-folk | box | scene | an |
 263 | ayacucho-folk | box | scene | |
 264 | ayacucho-folk | box | group | bo fw pd |
@@ -739,3 +739,9 @@
 952 | our-lady-of-guadalupe | canvas | full | ma cn mn ss cb wi fw ov le | The apparitions in the corners.
 953 | our-lady-of-the-rosary | canvas | group | ch cn ro fw gl cu go ba li | With two kneeling nuns. The museum's photograph is black and white.
 954 | marian-devotion | canvas | full | ch cn cu fw cb go | Our Lady of Pomata, a dressed statue hung with pearls. The museum's photograph is black and white.
+955=956,957,958,959 | nativity | box | group | bo fw ch an pd ha | The Nativity above, a hat shop below: heaven on the upper level, daily life on the lower. Other views show the closed doors and side.
+960=961,962 | christ-crucified | bulto | ornament | xx hf th fw fo le ba he mo | Made by the same shops as the boxes, with the same painted flowers. Kept in the house for protection. It carries the face of Christ, with the ladder, spears and other tools of the Passion.
+963 | ayacucho-folk | box | group | bo fw fo pd ls | The doors are the thing to study here: one flower repeated, mirrored and boxed in red. The middle level is the Holy Week procession.
+964 | immaculate-conception | bulto | full | re go ss do mn cb dr to le fw | A flat relief no bigger than a retablo, carved in Huamanga stone from Ayacucho. Her titles, such as sun, moon, tower and well, stand down both sides.
+965 | devotional-saints | canvas | full | cn go fg ls | Peruvian. St. Ursula with her banner; the gold pattern lies flat over the folds.
+966 | nativity | canvas | group | ch an go cl wi le li | Peruvian. The arrangement the boxes still use for the Nativity.

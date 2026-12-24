@@ -45,7 +45,7 @@ export function WorkCard({ work, eager }) {
           {work.probable && <span className="font-normal italic">Probably </span>}{work.subject.primaryName}
         </h3>
         <p className="text-[13px] text-umber mt-0.5">
-          {work.kindLine}{work.versions.length > 0 && `, ${work.versions.length + 1} versions`}
+          {work.kindLine}{work.versions.length > 0 && `, ${work.versions.length + 1} pictures`}
         </p>
       </a>
       <div className="absolute top-1.5 right-1.5"><SaveButton id={work.id} /></div>
