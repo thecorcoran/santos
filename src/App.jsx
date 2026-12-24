@@ -11,7 +11,7 @@ import Resources from './pages/Resources';
 import Bench from './pages/Bench';
 import About from './pages/About';
 
-const NAV = [['', 'Find'], ['saints', 'Saints'], ['details', 'Details'], ['making', 'Making'], ['bench', 'Workbench'], ['resources', 'Resources']];
+const NAV = [['', 'Find'], ['saints', 'Saints'], ['details', 'Details'], ['making', 'Making'], ['bench', 'Workbench'], ['resources', 'Resources'], ['about', 'About']];
 
 export default function App() {
   const { parts, params } = useRoute();
@@ -19,17 +19,17 @@ export default function App() {
   const [page = '', arg] = parts;
   const tab = page === 'saint' ? 'saints' : page === 'piece' ? '' : page === 'more' ? 'resources' : page;
   useEffect(() => {
-    const name = page === 'piece' ? byId.get(`art-${String(arg).padStart(3, '0')}`)?.subject.primaryName : page === 'saint' ? subjectById.get(arg)?.primaryName : page === 'about' ? 'About' : NAV.find((n) => n[0] === page && page)?.[1];
+    const name = page === 'piece' ? byId.get(`art-${String(arg).padStart(3, '0')}`)?.subject.primaryName : page === 'saint' ? subjectById.get(arg)?.primaryName : NAV.find((n) => n[0] === page && page)?.[1];
     document.title = `${name ? `${name} · ` : ''}Santos & Retablos`;
   }, [page, arg]);
   return (
     <div className="min-h-screen flex flex-col">
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main').focus(); }} className="sr-only focus:not-sr-only">Skip to content</a>
       <header className="no-print sticky top-0 z-30 bg-parchment border-b border-sand">
-        <div className="max-w-[88rem] mx-auto px-4 sm:px-8 sm:flex items-center justify-between">
-          <a href={href('')} className="hidden sm:block font-display text-[26px] font-bold leading-none py-4">Santos &amp; Retablos</a>
-          <nav aria-label="Main" className="flex justify-between sm:justify-end sm:gap-7 -mx-1.5">
-            {NAV.map(([p, label]) => <a key={p} href={href(p)} aria-current={tab === p ? 'page' : undefined} className={`px-0.5 sm:px-1 py-4 text-[13.5px] sm:text-[15px] font-medium border-b-[3px] -mb-px ${tab === p ? 'border-terracotta text-terracotta' : 'border-transparent hover:text-terracotta'}`}>{label}{p === 'bench' && bench.length > 0 && <span className="ml-1 tabular-nums">({bench.length})</span>}</a>)}
+        <div className="max-w-[88rem] mx-auto px-4 sm:px-8 lg:flex items-center justify-between">
+          <a href={href('')} className="hidden lg:block font-display text-[26px] font-bold leading-none py-4">Santos &amp; Retablos</a>
+          <nav aria-label="Main" className="flex justify-between lg:justify-end lg:gap-7 -mx-1.5">
+            {NAV.map(([p, label]) => <a key={p} href={href(p)} aria-current={tab === p ? 'page' : undefined} className={`px-0.5 sm:px-1 py-4 text-[12px] min-[350px]:text-[12.5px] min-[380px]:text-[13.5px] sm:text-[15px] font-medium border-b-[3px] -mb-px ${tab === p ? 'border-terracotta text-terracotta' : 'border-transparent hover:text-terracotta'}`}>{p === 'bench' ? <><span className="sm:hidden">Bench</span><span className="hidden sm:inline">{label}</span></> : label}{p === 'bench' && bench.length > 0 && <span className="ml-1 tabular-nums">({bench.length})</span>}</a>)}
           </nav>
         </div>
       </header>
