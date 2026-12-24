@@ -630,3 +630,112 @@
 843 | our-lady-of-mount-carmel | canvas | group | ch cl cb | A scroll made to be carried and unrolled.
 844 | mexican-exvoto | tin | scene | ti cl cd |
 845 | santa-eduviges | tin | full | cn le |
+846 | immaculate-conception | panel | full | ss mn ba bo wa dt | Plain drawing over a light ground: black outline, then red and black for the shawl alone.
+847 | our-lady-of-guadalupe | tin | full | ma cn mn ss cb wi |
+848 | mexican-exvoto | tin | scene | le cl ls | Jesus Nazareno, called on when a man fell into a well.
+849 | mexican-exvoto | tin | scene | le xx ch cn fw | On panel, not tin. The Lord of the Hospital and Our Lady of Health.
+850 | mexican-exvoto | tin | scene | le ti fr | The saint hangs on the bedroom wall as a framed picture.
+851 | mexican-exvoto | tin | scene | le cl ch cn cd ho ls | Thanks for release from prison.
+852 | ?san-jose | canvas | full | ch cl cb ry ls | Silk and metal thread pressed into wax, with painted faces.
+853 | ?jesus-nazareno | canvas | kneel | ry ar bo fo ov | Silk and metal thread pressed into wax, with painted skin.
+854 | ?san-rafael | canvas | full | wi st fi ry cb cl bo fw | Silk and metal thread pressed into wax, with painted skin.
+855 | ?immaculate-conception | bulto | full | mn cb go ba cn | A flat cut-out: an engraving glued to wood, sawn to shape and painted over. The museum calls her the Virgin of Los Dolores.
+856 | marian-devotion | canvas | half | do fw li ry |
+857 | devotional-saints | canvas | half | ha le | St. Augustine before his conversion.
+858 | san-rafael | tin | full | wi fi |
+859 | devotional-saints | tin | full | an cb ls ry fw | Christ as the Good Shepherd, with a lamb across his shoulders.
+860 | marian-devotion | canvas | face | ry |
+861 | marian-devotion | tin | half | ch ry |
+862 | santa-barbara | tin | half | mo pa |
+863 | san-antonio | tin | half | ch li ov |
+864 | our-lady-of-guadalupe | print | full | ma cn mn ss cb wi fr | About 3 inches high, painted over an engraving.
+865 | immaculate-conception | tin | group | cl cb cn ss ov | A nun's badge: the Virgin crowned by the Trinity.
+866 | santa-gertrudis | tin | half | he cz ov |
+867 | devotional-saints | canvas | half | bk ov | St. Peter with book and keys.
+868 | ?santo-nino | tin | seated | an he ov fw ha | About 2 inches high.
+869 | devotional-saints | tin | half | cr ov | St. Peter Nolasco. About 2 inches high.
+870 | ?marian-devotion | tin | half | ha ov go he | The Divine Shepherdess, in a wide hat. About 2 inches high.
+871 | devotional-saints | canvas | half | bk ov | St. Thomas with spear and book.
+872 | san-juan-de-dios | tin | full | th cl le | Holds the pomegranate topped with a cross.
+873 | san-cristobal | tin | full | ch st ls |
+874 | san-juan-nepomuceno | tin | half | cr cb |
+875 | our-lady-of-sorrows | tin | half | pi ry |
+876 | santa-teresa | tin | group | wi cl | An angel pierces her heart with an arrow.
+877 | san-jose | canvas | half | ch li |
+878 | marian-devotion | tin | seated | ch cn bk he ls | Our Lady of Valvanera, seated in the trunk of an oak.
+879 | marian-devotion | canvas | group | ch cn cb go ov | A nun's badge on vellum.
+880 | santa-rosa-de-lima | tin | half | fw ry |
+881 | sacred-heart | canvas | ornament | he fl xx cb ov | The crucified Christ on a burning heart.
+882 | san-francisco-javier | tin | lying | cb ls cr | He dies under a brushwood shelter by the sea.
+883 | san-ignacio | tin | half | ha bk le cb |
+884 | immaculate-conception | tin | group | cl cb li ov | Mary, Anne and Anne's mother each carry a child in an oval.
+885 | devotional-saints | canvas | scene | an ls le | St. Limbania at her cave.
+886 | angels | canvas | full | wi fw cl |
+887 | angels | canvas | group | wi cl ls | A guardian angel leads a child.
+888 | san-jose | canvas | scene | wi | The angel comes to Joseph.
+889 | our-lady-of-monserrate | canvas | group | ch cn wi cl an ls | Angels play above; shepherds kneel below.
+890 | san-juan-evangelista | canvas | half | bk ov |
+891 | san-rafael | canvas | full | wi st cl |
+892 | devotional-saints | canvas | scene | cl | The Last Supper, with the Father and the Spirit shown as men.
+893 | san-jose | canvas | half | ch li le |
+894 | san-miguel-arcangel | canvas | full | wi cb cl cr |
+895 | angels | canvas | full | wi li cl | Gabriel.
+896 | nativity | canvas | scene | ch bs |
+897 | angels | canvas | group | wi cn li le | The archangels, from a set of the nine choirs.
+898 | immaculate-conception | canvas | full | cb cl li |
+899 | angels | canvas | group | wi cn sw le | The Dominations, from a set of the nine choirs.
+900 | three-kings | canvas | scene | ch |
+901 | devotional-saints | canvas | half | mt cz go | A bishop whose name is lost.
+902 | holy-family | canvas | scene | ch ls wi | Rest on the flight into Egypt.
+903 | nativity | canvas | group | ch wi |
+904 | marian-devotion | canvas | group | ch cn wi | With Sts. Michael and Raphael and a kneeling friar.
+905 | jesus-nazareno | canvas | face | th ov |
+906 | san-juan-de-dios | canvas | half | ry | Holds the split pomegranate topped with a cross.
+907 | san-antonio | canvas | kneel | ch cb ls fw bk |
+908 | angels | canvas | full | wi cl |
+909 | san-miguel-arcangel | bulto | full | wi cr sh go | Guatemalan carving with a silver-gilt helmet, wings and shield, gold-patterned robe, and the devil underfoot.
+910 | our-lady-of-the-rosary | bulto | full | ch go ba | Guatemalan carving. The robe's pattern is scratched through paint to the gold beneath.
+911 | our-lady-of-mount-carmel | bulto | full | ch cb ba | Carved in Huamanga alabaster, with traces of paint and gold.
+912 | christ-crucified | tinwork | ornament | xx ba | Silver-gilt altar cross, cast and chased.
+913 | angels | tinwork | ornament | wi re fo | A silver altar plate hammered from the back, the same method as stamped tin.
+914 | nativity | tin | group | ch cb cl do ov | A friar's badge.
+915 | devotional-saints | canvas | scene | cr cl | Blessed Salvador of Horta healing the sick.
+916 | our-lady-of-guadalupe | canvas | full | ma cn mn ss cb wi fw ov | The four apparitions in the corners.
+917 | angels | canvas | full | wi | Carries a cypress, one of the titles of Mary.
+918 | our-lady-of-guadalupe | canvas | full | ma cn mn ss cb wi fw ov | The apparitions in the corners.
+919 | marian-devotion | canvas | group | ch wi | With Sts. Francis of Paola, John of God and Roch.
+920 | san-juan-nepomuceno | tin | half | cr sk cb ov |
+921 | marian-devotion | canvas | group | wi do cl ch cz ov fr | A nun's badge with the Annunciation.
+922 | immaculate-conception | tin | group | cl cn fw bo ov | A nun's badge.
+923 | virgin-of-the-apocalypse | tin | group | wi ch cl cn ov | A nun's badge.
+924 | immaculate-conception | tin | group | wi cl ch ov | A nun's badge.
+925 | devotional-saints | canvas | scene | wi cl go bk | The Virgin robes St. Ildephonsus. Painting inlaid with shell.
+926 | our-lady-of-sorrows | canvas | group | xx wi go ry |
+927 | holy-family | canvas | half | ch ry |
+928 | st-francis-of-assisi | canvas | scene | st mt cd | The pope finds the saint's body standing upright.
+929 | christ-crucified | canvas | half | xx ry le cu | The Christ of La Paz, with a woman who prays to him.
+930 | marian-devotion | canvas | full | ch cn cu va fw cb go | A dressed statue on its altar, painted as it stood.
+931 | santa-ana | canvas | scene | go | The Virgin learns to read. Painting inlaid with shell.
+932 | devotional-saints | canvas | group | an st ls | Christ as the Good Shepherd, with the Immaculate and two Carmelites.
+933 | san-jose | canvas | group | li do mt | The marriage of Mary and Joseph.
+934 | christ-crucified | canvas | scene | xx th |
+935 | san-jose | canvas | scene | co ar cb | The marriage of Mary and Joseph.
+936 | marian-devotion | tin | seated | ha an cn cb ls le | The Divine Shepherdess.
+937 | our-lady-of-guadalupe | canvas | full | ma cb wi bo fw do ov | Painting inlaid with shell. The eagle and cactus at her feet.
+938 | devotional-saints | canvas | group | mo sw sh cl | King and enemies at the pillar that holds the Eucharist.
+939 | santa-catalina | canvas | scene | wi cl sw |
+940 | christ-crucified | canvas | group | xx cl wi do gl he |
+941 | san-juan-bautista | canvas | scene | cb ti cu | The Visitation, and the saint's birth.
+942 | three-kings | canvas | scene | ch |
+943 | christ-crucified | tin | full | xx th sk |
+944 | st-francis-of-assisi | canvas | scene | mt cu |
+945 | marian-devotion | canvas | scene | cb co | Mary is brought to the temple as a child.
+946 | devotional-saints | bulto | full | go ba | St. Peter Martyr, life-size, in a gold-patterned Dominican habit. The slot in his head once held a knife.
+947 | mexican-exvoto | tin | scene | le cl cn ls | Our Lady of San Juan. A man run over by a railroad handcar in Florence, Kansas, in 1908.
+948 | mexican-exvoto | tin | scene | le cl cn | Our Lady of San Juan. A woman and boy struck on a railroad bridge in Texas in 1917.
+949 | mexican-exvoto | tin | scene | le cn ba cd ls | Our Lady of San Juan. A man lost in Chicago in 1918.
+950 | mexican-exvoto | tin | scene | le cn ls | Our Lady of San Juan. Thanks for men held in prison in the United States.
+951 | st-francis-of-assisi | hide | full | fl kn bo | By Molleno. St. Francis lowers his cord to souls in the fire.
+952 | our-lady-of-guadalupe | canvas | full | ma cn mn ss cb wi fw ov le | The apparitions in the corners.
+953 | our-lady-of-the-rosary | canvas | group | ch cn ro fw gl cu go ba li | With two kneeling nuns. The museum's photograph is black and white.
+954 | marian-devotion | canvas | full | ch cn cu fw cb go | Our Lady of Pomata, a dressed statue hung with pearls. The museum's photograph is black and white.
