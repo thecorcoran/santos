@@ -32,8 +32,8 @@ const FREE = [
 const STUDY = [
   { name: 'Philadelphia Museum of Art', what: 'Small Mexican saints on copper and tin', href: 'https://www.philamuseum.org/collection',
     text: 'Most came with Robert Lamborn’s collection in 1903. The museum offers its photographs for study, teaching and personal use, so ask it first before selling anything that uses them.' },
-  { name: 'New Mexico State University Art Museum', what: 'Over 2,200 Mexican retablos', href: NMSU,
-    text: 'The largest collection of its kind in the United States: 41 pages of photographs with titles, and sizes on many. It has its own search box. The page explains how to ask the curator for high-resolution images.' },
+  { name: 'New Mexico State University Art Museum', what: 'More than 2,000 Mexican retablos', href: NMSU,
+    text: 'The largest public collection of its kind in the United States, photographed and searchable online, with titles and many sizes. Five pieces, from photographs on Wikimedia Commons, are also here.' },
   { name: 'Museum of International Folk Art, Santa Fe', what: '423 results for “retablo”', href: `${MOIFA}/search/retablo/objects/images`,
     text: 'The best place for panels by Fresquís, Molleno and the Aragóns. Many records give the board size, wood and pigments, with notes on how the piece was built.' },
   { name: 'Harwood Museum of Art, Taos', what: 'Santos from about 1800 to today', href: 'https://harwood.emuseum.com/collections/3350/hispanic-traditions',
@@ -55,7 +55,8 @@ const Place = ({ p }) => (
 );
 
 /** Every picture's origin, gathered by the museum or library that holds the piece. */
-const HOUSES = [['Index of American Design', /^National Gallery/], ['Metropolitan Museum', /Metropolitan/], ['Smithsonian', /Smithsonian|National Museum of American History/], ['Denver Art Museum', /Denver/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Philadelphia Museum of Art', /Philadelphia/], ['Princeton University Art Museum', /Princeton/], ['Walters Art Museum', /Walters/]];
+const HOUSES = [['Index of American Design', /^National Gallery/], ['New Mexico State University Art Museum', /New Mexico State/], ['Metropolitan Museum', /Metropolitan Museum/], ['Smithsonian', /Smithsonian|National Museum of American History/], ['Denver Art Museum', /Denver/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Philadelphia Museum of Art', /Philadelphia/], ['Princeton University Art Museum', /Princeton/], ['Walters Art Museum', /Walters/]];
+const CC = (l) => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)$/); return m && `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/`; };
 const house = (w) => HOUSES.find(([, re]) => re.test(w.sourceName))?.[0] || 'Other collections and photographers';
 const credits = Object.entries(WORKS.reduce((o, w) => { (o[house(w)] ||= []).push(w); return o; }, {})).sort(([a, x], [b, y]) => (a.startsWith('Other') ? 1 : 0) - (b.startsWith('Other') ? 1 : 0) || y.length - x.length);
 const Out = ({ to, children }) => <a className="link" href={to} target="_blank" rel="noopener noreferrer">{children}</a>;
@@ -89,10 +90,12 @@ export default function Resources({ piece }) {
         {credits.map(([name, works]) => (
           <details key={name} className="border-t border-sand py-3">
             <summary className="cursor-pointer text-[17px] py-1"><span className="font-medium">{name}</span> <span className="text-umber tabular-nums">{works.length}</span></summary>
-            <ul className="mt-2 mb-3 space-y-1.5 text-[14px]">{works.map((w) => <li key={w.id}><span className="text-umber tabular-nums">No. {w.n}</span> <Out to={w.sourceUrl}>{w.title}</Out> · {w.license}</li>)}</ul>
+            <ul className="mt-2 mb-3 space-y-1.5 text-[14px]">{works.map((w) => <li key={w.id}><span className="text-umber tabular-nums">No. {w.n}</span> <Out to={w.sourceUrl}>{w.title}</Out>{w.photo && `, photo by ${w.photo}`} · {CC(w.license) ? <Out to={CC(w.license)}>{w.license}</Out> : w.license}</li>)}</ul>
           </details>
         ))}
       </div>
+      <div id="corrections" className="mt-12"><H2>Corrections</H2>
+        <p className="max-w-2xl text-[16px] leading-relaxed">If a saint is misnamed, a credit is wrong, or you look after one of these pieces and want its picture changed or removed, please <Out to="https://github.com/thecorcoran/santos/issues/new">send a note</Out>. Give the piece’s number and it will be fixed.</p></div>
     </>
   );
 }

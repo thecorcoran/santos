@@ -17,6 +17,6 @@ export function toRecord(q, image, thumb = image) {
     sourceName: `${m.name}${plate ? ` (NGA ${q.objectId})` : ''}`, sourceUrl: m.page(q), license: m.license || 'CC0 1.0',
     citation: `${q.artist}, "${q.title}," ${q.date}, ${plate ? 'Index of American Design, ' : ''}${m.name}, ${m.place} (${q.accession}). Open Access.`,
     description: plate ? `${q.title}. Index of American Design watercolor record.` : `${q.title}. ${q.culture}, ${q.date}. ${q.medium}.`,
-    ...(q.form && { formHint: q.form }),
+    ...(q.form && { formHint: q.form }), ...(plate && { record: 'drawing' }),
   };
 }

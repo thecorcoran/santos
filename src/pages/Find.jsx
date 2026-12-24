@@ -38,7 +38,7 @@ export default function Find({ params }) {
     ...f.motifs.map((m) => [MOTIFS[m].label, { motifs: f.motifs.filter((x) => x !== m) }]),
     f.comp && [COMPS[f.comp], { comp: '' }], f.color && [COLORS[f.color]?.label, { color: '' }],
     f.region && [REGION_LABEL[f.region], { region: '' }],
-    f.record && [f.record === 'plate' ? '1930s watercolor records' : 'Photographs', { record: '' }],
+    f.record && [f.record === 'plate' ? '1930s drawings and prints' : 'Photographs of the piece', { record: '' }],
   ].filter(Boolean);
   const fresh = !active.length && !f.q && f.form === 'santos';
   const otherForms = f.form !== 'all' ? anyForm.length - results.length : 0;
@@ -52,8 +52,10 @@ export default function Find({ params }) {
     <>
       {fresh && (
         <div className="mb-5 max-w-3xl">
+          <p className="sm:hidden font-display text-[22px] font-bold leading-none mb-5">Santos &amp; Retablos</p>
           <h1 className="font-display text-[2.6rem] sm:text-6xl font-semibold leading-[0.98] text-balance">Find a santo.<br />Study it. Make one.</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-umber">{SANTOS} santos you can search by what you can see in them: a skull, a red curtain, a jointed arm. Open any one to pull its colors, trace its outline, and print it at the size of your board.</p>
+          <p className="mt-2 text-[15px]">A personal study collection. <a className="link" href={href('about')}>About this site</a></p>
         </div>
       )}
       <SearchBox value={f.q || ''} onText={onText} onPick={pick} />
@@ -90,7 +92,7 @@ export default function Find({ params }) {
             {REGIONS.map((r) => <Chip key={r} active={f.region === r} disabled={!regionN[r]} count={regionN[r]} onClick={() => update({ region: f.region === r ? '' : r })}>{REGION_LABEL[r]}</Chip>)}
           </div></fieldset>
           <fieldset><legend className="label">What the image is</legend><div className="flex flex-wrap gap-1.5">
-            {[['photo', 'Photograph'], ['plate', '1930s watercolor record']].map(([r, l]) => <Chip key={r} active={f.record === r} disabled={!recordN[r]} count={recordN[r]} onClick={() => update({ record: f.record === r ? '' : r })}>{l}</Chip>)}
+            {[['photo', 'Photograph of the piece'], ['plate', '1930s drawing or print']].map(([r, l]) => <Chip key={r} active={f.record === r} disabled={!recordN[r]} count={recordN[r]} onClick={() => update({ record: f.record === r ? '' : r })}>{l}</Chip>)}
           </div></fieldset>
           <label className="block"><span className="label">Saint or subject</span>
             <select value={f.subject || ''} onChange={(e) => update({ subject: e.target.value, ...(e.target.value && { form: 'all' }) })} className="w-full h-12 px-3 rounded-lg border border-sand bg-parchment text-[16px]">

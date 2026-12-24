@@ -36,40 +36,11 @@ const subjectRow = new Map(saintsData.map((s) => [s.id, s]));
 
 const inRange = (n, a, b) => n >= a && n <= b;
 
-/** The harvester sometimes stored the photographer or uploader as the artist. */
-function maker(a, form) {
-  const n = num(a.id);
-  if (n === 317) return 'Marcos Zapata Inga (Cuzco)';
-  if (n === 309) return 'Unidentified Lima painter';
-  if (n === 333) return 'Miguel de Santiago (Quito)';
-  if (n === 332) return 'Unidentified maker (photo record)';
-  if (inRange(n, 307, 318) || inRange(n, 319, 320)) return 'Unidentified Cuzco painter';
-  if (inRange(n, 455, 474)) return 'Unidentified Andean painter';
-  if ([322, 336, 348, 349, 328].includes(n)) return 'Unidentified Quito School sculptor';
-  if (inRange(n, 342, 344)) return 'Unidentified Cuzco painter';
-  if ([393, 394, 400, 501].includes(n)) return 'Unidentified painter';
-  if ([323, 324, 325, 346, 337, 347].includes(n) || inRange(n, 273, 278)) return 'Unidentified maker';
-  if (inRange(n, 396, 401) || form === 'exvoto') return 'Unidentified votive painter';
-  if (/^Anonymous ?Unknown|^unknown/i.test(a.artist) || /Unknown author/i.test(a.artist)) return 'Unidentified painter';
-  if (/^American 20th Century/.test(a.artist)) return 'Index of American Design staff artist';
-  return a.artist;
-}
-
-function mediumText(a, form) {
-  if (!/devotional painting|gold leaf on canvas|Retablo Ayacuchano|polychrome wood bulto$|Painted wooden retablo/.test(a.medium)) return a.medium;
-  return {
-    canvas: 'Oil painting', tin: 'Oil on metal', altar: 'Carved, painted or gilded altarpiece', exvoto: 'Modern votive drawing or painting',
-    box: 'Painted box with modeled figures', bulto: 'Carved and painted wood', panel: 'Water-based paint on gessoed wood', print: 'Engraving', tinwork: 'Cut and stamped tin',
-  }[form];
-}
-
-function shortTitle(t) {
-  return t
-    .replace(/^American 20th Century,\s*/, '')
-    .replace(/\s*-\s*From Portfolio.*$/, '')
-    .replace(/\s*\(Spanish Colonial Portfolio\)/, '')
-    .replace(/["”]+$/, '')
-    .trim();
+/** What to call one piece. "Painted tin" also holds copper and a few boards, so read the medium. */
+function kindOf(a, form) {
+  if (form === 'tin') return /copper/i.test(a.medium) ? 'Painting on copper' : /panel|wood/i.test(a.medium) ? 'Painting on wood' : FORMS.tin.label;
+  if (form === 'canvas' && /silk/i.test(a.medium)) return 'Silk and wax picture';
+  return FORMS[form].label;
 }
 
 export const WORKS = artworksData.map((a) => {
@@ -80,12 +51,14 @@ export const WORKS = artworksData.map((a) => {
   const m = measurements[a.id] || { w: 4, h: 5, box: null, palette: [] };
   const subject = subjectRow.get(s.subject) || { id: s.subject, primaryName: a.title, alternateNames: [], attributes: [] };
   const box = m.box || [0, 0, 1, 1];
-  const isPlate = /NGA|National Gallery/i.test(`${a.sourceName} ${a.sourceUrl} ${a.citation}`) && a.region === 'New Mexico';
+  const isPlate = Boolean(a.record), kind = kindOf(a, s.form);
   const flat = ['panel', 'tin', 'canvas', 'tinwork', 'print'].includes(s.form);
   return {
     id: a.id, n: num(a.id), subject, form: s.form, comp: s.comp, motifs: s.motifs, note: s.note, probable: s.probable,
-    versionOf: s.versionOf || null, unreviewed: s.unreviewed, title: shortTitle(a.title), region: a.region, era: a.era,
-    maker: maker(a, s.form), medium: mediumText(a, s.form), isPlate, flat,
+    versionOf: s.versionOf || null, unreviewed: s.unreviewed, title: a.title, region: a.region, era: a.era,
+    maker: a.artist, medium: a.medium, photo: a.photo || null, isPlate, flat, kind,
+    /** The kind, plus a plain statement when the picture is a 1930s record and not the santo itself. */
+    kindLine: isPlate ? `${kind}, 1930s ${a.record}` : kind,
     license: a.license, citation: a.citation, sourceName: a.sourceName, sourceUrl: a.sourceUrl,
     image: asset(a.fullImageUrl), thumb: asset(`images/thumbs/${a.id}.webp`),
     box, isolated: Boolean(m.box), px: [m.w, m.h], ratio: (box[3] * m.h) / (box[2] * m.w),
@@ -126,9 +99,9 @@ for (const w of WORKS) {
   ];
 }
 
-/** Plates repeated in the archive are shown once, with their other versions attached. */
+/** Repeated records are shown once, with their other versions attached. Surviving pieces come before 1930s drawings of them. */
 export const PRIMARY = WORKS.filter((w) => !w.versionOf).sort(
-  (a, b) => FORM_ORDER.indexOf(a.form) - FORM_ORDER.indexOf(b.form) || a.n - b.n
+  (a, b) => FORM_ORDER.indexOf(a.form) - FORM_ORDER.indexOf(b.form) || a.isPlate - b.isPlate || (b.region === 'New Mexico') - (a.region === 'New Mexico') || a.n - b.n
 );
 
 const STOP = new Set('a an and the of with in on de del la el los las en con for by to'.split(' '));

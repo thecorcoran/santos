@@ -263,7 +263,7 @@
 500 | animas | tin | half | fl ca le |
 078 | immaculate-conception | tin | full | cn ss cl gl dr |
 096 | immaculate-conception | panel | full | ov lu fr cb |
-122 | immaculate-conception | bulto | full | cn sb ba |
+122 | our-lady-of-the-rosary | bulto | full | cn sb ba |
 055 | immaculate-conception | canvas | full | cn mn cb go |
 303=304 | immaculate-conception | canvas | full | cn mn cb go dr |
 333 | immaculate-conception | canvas | full | wi gl cb |
@@ -444,7 +444,7 @@
 647 | our-lady-of-the-rosary | tin | group | ch ro cn ry wi do gl dr cl |
 648 | our-lady-of-sorrows | canvas | half | ry ss |
 649 | holy-trinity | tin | group | cl |
-665 | holy-trinity | panel | group | xx gl cl cb |
+665 | holy-trinity | canvas | group | xx gl cl cb |
 650 | marian-devotion | canvas | full | ch cn go cu ro | Our Lady of Guapulo.
 651 | san-juan-bautista | tin | group | ls cl |
 652 | holy-family | tin | group | ch ls cl |
@@ -543,7 +543,7 @@
 756 | san-acacio | panel | group | xx ha fg mu lu hg | By Jose Rafael Aragon.
 757 | our-lady-of-sorrows | bulto | full | gc lc hr |
 758 | san-rafael | bulto | full | wi go ba |
-759 | san-ignacio | panel | half | ry bk ov go | Painting inlaid with shell.
+759 | san-ignacio | canvas | half | ry bk ov go | Painting inlaid with shell.
 760 | our-lady-of-guadalupe | canvas | full | ma ry cb fr |
 761 | our-lady-of-mount-carmel | canvas | full | ch cn cb cl |
 762 | santo-entierro | canvas | group | xx |

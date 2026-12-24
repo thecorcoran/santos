@@ -9,6 +9,7 @@ import Details from './pages/Details';
 import Making from './pages/Making';
 import Resources from './pages/Resources';
 import Bench from './pages/Bench';
+import About from './pages/About';
 
 const NAV = [['', 'Find'], ['saints', 'Saints'], ['details', 'Details'], ['making', 'Making'], ['bench', 'Workbench'], ['resources', 'Resources']];
 
@@ -18,7 +19,7 @@ export default function App() {
   const [page = '', arg] = parts;
   const tab = page === 'saint' ? 'saints' : page === 'piece' ? '' : page === 'more' ? 'resources' : page;
   useEffect(() => {
-    const name = page === 'piece' ? byId.get(`art-${String(arg).padStart(3, '0')}`)?.subject.primaryName : page === 'saint' ? subjectById.get(arg)?.primaryName : NAV.find((n) => n[0] === page && page)?.[1];
+    const name = page === 'piece' ? byId.get(`art-${String(arg).padStart(3, '0')}`)?.subject.primaryName : page === 'saint' ? subjectById.get(arg)?.primaryName : page === 'about' ? 'About' : NAV.find((n) => n[0] === page && page)?.[1];
     document.title = `${name ? `${name} · ` : ''}Santos & Retablos`;
   }, [page, arg]);
   return (
@@ -40,13 +41,14 @@ export default function App() {
         {page === 'details' && <Details />}
         {page === 'making' && <Making />}
         {tab === 'resources' && <Resources piece={params.piece} />}
+        {page === 'about' && <About />}
         {page === 'bench' && <Bench shared={arg} />}
-        {!['', 'piece', 'saints', 'saint', 'details', 'making', 'more', 'resources', 'bench'].includes(page) && <p className="py-20 text-center">That page does not exist. <a className="link" href={href('')}>Find a santo</a></p>}
+        {!['', 'piece', 'saints', 'saint', 'details', 'making', 'more', 'resources', 'bench', 'about'].includes(page) && <p className="py-20 text-center">That page does not exist. <a className="link" href={href('')}>Find a santo</a></p>}
       </main>
       <footer className="no-print border-t border-sand mt-10 py-6 text-[13px] text-umber">
         <div className="max-w-[88rem] mx-auto px-4 sm:px-8 flex flex-wrap justify-between gap-2">
-          <p>Each piece lists its license; check it before selling a close copy.</p>
-          <p>Build {__BUILD_COMMIT__}, {new Date(__BUILD_TIME__).toLocaleDateString('en-US', { dateStyle: 'medium' })}</p>
+          <p>A personal study collection. Free, with no advertising. <a className="link" href={href('about')}>About this site</a></p>
+          <p title={__BUILD_COMMIT__}>Updated {new Date(__BUILD_TIME__).toLocaleDateString('en-US', { dateStyle: 'medium' })}</p>
         </div>
       </footer>
     </div>

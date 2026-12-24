@@ -52,7 +52,7 @@ export function Subject({ id }) {
             <h2 className="h2">What makers put in</h2>
             <p className="text-[14px] text-umber mt-1">Counted across {pool.length} {pool === folk ? 'santos' : 'pieces'} here. The common ones make the figure recognizable; the rare ones are yours to choose.</p>
             <ul className="mt-3 space-y-1">
-              {seen.slice(0, 9).map(([m, n]) => <li key={m}><a className="grid grid-cols-[9.5rem_1fr_3.2rem] items-center gap-2 py-1 text-[14px] hover:text-terracotta" href={href('', { subject: id, motifs: m, form: 'all' })}><span>{MOTIFS[m].label}</span><span className="h-2.5 rounded-full bg-linen overflow-hidden"><span className="block h-full bg-terracotta" style={{ width: `${(n / pool.length) * 100}%` }} /></span><span className="tabular-nums text-right text-umber">{n} of {pool.length}</span></a></li>)}
+              {seen.slice(0, 9).map(([m, n]) => <li key={m}><a className="grid grid-cols-[9.5rem_1fr_4.2rem] items-center gap-2 py-1 text-[14px] hover:text-terracotta" href={href('', { subject: id, motifs: m, form: 'all' })}><span>{MOTIFS[m].label}</span><span className="h-2.5 rounded-full bg-linen overflow-hidden"><span className="block h-full bg-terracotta" style={{ width: `${(n / pool.length) * 100}%` }} /></span><span className="tabular-nums text-right text-umber">{n} of {pool.length}</span></a></li>)}
             </ul>
           </div>
         )}
