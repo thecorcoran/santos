@@ -40,6 +40,11 @@ const STUDY = [
     text: 'Many came from Mabel Dodge Luhan and date from 1800 to 1850. Good for seeing the tradition carried into the present.' },
   { name: 'Princeton University Art Museum', what: 'Mexican ex-votos on metal', href: 'https://artmuseum.princeton.edu/art/exhibitions/3478',
     text: 'The Durand and Arias gift: about 57 thank-you paintings by Mexican migrants, with the inscriptions written out and translated. The four oldest are also here.' },
+  { name: 'Andean boxes at the Museum of International Folk Art', what: 'Retablos, San Marcos boxes and portable altars from Peru and Bolivia', href: `${MOIFA}/search/retablo%20peru/objects/images`,
+    text: 'The best group of Peruvian and Bolivian boxes found so far, including nineteenth-century portable altars and work by Joaquín López Antay.',
+    start: [['Box with saints and villagers, about 1920, 11 in. high', 'https://collection.internationalfolkart.org/objects/21778/retablo-with-saints-and-villagers'], ['San Antonio, painted stone, 4¾ in. high', 'https://collection.internationalfolkart.org/objects/81426/san-antonio-portable-altar'], ['Santiago, painted stone', 'https://collection.internationalfolkart.org/objects/81427/santiago-portable-altar']] },
+  { name: 'Museo de Artes y Tradiciones Populares, Lima', what: 'Catalog of more than seventy retablos', href: 'https://ira.pucp.edu.pe/wp-content/uploads/2024/04/Catalogo_Retablos_MATP_2024.pdf',
+    text: 'A free PDF in Spanish, from the early saints’ boxes to work made now, with the order of the saints and what each level means.' },
   { name: 'Peyton Wright Gallery, Santa Fe', what: 'Archive of historic New Mexican pieces', href: 'https://peytonwright.com/historic/collections/historic-new-mexican/',
     text: 'A dealer’s archive with many named santeros side by side, useful for comparing hands. Attributions are the dealer’s.' },
   { name: 'PESSCA', what: 'Thousands of engravings matched to the paintings copied from them', href: 'https://artecolonial.pucp.edu.pe/',
@@ -55,7 +60,7 @@ const Place = ({ p }) => (
 );
 
 /** Every picture's origin, gathered by the museum or library that holds the piece. */
-const HOUSES = [['Index of American Design', /^National Gallery/], ['New Mexico State University Art Museum', /New Mexico State/], ['Metropolitan Museum', /Metropolitan Museum/], ['Smithsonian', /Smithsonian|National Museum of American History/], ['Denver Art Museum', /Denver/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Philadelphia Museum of Art', /Philadelphia/], ['Princeton University Art Museum', /Princeton/], ['Walters Art Museum', /Walters/]];
+const HOUSES = [['Index of American Design', /^National Gallery/], ['New Mexico State University Art Museum', /New Mexico State/], ['Metropolitan Museum', /Metropolitan Museum/], ['Smithsonian', /Smithsonian|National Museum of American History/], ['Denver Art Museum', /Denver/], ['Cleveland Museum of Art', /Cleveland/], ['Minneapolis Institute of Art', /Minneapolis/], ['Barnes Foundation', /Barnes/], ['Brooklyn Museum', /Brooklyn/], ['El Paso Museum of Art', /El Paso/], ['Wellcome Collection', /Wellcome/], ['Los Angeles County Museum of Art', /LACMA|Los Angeles/], ['Philadelphia Museum of Art', /Philadelphia/], ['Princeton University Art Museum', /Princeton/], ['National Museum in Szczecin', /Szczecin/], ['Walters Art Museum', /Walters/]];
 const CC = (l) => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)$/); return m && `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/`; };
 const house = (w) => HOUSES.find(([, re]) => re.test(w.sourceName))?.[0] || 'Other collections and photographers';
 const credits = Object.entries(WORKS.reduce((o, w) => { (o[house(w)] ||= []).push(w); return o; }, {})).sort(([a, x], [b, y]) => (a.startsWith('Other') ? 1 : 0) - (b.startsWith('Other') ? 1 : 0) || y.length - x.length);

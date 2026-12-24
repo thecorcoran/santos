@@ -1294,5 +1294,19 @@
       "two candles",
       "crown"
     ]
+  },
+  {
+    "id": "san-marcos",
+    "primaryName": "St. Mark the Evangelist",
+    "alternateNames": [
+      "San Marcos",
+      "Saint Mark"
+    ],
+    "patronage": "Cattle and herds in the Andes; protection from theft and disease",
+    "attributes": [
+      "bull",
+      "book",
+      "lion"
+    ]
   }
 ]

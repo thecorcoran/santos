@@ -25,11 +25,12 @@ const GUIDES = [
     ['Paint', 'Oil, worked from flat background to figure to fine line. These came from workshops repeating the same images, so copying a composition closely is true to the tradition.', ['nmsu']],
     ['Frame', 'Tin frames with fan corners and painted glass or paper panels finish the piece.', []],
   ] },
-  { id: 'box', title: 'Ayacucho box', sub: 'Peruvian retablo', works: [109, 106, 112, 265], browse: { form: 'box' }, steps: [
+  { id: 'box', title: 'Ayacucho box', sub: 'Peruvian retablo', works: [955, 260, 104, 963], browse: { form: 'box' }, steps: [
     ['Box', 'A shallow cabinet with a gable and two hinged doors. One Ayacucho family working today uses cedar.', ['ocean', 'peru']],
     ['Paste', 'Boiled, mashed potato kneaded with gypsum powder until it models like dough. Other makers use ground stone with potato starch and cactus gum.', ['peru', 'nic']],
     ['Figures', 'Model them one at a time, let them dry fully, then paint before setting them in rows on the shelves.', ['nic']],
-    ['Doors', 'White ground, red edges, and large mirrored flowers in a few strong colors. The classic San Marcos box has two levels: saints above, daily life below.', ['peru']],
+    ['Which saint goes where', 'In a San Marcos box the upper level is heaven and the lower is life on earth. The family of Joaquín López Antay keeps one order for the saints, left to right: Mark, Luke, John the Baptist, Agnes, Anthony. Other makers put the saint of the day in the middle.', ['pucp']],
+    ['Doors', 'White ground, red edges, and large mirrored flowers in a few strong colors. Paint the closed doors as one picture, with a single flower across the split, as well as the two inner faces. Older boxes used aniline dyes; most shops now use acrylic.', ['peru', 'pucp']],
   ] },
 ];
 

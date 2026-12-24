@@ -95,6 +95,7 @@ for (const w of WORKS) {
     [3, words(colorsOf(w, 5).flatMap((c) => [COLORS[c].label, COLORS[c].syn]))],
     [7, words({ panel: 'retablo tabla', tin: 'retablo lamina', bulto: 'santo figure statue' }[w.form] || '')],
     [2, words(FORMS[w.form].label, FORMS[w.form].hint, COMPS[w.comp], w.medium)],
+    [5, words(/Cuzco|Cusco|Ayacucho|Lima\b|Huamanga|Peru/.test(`${w.maker} ${w.citation} ${w.medium}`) || w.form === 'box' ? 'peru peruvian andean' : '')],
     [1, words(w.maker, w.region, REGION_LABEL[w.region], w.era, w.id, String(w.n), w.sourceName)],
   ];
 }

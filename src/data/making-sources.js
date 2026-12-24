@@ -13,6 +13,7 @@ export const SOURCES = {
   giff: ['Interview with Gloria Fraser Giffords', 'https://law-journals-books.vlex.com/vid/tin-fraser-giffords-retablos-revealing-54417475'],
   nmsu: ['Mexican tin retablos at New Mexico State University', 'https://tfaoi.org/aa/1aa/1aa55.htm'],
   peru: ['Peruvian retablo, Wikipedia', 'https://en.wikipedia.org/wiki/Peruvian_retablo'],
+  pucp: ['Retablo: Cajón de Maravillas, exhibition catalog, Lima, 2024 (PDF, Spanish)', 'https://ira.pucp.edu.pe/wp-content/uploads/2024/04/Catalogo_Retablos_MATP_2024.pdf'],
   ocean: ['Retablos: a Peruvian tradition, Ocean State Media', 'https://www.oceanstatemedia.org/arts-entertainment/retablos-a-peruvian-tradition-and-treasure?p=44'],
   nic: ['The art of the retablo in Peru’s Andes', 'https://www.yahoo.com/lifestyle/articles/peru-andes-centuries-old-art-170000819.html'],
 };
