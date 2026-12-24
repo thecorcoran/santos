@@ -20,17 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
       - name: Run link and data integrity checker
         id: linkcheck
         continue-on-error: true
-        run: node scripts/check-links.mjs --markdown link-report.md
+        # Edits are checked against the files alone; other people's websites are visited once a week.
+        run: node scripts/check-links.mjs --markdown link-report.md ${{ github.event_name == 'pull_request' && '--offline' || '' }}
 
       - name: Open or update GitHub Issue on scheduled failure
         if: steps.linkcheck.outcome == 'failure' && github.event_name == 'schedule'
