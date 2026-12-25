@@ -1,4 +1,4 @@
-import { SOURCES } from '../data/making-sources';
+import { PACHECO_SOURCES, SOURCES } from '../data/making-sources';
 import { SUBJECTS, WORKS, byId } from '../lib/data';
 import { href } from '../lib/router';
 import { Thumb, Title } from '../components/ui';
@@ -89,7 +89,7 @@ export default function Resources({ piece }) {
       <H2>Search the Santa Fe folk art museum by saint</H2>
       <div className="mb-12 flex flex-wrap gap-2">{list.map((s) => <a key={s.id} className="chip" href={moifaSearch(s)} target="_blank" rel="noopener noreferrer">{s.primaryName}</a>)}</div>
       <H2>Reading on how they are made</H2>
-      <ul className="max-w-3xl mb-12 space-y-2 text-[16px]">{Object.values(SOURCES).map(([label, to]) => <li key={to}><Out to={to}>{label}</Out></li>)}</ul>
+      <ul className="max-w-3xl mb-12 space-y-2 text-[16px]">{[...Object.values(SOURCES), ...PACHECO_SOURCES].map(([label, to]) => <li key={to}><Out to={to}>{label}</Out></li>)}</ul>
       <H2>Where every picture came from</H2>
       <div className="max-w-3xl">
         {credits.map(([name, works]) => (
