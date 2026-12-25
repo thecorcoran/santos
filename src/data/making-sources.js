@@ -17,3 +17,10 @@ export const SOURCES = {
   ocean: ['Retablos: a Peruvian tradition, Ocean State Media', 'https://www.oceanstatemedia.org/arts-entertainment/retablos-a-peruvian-tradition-and-treasure?p=44'],
   nic: ['The art of the retablo in Peru’s Andes', 'https://www.yahoo.com/lifestyle/articles/peru-andes-centuries-old-art-170000819.html'],
 };
+
+/** Behind the Pacheco page: the Spanish text it follows, and the safety notes. */
+export const PACHECO_SOURCES = [
+  ['Pacheco, Arte de la Pintura, transcription in modern spelling, anarkasis.net', 'https://www.anarkasis.net/Francisco-Pacheco/arte_de_la_pintura.html'],
+  ['Painting and drawing safety, Kent State University', 'https://www.kent.edu/facilitiesplanning/art-safety-painting-and-drawing'],
+  ['Oily rags and fire, University of Oregon', 'https://safety.uoregon.edu/sites/safety1.uoregon.edu/files/safety_sheet_-_art_rags.pdf'],
+];

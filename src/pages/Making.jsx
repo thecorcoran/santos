@@ -39,6 +39,10 @@ export default function Making() {
     <>
       <Title lead="Four kinds of santo and the order of work for each. Traditional materials come from the sources named under each step. Notes without a source are advice from looking closely at this collection.">How they are made</Title>
       <nav className="flex flex-wrap gap-2 mb-8" aria-label="Guides">{GUIDES.map((g) => <button key={g.id} type="button" className="chip" onClick={() => document.getElementById(g.id)?.scrollIntoView({ behavior: 'smooth' })}>{g.title}</button>)}</nav>
+      <a href={href('pacheco')} className="panel block max-w-3xl mb-10 hover:border-terracotta transition">
+        <span className="h2 block">Pacheco’s Arte de la Pintura, 1649</span>
+        <span className="block mt-1.5 text-[16px] leading-relaxed text-umber">A Seville painter on gesso, gilding, estofado and flesh tones, and on why sacred images are made. Spanish and English side by side, with a search.</span>
+      </a>
       {GUIDES.map((g) => (
         <section key={g.id} id={g.id} className="scroll-mt-24 border-t border-sand pt-7 pb-10 grid lg:grid-cols-[20rem_1fr] gap-x-12 gap-y-6">
           <div>
